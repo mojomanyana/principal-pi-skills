@@ -15,7 +15,7 @@ extensions (`bootstrap.ts`, `verify-before-settle.ts`) built for fast, low-token
 
 ## Install
 
-For the full ecosystem, follow [Pi DaddyΓÇÖs ecosystem quickstart](https://github.com/mojomanyana/pi-daddy#start-here).
+For the full ecosystem, follow [Pi Daddy's ecosystem quickstart](https://github.com/mojomanyana/pi-daddy#start-here).
 It lists the package versions tested together and explains how to update an existing installation.
 
 To install Principal on its own:
