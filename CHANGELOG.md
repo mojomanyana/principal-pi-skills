@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.0.0 - 2026-11-28
+
+- Named review, review-security and review-perf delegates share a checkout with read-only tools. Coordinators upgrading from 6.x should supply review evidence as files and assign shell verification and edits to build or test-engineer.
+- The orchestrator now uses explicit grants for its named specialists.
+
 ## 6.0.2 - 2026-11-25
 
 - Verify Windows agent installations using the host file attributes and preserve POSIX permission checks.

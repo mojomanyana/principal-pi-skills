@@ -1,7 +1,7 @@
 # Principal Pi Skills
 
-Five core principal-engineering skills (`architect`, `build`, `review`, `debug`, `git-ops`), three
-delegated subagent variants (`agents/principal-{build,review,debug}.md`), and two passive Pi 1.6
+Five core principal-engineering skills (`architect`, `build`, `review`, `debug`, `git-ops`), eleven
+named subagent definitions listed in `principal-agents.json`, and two passive Pi 1.6
 extensions (`bootstrap.ts`, `verify-before-settle.ts`) built for fast, low-token coding loops on
 256K–512K open-weight and frontier flash models.
 

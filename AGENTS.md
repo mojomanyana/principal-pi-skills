@@ -1,10 +1,10 @@
 # Principal Pi Skills — Agent & Maintainer Guide
 
-## Core Architecture (v6.x)
+## Core Architecture
 
 `principal-pi-skills` ships a minimal, zero-bloat engineering layer for Pi 1.6+:
-- **5 skills:** `architect`, `build`, `review`, `debug`, `git-ops`
-- **3 delegated agent twins:** `agents/principal-build.md`, `agents/principal-review.md`, `agents/principal-debug.md` bound by SHA-256 digests in `principal-agents.json`
+- **5 core skills:** `architect`, `build`, `review`, `debug`, `git-ops`
+- **11 named agent definitions** bound by SHA-256 digests in `principal-agents.json`. Reviewers use read-only tools and return findings to the coordinator.
 - **2 passive extensions (0 custom tools):**
   - `extensions/bootstrap.ts` — injects `bootstrap/BOOTSTRAP.md` via `systemPromptOptions.sections`
   - `extensions/verify-before-settle.ts` — workspace boundary guard, thrash/edit-loop breaker (emits `principal:thrash-detected:v1`), and post-edit verification check
