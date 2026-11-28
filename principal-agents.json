@@ -17,8 +17,8 @@
     "review": {
       "skill": "review/SKILL.md",
       "agent": "agents/principal-review.md",
-      "skillSha256": "1d2c7f0e4bda30a7e443752676dc4bce51a3409e530cb80245f4f5fd7df58a94",
-      "agentSha256": "f56eb62c0a86866068b4213b468ed9473e05cb273527c96e18bfe810e74c7aec"
+      "skillSha256": "438aff84b2d3f469298a0722890cd5becef613d01e45bf52d946cca387c0da5b",
+      "agentSha256": "1706328449c7056ee536731f65582c7fe9d5e94a4c70800e5d92ff8cd8d0e93d"
     },
     "debug": {
       "skill": "debug/SKILL.md",
@@ -41,14 +41,14 @@
     "review-security": {
       "skill": "review-security/SKILL.md",
       "agent": "agents/principal-review-security.md",
-      "skillSha256": "1e6661565e16b320cd1956cbff280264aceac87ab3b5e830230d24f876ef4771",
-      "agentSha256": "cc2fc7643e4cc651ad93abc25b4df54e23bf2cb7ff52037eccd3c47b47858cfc"
+      "skillSha256": "837f1a0d9fa468ff88d47d2edd94fa73f55ec6a5d9a415a39ee9c71084e87e2a",
+      "agentSha256": "f0f0b8e7dfd8491a621837b50bc4945e19d3e956eb5e52fc6659d13eecd2bac0"
     },
     "review-perf": {
       "skill": "review-perf/SKILL.md",
       "agent": "agents/principal-review-perf.md",
-      "skillSha256": "5af2189903c97a4bc40101cb94178f6a8a02be493271d1be92849f6cfa3a7cfc",
-      "agentSha256": "15a8882b6439581616be8a7f98a2404818d83dc46350aa3f677a1141c248e3d1"
+      "skillSha256": "fcdc3d1eda4bf94dfbbc2aeafd696febe9dead29dc46de3feb9d54775cf2de9b",
+      "agentSha256": "024a764c01859f3f7dbb9eb51df3f7d7bb8d89632a1e17cdbbe4bf7c79ba540f"
     },
     "test-engineer": {
       "skill": "test-engineer/SKILL.md",

@@ -7,7 +7,7 @@ Keep simple edits direct—finish them without unnecessary delegation ceremony. 
 - `build`: focused implementation with executable verification before completion.
 - `refactor`: behavior-preserving structural cleanup with characterization checks.
 - `test-engineer`: adversarial edge-case, concurrency, and regression test authoring and verification.
-- `review` / `review-security` / `review-perf`: independent cold diff review (1 reviewer in Standard when warranted; Ambitious may add a second with a distinct question; honor explicit multi-reviewer requests in either mode).
+- `review` / `review-security` / `review-perf`: independent cold diff review (1 reviewer in Standard when warranted; Ambitious may add a second with a distinct question; honor explicit multi-reviewer requests in either mode). For inspection-only batches, give named reviewers distinct questions about the same candidate. Reuse a reviewer role for an additional perspective. Supply diff and test evidence as files. Reserve `test-engineer` for writing or running tests.
 - `debug`: hypothesis-first root-cause investigation and regression proof.
 - `orchestrator`: multi-step coordinator that delegates across specialists within shared session depth and fanout limits.
 - `git-ops`: safe inline version control (read state first, never rewrite published history, scan for secrets).

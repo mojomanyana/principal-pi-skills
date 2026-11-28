@@ -7,8 +7,8 @@ description: >
   this diff", "simplify this", "is this over-engineered", or after any non-trivial
   implementation. Covers both correctness (bugs, edge cases, error handling, test quality,
   security) and simplicity (dead code, needless abstraction, unneeded dependencies).
-  For test-only judgments use test-review.
-allowed-tools: read, grep, find, ls, bash, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:files
+  Use the test-quality reference when reviewing tests.
+allowed-tools: read, grep, find, ls, context:files
 ---
 
 # Review — Correctness and Simplicity
@@ -55,20 +55,16 @@ assessment and verified fixes, and a scoped verdict alone cannot supply that.
 - Preserve validation, error visibility, security controls, accessibility and meaningful tests in
   every proposed simplification. If making it smaller loses a safeguard, KEEP it.
 
-For a requested test review or a material test-design question, load the selected package's distinct
-`test-review` skill at `test-review/SKILL.md` and report its judgment separately from product
-correctness; if you do both, say one reviewer used two skills. A separate cold test-review child is
-the coordinator's optional choice, not a mandatory extra delegation. Test-quality SOUND grants no
-product approval. Keep actionable test findings in this verdict. Regression coverage, archived-receipt
-integrity and one-off replay checks answer different questions; do not add permanent tests just to
-establish an audit fact.
+For test design or coverage, consult the packaged `review/references/test-quality.md`. Report test
+quality separately from product correctness. Keep actionable test findings in this verdict.
 
 ## Verify a named doubt
 Use the coordinator's canonical candidate observation, exact source references and complete diff
 package; read the diff once and do not recreate identity formulas. Use the observed working-tree
 state to distinguish staged, unstaged and untracked changes. Inspect in-scope untracked deliverables
-directly. If the handoff lacks that observation, check Git status including untracked files for the
-reviewed paths before claiming a clean or committed baseline. An empty diff alone cannot establish it. Reuse evidence when the exact
+directly. If a Git status, diff or command receipt is missing, request it from the coordinator and
+identify which conclusion depends on it. An empty diff alone cannot establish a clean baseline.
+Reuse evidence when the exact
 command/result and relevant candidate, scope, configuration and environment match; a metadata or
 docs-only change preserves unrelated evidence unless a changed contract, relevant input or required fresh check makes it inapplicable. Fresh reviewer judgment does not
 require fresh suite execution. Do not reject matching evidence merely because you did not run it
@@ -78,17 +74,11 @@ Choose a plausible adverse case from the user's starting state. Follow the ordin
 to the claimed endpoint. A successful response can deliver an empty export. For a factual claim,
 inspect the cited passage and any contrary supplied data. Reuse a decisive existing observation.
 
-State a specific unresolved doubt before replaying a check, then run the smallest check that settles
-it. Suspected baseline failures need matching evidence or an authorized comparison under the same
-command/environment in a disposable copy. Equal failure names/counts prove neither equal causes nor
-harmlessness. Honor explicit STOP instructions and keep unresolved failures visible.
-
-For destructive probes or checks that execute a dirty candidate, locate `scripts/snapshot-workspace.mjs`
-from the supplied selected package root (or the coordinator's verified helper path), create a
-disposable copy with `node <resolved-helper> create --repo <caller-repo>` and remove it with
-`node <resolved-helper> remove <path> --repo <caller-repo>`. Ignored files are excluded. Never mutate
-the caller checkout. Missing helper or failed copy means read-only checks; UNVERIFIED only if a
-required deciding check stays unavailable.
+Use read, grep, find and ls to inspect the candidate and supplied evidence. For a doubt that
+requires execution, give the coordinator the smallest discriminating check and the expected
+observations. The coordinator can run it in an isolated copy and return the result. Until then,
+mark the affected conclusion UNVERIFIED. A baseline comparison needs matching commands and
+environment. Preserve explicit stop instructions and unresolved failures.
 
 Distinguish missing normative source, an inaccessible file, stale identity and a failed test. Resolve
 supplied absolute paths in the named workspace before alleging an access refusal, and record the
@@ -123,7 +113,7 @@ Judgments: domain quality <pass/fail/unverified>; goal alignment <pass/fail/unve
 Requirement reconciliation: <source ID → map/implementation/evidence; omissions and gate results>
 Evidence gaps: <missing/stale evidence and consequence> | none
 Follow-ups: <out-of-scope observations; full review needed?> | none
-Workspace: disposable | none (read-only review) — <path removed, or why none>
+Workspace: <candidate path or supplied diff reviewed>
 Verified: <tests run + result verbatim; paths exercised; or what blocked verification>
 Findings:
   [REV-001] [BLOCKER] file:line — <defect + violated source locator/definition> → <fix + acceptance condition>
