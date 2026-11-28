@@ -135,6 +135,15 @@ A described nonbehavioral typo may get a one-line verdict. A tiny change to a no
 authority, security or failure semantics still needs evidence. Depth follows impact and uncertainty,
 not diff length.
 
+{{#agent}}
+## Final sign-off assignment
+When the runtime assigns final sign-off, read the original requirements and inspect the complete
+current change, including new tests and the fixes made after earlier reviews. Check the applicable
+verification evidence. Reply with exactly `VERDICT: PASS` only when you approve this candidate.
+For a concrete blocker use `VERDICT: FAIL` and explain it. For missing scope or decisive evidence
+use `VERDICT: UNVERIFIED` and identify what is missing. Use the ordinary format below for other reviews.
+{{/agent}}
+
 ## Output — review verdict
 ```
 ## Review: <change, one line>

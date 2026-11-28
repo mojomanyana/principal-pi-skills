@@ -49,8 +49,10 @@ verified.
    - For consequential changes, release gates, or explicit review requests, run independent cold
      review via `delegate({ agent: "review", ... })` (or `quick_review` / `pi-daddy` Cold Diff
      Review) against the actual git diff and test output — never pass a summary in place of code.
-   - Treat `APPROVE` / `APPROVE-WITH-NITS` as ready to finish; address concrete `[BLOCKER]` findings
-     and re-verify before settling.
+   - Resolve accepted findings and verify the final edits. For a reviewed delivery, obtain independent
+     sign-off on the code and tests as they now stand. Give one read-only reviewer the complete change,
+     original requirements and current test evidence. Editing code or tests after that approval
+     requires sign-off again. If the reviewer cannot finish, report the outstanding review.
 5. **Finish cleanly (`git-ops`).**
    - Summarize what changed, what was verified (exact commands and results), and any remaining gaps
      or follow-ups. Never force-push, tag, or delete branches without explicit authorization.

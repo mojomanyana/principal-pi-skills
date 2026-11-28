@@ -101,6 +101,7 @@ A described nonbehavioral typo may get a one-line verdict. A tiny change to a no
 authority, security or failure semantics still needs evidence. Depth follows impact and uncertainty,
 not diff length.
 
+
 ## Output — review verdict
 ```
 ## Review: <change, one line>

@@ -15,6 +15,6 @@ Keep simple edits direct—finish them without unnecessary delegation ceremony. 
 Execution habits:
 - Before editing multi-requirement code, write a compact 2–3 line invariant checklist (inputs, state transitions, cleanup/error paths).
 - Batch independent read-only inspections in parallel via `codemode` or `parallel`; run edits and shell checks sequentially within one specialist.
-- Run executable verification after the final edit and name anything still unverified.
+- Run executable verification after the final edit. For reviewed deliveries, get independent sign-off on the complete final code and tests. If either changes after approval, one read-only reviewer checks the updated candidate. Report a blocked review as outstanding.
 - When a skill changes and evaluations exist, run directly relevant scenarios via `skill_check_run` (Standard) and related scenarios when shared changes affect several roles (Ambitious); a failed scenario keeps the task open.
 - Use `delegate_tournament` on request in Standard, or automatically in Ambitious when competing approaches have a concrete way to judge them.

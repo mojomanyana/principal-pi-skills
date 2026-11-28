@@ -17,8 +17,8 @@
     "review": {
       "skill": "review/SKILL.md",
       "agent": "agents/principal-review.md",
-      "skillSha256": "438aff84b2d3f469298a0722890cd5becef613d01e45bf52d946cca387c0da5b",
-      "agentSha256": "1706328449c7056ee536731f65582c7fe9d5e94a4c70800e5d92ff8cd8d0e93d"
+      "skillSha256": "dbf86e383eef0395befcc67a5c92a4eb74bf9f5ac85b4f93d330255be2fead79",
+      "agentSha256": "ae35d7deca57022f483f7f0a3a555e327bab52b19b6f6804ab0da9f3ed0d7a25"
     },
     "debug": {
       "skill": "debug/SKILL.md",
@@ -59,8 +59,8 @@
     "orchestrator": {
       "skill": "orchestrator/SKILL.md",
       "agent": "agents/principal-orchestrator.md",
-      "skillSha256": "c163ed3c90a26fe12cc5b9817cfe9682fc113161f7a47e26a8c22c27dc0868f7",
-      "agentSha256": "557af7036cab927fd8b3708901e92b36a8238d6a786edbb2fa92ada5fcea61e6"
+      "skillSha256": "b225f6dabd048f87f992acba66d3faaf70f29161012b1363c53f3ac5cbc1e7ea",
+      "agentSha256": "83cc0fcbd9524422928075ae7fe5396636178b03734265d9efc850be8db00b76"
     },
     "refactor": {
       "skill": "refactor/SKILL.md",

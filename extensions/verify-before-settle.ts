@@ -149,8 +149,9 @@ export default function verifyBeforeSettleExtension(pi) {
   });
 
   pi.on("agent_before_settle", (event) => {
-    // Avoid colliding with pi-daddy's cold diff review on the same settle boundary.
-    if (Array.isArray(event?.entries) && event.entries.some((e) => e?.customType === "pi-daddy-cold-review")) {
+    // Preserve Daddy's review continuation or its terminal blocked decision on this boundary.
+    const reviewBoundary = ["pi-daddy-cold-review", "pi-daddy-final-review", "pi-daddy-final-review-blocked"];
+    if (Array.isArray(event?.entries) && event.entries.some((e) => reviewBoundary.includes(e?.customType))) {
       return;
     }
     if (nudgesUsed >= MAX_NUDGES) return;
