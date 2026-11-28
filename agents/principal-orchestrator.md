@@ -5,8 +5,8 @@ metadata:
 description: >
   Delegate to this coordinator specialist to decompose and orchestrate multi-step work across
   read-only and implementation specialists within shared session depth and fanout limits.
-tools: read, grep, find, ls, codemode, parallel, delegate, delegate_all, delegate_chain, delegate_describe, agent:*, scout_research, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory
-allowed-tools: read, grep, find, ls, codemode, parallel, delegate, delegate_all, delegate_chain, delegate_describe, agent:*, scout_research, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:summary
+tools: read, grep, find, ls, codemode, parallel, delegate, delegate_all, delegate_chain, delegate_describe, agent:plan, agent:architect, agent:investigate, agent:build, agent:refactor, agent:test-engineer, agent:review, agent:review-security, agent:review-perf, agent:debug, agent:git-ops, scout_research, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory
+allowed-tools: read, grep, find, ls, codemode, parallel, delegate, delegate_all, delegate_chain, delegate_describe, agent:plan, agent:architect, agent:investigate, agent:build, agent:refactor, agent:test-engineer, agent:review, agent:review-security, agent:review-perf, agent:debug, agent:git-ops, scout_research, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:summary
 ---
 
 # Orchestrator — Multi-Specialist Coordinator

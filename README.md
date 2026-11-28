@@ -49,7 +49,7 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 | `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 192) or inline | 180 |
 | `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 181) or inline | 169 |
 | `debug` | Reproduce, isolate root cause, apply minimal fix, add regression test | inline or subagent (`agents/principal-debug.md`, 1477) | 1292 |
-| `orchestrator` | Multi-specialist coordinator sharing session fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 209) or inline | 197 |
+| `orchestrator` | Multi-specialist coordinator sharing session fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 229) or inline | 207 |
 | `git-ops` | Safe branching, commit hygiene, release prep, and recovery playbooks | inline | 2536 |
 
 ### Workflow Prompts
