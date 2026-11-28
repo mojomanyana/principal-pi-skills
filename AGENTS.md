@@ -8,7 +8,7 @@
 - **2 passive extensions (0 custom tools):**
   - `extensions/bootstrap.ts` — injects `bootstrap/BOOTSTRAP.md` via `systemPromptOptions.sections`
   - `extensions/verify-before-settle.ts` — workspace boundary guard, thrash/edit-loop breaker (emits `principal:thrash-detected:v1`), and post-edit verification check
-- **4 workflow prompts:** `prompts/principal-{feature,bugfix,refactor,review-branch}.md`
+- **5 workflow prompts:** `prompts/principal-{feature,bugfix,refactor,review-branch,deeper}.md`
 
 ## Operating Discipline
 

@@ -61,6 +61,7 @@ Slash-command prompts shipped in `prompts/`:
 - `/principal-bugfix <symptom>` — reproduce, root-cause debug, minimal fix, regression test
 - `/principal-refactor <scope>` — behavior-preserving refactor with characterization checks
 - `/principal-review-branch [base]` — cold branch diff review against `main` (or `[base]`)
+- `/principal-deeper <task>` — rewrite the task as a deeper (not bigger) version with an outside check, then confirm before starting
 
 ---
 
