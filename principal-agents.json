@@ -29,8 +29,8 @@
     "plan": {
       "skill": "plan/SKILL.md",
       "agent": "agents/principal-plan.md",
-      "skillSha256": "736543f00918bb0bf589412146485f102855e21f4efe76889116b0239ca2039f",
-      "agentSha256": "88eae243b2e9c1a09ce50390c84aa77e31980dc1161509c6152dc3202e7ddecf"
+      "skillSha256": "d37e2148e76ed56dbcd08526fef6ed1580fd6cd04ae32799d85b9fccc2d5cc19",
+      "agentSha256": "4a623fe09f64abfd0f55e06f384fd0ddfd063826c4d21ca61c606ba6062b7ed7"
     },
     "investigate": {
       "skill": "investigate/SKILL.md",

@@ -40,7 +40,7 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 | Skill | Purpose | Execution | Words |
 |---|---|---|---|
 | `architect` | Design structure, boundaries, interfaces, and migrations | inline or subagent (`agents/principal-architect.md`, 334) | 301 |
-| `plan` | Invariant-first breakdown, target files, and verification plan | inline or subagent (`agents/principal-plan.md`, 208) | 163 |
+| `plan` | Outcome contract, invariant-first breakdown, target files, and verification plan | inline or subagent (`agents/principal-plan.md`, 250) | 205 |
 | `investigate` | Read-only codebase tracing with call paths and file references | subagent (`agents/principal-investigate.md`, 198) or inline | 149 |
 | `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 1804) | 1746 |
 | `refactor` | Behavior-preserving cleanup with characterization checks | inline or subagent (`agents/principal-refactor.md`, 151) | 136 |
