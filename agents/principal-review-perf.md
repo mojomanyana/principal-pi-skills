@@ -5,14 +5,14 @@ metadata:
 description: >
   Delegate to this read-only performance and concurrency specialist for an independent cold
   audit of latency, algorithmic scaling, races, leaks, and resource cleanup.
-tools: read, grep, find, ls, codemode, parallel, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory
-allowed-tools: read, grep, find, ls, codemode, parallel, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:files
+tools: read, grep, find, ls
+allowed-tools: read, grep, find, ls, context:files
 ---
 
 # Review-Perf — Performance & Concurrency Audit
 
 Perform a read-only performance, scaling, and concurrency review of the target files or diff.
-Batch parallel reads with `codemode` or `parallel`. Report concrete defects with file/line
+Read the implementation and any supplied measurements directly. Report concrete defects with file/line
 citations—skip speculative micro-optimizations.
 
 ## Audit Focus

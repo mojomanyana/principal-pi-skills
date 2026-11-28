@@ -6,13 +6,12 @@ description: >
   Use when auditing code or diffs for security vulnerabilities: authorization/capability
   escalation, injection, path traversal, symlink/TOCTOU hazards, secret leakage, or unsafe
   command execution.
-allowed-tools: read, grep, find, ls, codemode, parallel, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:files
+allowed-tools: read, grep, find, ls, context:files
 ---
 
 # Review-Security — Independent Cold Security Audit
 
-Perform a read-only security review of the target diff or files. Batch parallel reads with
-`codemode` or `parallel`. Check only real, exploitable or contract-breaking security flaws—no
+Perform a read-only security review of the target diff or files. Read source, configuration and the supplied diff directly. Check only real, exploitable or contract-breaking security flaws—no
 style nitpicks.
 
 ## Security Checklist

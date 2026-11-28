@@ -72,6 +72,20 @@ test("install writes only principal-* by default", () => {
   assert.deepEqual(files, EXPECTED_AGENTS);
 });
 
+test("installed named reviewers can inspect a shared checkout with a read-only grant", () => {
+  const { env, dir } = fresh();
+  assert.equal(quiet(() => run(["install"], env)), 0);
+  const fileTools = ["find", "grep", "ls", "read"];
+  const field = (text, key) => text.match(new RegExp(`^${key}: (.+)$`, "m"))[1].split(", ").sort();
+  for (const role of ["review", "review-security", "review-perf"]) {
+    const agent = readFileSync(join(dir, `principal-${role}.md`), "utf8");
+    const skill = readFileSync(join(ROOT_AGENTS, "..", role, "SKILL.md"), "utf8");
+    assert.deepEqual(field(agent, "tools"), fileTools, role);
+    assert.deepEqual(field(agent, "allowed-tools"), ["context:files", ...fileTools], role);
+    assert.deepEqual(field(skill, "allowed-tools"), ["context:files", ...fileTools], role);
+  }
+});
+
 test("installed agents are real files, not symlinks into the checkout", () => {
   const { env, dir } = fresh();
   quiet(() => run(["install"], env));

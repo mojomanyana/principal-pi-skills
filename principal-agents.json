@@ -17,8 +17,8 @@
     "review": {
       "skill": "review/SKILL.md",
       "agent": "agents/principal-review.md",
-      "skillSha256": "1d2c7f0e4bda30a7e443752676dc4bce51a3409e530cb80245f4f5fd7df58a94",
-      "agentSha256": "f56eb62c0a86866068b4213b468ed9473e05cb273527c96e18bfe810e74c7aec"
+      "skillSha256": "dbf86e383eef0395befcc67a5c92a4eb74bf9f5ac85b4f93d330255be2fead79",
+      "agentSha256": "ae35d7deca57022f483f7f0a3a555e327bab52b19b6f6804ab0da9f3ed0d7a25"
     },
     "debug": {
       "skill": "debug/SKILL.md",
@@ -41,14 +41,14 @@
     "review-security": {
       "skill": "review-security/SKILL.md",
       "agent": "agents/principal-review-security.md",
-      "skillSha256": "1e6661565e16b320cd1956cbff280264aceac87ab3b5e830230d24f876ef4771",
-      "agentSha256": "cc2fc7643e4cc651ad93abc25b4df54e23bf2cb7ff52037eccd3c47b47858cfc"
+      "skillSha256": "837f1a0d9fa468ff88d47d2edd94fa73f55ec6a5d9a415a39ee9c71084e87e2a",
+      "agentSha256": "f0f0b8e7dfd8491a621837b50bc4945e19d3e956eb5e52fc6659d13eecd2bac0"
     },
     "review-perf": {
       "skill": "review-perf/SKILL.md",
       "agent": "agents/principal-review-perf.md",
-      "skillSha256": "5af2189903c97a4bc40101cb94178f6a8a02be493271d1be92849f6cfa3a7cfc",
-      "agentSha256": "15a8882b6439581616be8a7f98a2404818d83dc46350aa3f677a1141c248e3d1"
+      "skillSha256": "fcdc3d1eda4bf94dfbbc2aeafd696febe9dead29dc46de3feb9d54775cf2de9b",
+      "agentSha256": "024a764c01859f3f7dbb9eb51df3f7d7bb8d89632a1e17cdbbe4bf7c79ba540f"
     },
     "test-engineer": {
       "skill": "test-engineer/SKILL.md",
@@ -59,8 +59,8 @@
     "orchestrator": {
       "skill": "orchestrator/SKILL.md",
       "agent": "agents/principal-orchestrator.md",
-      "skillSha256": "fac4c7f4a02b7b16bd0d040fe43964c7d428177bcf443b968d5efe46ee887928",
-      "agentSha256": "c9ecdfd0dc6521b00f350a124535b69fcc64c162ddb2eece20cb537f8f24bb0b"
+      "skillSha256": "b225f6dabd048f87f992acba66d3faaf70f29161012b1363c53f3ac5cbc1e7ea",
+      "agentSha256": "83cc0fcbd9524422928075ae7fe5396636178b03734265d9efc850be8db00b76"
     },
     "refactor": {
       "skill": "refactor/SKILL.md",

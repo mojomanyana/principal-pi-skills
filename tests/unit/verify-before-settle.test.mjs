@@ -88,16 +88,23 @@ test("treats node -e and python -c verification commands as passing checks", asy
   }
 });
 
-test("skips settle nudge when pi-daddy-cold-review already requested continuation", async () => {
+test("preserves Daddy review continuations and terminal blocked decisions", async () => {
   const { fn, cleanup } = await loadExtension();
   try {
     const { fire, runTool } = createHarness(fn);
-    await fire("before_agent_start", {});
-    await runTool("c1", "edit", { path: "src/app.mjs" }, false);
-    const res = await fire("agent_before_settle", {
-      entries: [{ type: "custom_message", customType: "pi-daddy-cold-review", content: "Fix bug" }],
-    });
-    assert.equal(res, undefined);
+    for (const [customType, shouldContinue] of [
+      ["pi-daddy-cold-review", true],
+      ["pi-daddy-final-review", true],
+      ["pi-daddy-final-review-blocked", false],
+    ]) {
+      await fire("before_agent_start", {});
+      await runTool("c1", "edit", { path: "src/app.mjs" }, false);
+      const res = await fire("agent_before_settle", {
+        continue: shouldContinue,
+        entries: [{ type: "custom_message", customType, content: "Independent review" }],
+      });
+      assert.equal(res, undefined, customType);
+    }
   } finally {
     cleanup();
   }

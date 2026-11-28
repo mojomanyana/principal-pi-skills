@@ -1,7 +1,7 @@
 # Principal Pi Skills
 
-Five core principal-engineering skills (`architect`, `build`, `review`, `debug`, `git-ops`), three
-delegated subagent variants (`agents/principal-{build,review,debug}.md`), and two passive Pi 1.6
+Five core principal-engineering skills (`architect`, `build`, `review`, `debug`, `git-ops`), eleven
+named subagent definitions listed in `principal-agents.json`, and two passive Pi 1.6
 extensions (`bootstrap.ts`, `verify-before-settle.ts`) built for fast, low-token coding loops on
 256K–512K open-weight and frontier flash models.
 
@@ -45,12 +45,14 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 | `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 1804) | 1746 |
 | `refactor` | Behavior-preserving cleanup with characterization checks | inline or subagent (`agents/principal-refactor.md`, 151) | 136 |
 | `test-engineer` | Adversarial edge-case, concurrency, and regression test suites | subagent (`agents/principal-test-engineer.md`, 205) or inline | 169 |
-| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1458) or inline | 1402 |
-| `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 192) or inline | 180 |
-| `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 181) or inline | 169 |
+| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1400) or inline | 1273 |
+| `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 181) or inline | 175 |
+| `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 170) or inline | 164 |
 | `debug` | Reproduce, isolate root cause, apply minimal fix, add regression test | inline or subagent (`agents/principal-debug.md`, 1477) | 1292 |
-| `orchestrator` | Multi-specialist coordinator sharing session fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 209) or inline | 197 |
+| `orchestrator` | Multi-specialist coordinator sharing session fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 254) or inline | 232 |
 | `git-ops` | Safe branching, commit hygiene, release prep, and recovery playbooks | inline | 2536 |
+
+Named reviewers share a checkout using only `read`, `grep`, `find` and `ls`. Supply the candidate diff, test results and any research or memory excerpts approved for these reviewers as files. The coordinator owns executable follow-up checks and can send a separate `test-engineer` or `build` assignment when needed. On reviewed work, one independent reviewer checks the complete final code and tests. A subsequent change needs fresh sign-off. A blocked review remains visible in the handoff.
 
 ### Workflow Prompts
 

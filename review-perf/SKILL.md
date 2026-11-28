@@ -5,13 +5,13 @@ metadata:
 description: >
   Use when auditing code or diffs for performance bottlenecks, algorithmic complexity,
   concurrency hazards, race conditions, deadlocks, memory/handle leaks, or unbounded I/O.
-allowed-tools: read, grep, find, ls, codemode, parallel, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:files
+allowed-tools: read, grep, find, ls, context:files
 ---
 
 # Review-Perf — Performance & Concurrency Audit
 
 Perform a read-only performance, scaling, and concurrency review of the target files or diff.
-Batch parallel reads with `codemode` or `parallel`. Report concrete defects with file/line
+Read the implementation and any supplied measurements directly. Report concrete defects with file/line
 citations—skip speculative micro-optimizations.
 
 ## Audit Focus

@@ -6,7 +6,7 @@ description: >
   Use when coordinating a multi-step or multi-repo engineering effort across specialists
   (plan, architect, investigate, build, refactor, test-engineer, review, review-security,
   review-perf, debug) while sharing session fanout and depth budgets.
-allowed-tools: read, grep, find, ls, codemode, parallel, delegate, delegate_all, delegate_chain, delegate_describe, agent:*, scout_research, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:summary
+allowed-tools: read, grep, find, ls, codemode, parallel, delegate, delegate_all, delegate_chain, delegate_describe, agent:plan, agent:architect, agent:investigate, agent:build, agent:refactor, agent:test-engineer, agent:review, agent:review-security, agent:review-perf, agent:debug, agent:git-ops, scout_research, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:summary
 ---
 
 # Orchestrator — Multi-Specialist Coordinator
@@ -23,5 +23,6 @@ delegation ceremony when a single direct change finishes faster and cleaner.
 3. **Pass Only Needed Context & Briefs:** Attach exact Scout brief references or file lists;
    let specialists read authorized Bookie project memory and propose durable findings.
 4. **Reconcile & Verify:** Reconcile specialist findings, duplicate/conflicting memory
-   proposals, and reviewer verdicts before reporting completion. Surface anything unverified
-   or requiring an operator decision explicitly.
+   proposals, and reviewer verdicts. For reviewed deliveries, finish edits and verification before
+   the final independent check of the complete candidate. Report a pending or blocked final review
+   explicitly. An earlier review of different code or tests cannot sign off the delivery.
