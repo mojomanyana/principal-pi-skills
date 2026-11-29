@@ -70,7 +70,7 @@ export function validateTriggerCorpus(
   cases,
   adversarial,
   skillNames = SKILLS,
-  expectedCollisions = ["decide->architect", "decide->plan", "architect->plan", "debug->git-ops", "git-ops->debug", "git-ops->investigate", "git-ops->build", "investigate->debug", "investigate->decide", "investigate->review", "investigate->git-ops", "investigate->architect", "investigate->none"],
+  expectedCollisions = ["decide->architect", "decide->plan", "architect->plan", "debug->git-ops", "git-ops->debug", "git-ops->investigate", "git-ops->build", "investigate->debug", "investigate->decide", "investigate->review", "investigate->git-ops", "investigate->architect", "investigate->none", "qa->debug", "qa->review", "red-team->review", "red-team->debug", "qa->red-team"],
 ) {
   const ids = new Set();
   for (const item of cases) {
@@ -123,6 +123,11 @@ export function validateTriggerCorpus(
     "investigate->git-ops": 2,
     "investigate->architect": 4,
     "investigate->none": 1,
+    "qa->debug": 4,
+    "qa->review": 2,
+    "red-team->review": 4,
+    "red-team->debug": 2,
+    "qa->red-team": 4,
   };
   for (const collision of expectedCollisions) {
     const count = adversarial.filter((item) => item.collision === collision).length;

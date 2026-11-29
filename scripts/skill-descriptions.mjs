@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const SKILLS = ["decide", "architect", "plan", "build", "review", "test-review", "debug", "investigate", "git-ops"];
+export const SKILLS = ["decide", "architect", "plan", "build", "review", "test-review", "debug", "investigate", "git-ops", "qa", "red-team"];
 
 function parseFrontmatter(path, text) {
   const block = text.match(/^---\n([\s\S]*?)\n---(?:\n|$)/)?.[1];
