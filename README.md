@@ -51,12 +51,12 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 | `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 181) or inline | 175 |
 | `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 170) or inline | 164 |
 | `debug` | Reproduce, isolate root cause, apply minimal fix, add regression test | inline or subagent (`agents/principal-debug.md`, 1477) | 1292 |
-| `orchestrator` | Multi-specialist coordinator sharing session fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 254) or inline | 232 |
+| `orchestrator` | Multi-specialist coordinator: fits the crew to the task, routes findings, shares fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 350) or inline | 328 |
 | `git-ops` | Safe branching, commit hygiene, release prep, and recovery playbooks | inline | 2536 |
 
 Named reviewers share a checkout using only `read`, `grep`, `find` and `ls`. Supply the candidate diff, test results and any research or memory excerpts approved for these reviewers as files. The coordinator owns executable follow-up checks and can send a separate `test-engineer` or `build` assignment when needed. On reviewed work, one independent reviewer checks the complete final code and tests. A subsequent change needs fresh sign-off. A blocked review remains visible in the handoff.
 
-`qa` and `red-team` run the delivery with `bash` and no edit tools. `qa` uses it through its real interface the way a user would. `red-team` looks for inputs and conditions where it is wrong while its checks pass, and for ways the check itself was satisfied wrongly. Both create files only in a temporary directory outside the checkout, return findings with the commands that reproduce them, and never fix what they find.
+`qa` and `red-team` run the delivery with `bash` and no edit tools. `qa` uses it through its real interface the way a user would. `red-team` looks for inputs and conditions where it is wrong while its checks pass, and for ways the check itself was satisfied wrongly. Both create files only in a temporary directory outside the checkout, return findings with the commands that reproduce them, and never fix what they find. The `orchestrator` sends each finding to the specialist that owns the code at fault.
 
 ### Workflow Prompts
 

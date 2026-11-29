@@ -59,8 +59,8 @@
     "orchestrator": {
       "skill": "orchestrator/SKILL.md",
       "agent": "agents/principal-orchestrator.md",
-      "skillSha256": "b225f6dabd048f87f992acba66d3faaf70f29161012b1363c53f3ac5cbc1e7ea",
-      "agentSha256": "83cc0fcbd9524422928075ae7fe5396636178b03734265d9efc850be8db00b76"
+      "skillSha256": "5528c30d7458cca64d05b1702edc955baaec27ec0e17a0aa6c7aa7a05675f83c",
+      "agentSha256": "579465aad6af0bf7e4de22f232c2659cfbee3fab97131153ed4a1fa417dbcabf"
     },
     "refactor": {
       "skill": "refactor/SKILL.md",
