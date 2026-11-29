@@ -42,7 +42,9 @@
       "./review-perf",
       "./test-engineer",
       "./orchestrator",
-      "./refactor"
+      "./refactor",
+      "./qa",
+      "./red-team"
     ],
     "prompts": [
       "./prompts"
@@ -73,6 +75,8 @@
     "test-engineer/SKILL.md",
     "orchestrator/SKILL.md",
     "refactor/SKILL.md",
+    "qa/SKILL.md",
+    "red-team/SKILL.md",
     "prompts/*.md",
     "agents/*.md",
     "scripts/install-agents.mjs",

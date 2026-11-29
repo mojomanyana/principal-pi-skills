@@ -56,6 +56,8 @@ export const CONTRACTS = [
   "test-engineer",
   "orchestrator",
   "refactor",
+  "qa",
+  "red-team",
 ];
 
 /**

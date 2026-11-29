@@ -1,6 +1,6 @@
 # Principal Pi Skills
 
-Five core principal-engineering skills (`architect`, `build`, `review`, `debug`, `git-ops`), eleven
+Five core principal-engineering skills (`architect`, `build`, `review`, `debug`, `git-ops`), thirteen
 named subagent definitions listed in `principal-agents.json`, and two passive Pi 1.6
 extensions (`bootstrap.ts`, `verify-before-settle.ts`) built for fast, low-token coding loops on
 256K–512K open-weight and frontier flash models.
@@ -45,6 +45,8 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 | `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 1804) | 1746 |
 | `refactor` | Behavior-preserving cleanup with characterization checks | inline or subagent (`agents/principal-refactor.md`, 151) | 136 |
 | `test-engineer` | Adversarial edge-case, concurrency, and regression test suites | subagent (`agents/principal-test-engineer.md`, 205) or inline | 169 |
+| `qa` | Uses the built change through its real interface as a user would; reproducible findings, no edits | subagent (`agents/principal-qa.md`, 201) or inline | 192 |
+| `red-team` | Tries to show the delivery is wrong while its checks are green; counterexamples, no edits | subagent (`agents/principal-red-team.md`, 217) or inline | 213 |
 | `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1400) or inline | 1273 |
 | `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 181) or inline | 175 |
 | `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 170) or inline | 164 |
@@ -53,6 +55,8 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 | `git-ops` | Safe branching, commit hygiene, release prep, and recovery playbooks | inline | 2536 |
 
 Named reviewers share a checkout using only `read`, `grep`, `find` and `ls`. Supply the candidate diff, test results and any research or memory excerpts approved for these reviewers as files. The coordinator owns executable follow-up checks and can send a separate `test-engineer` or `build` assignment when needed. On reviewed work, one independent reviewer checks the complete final code and tests. A subsequent change needs fresh sign-off. A blocked review remains visible in the handoff.
+
+`qa` and `red-team` run the delivery with `bash` and no edit tools. `qa` uses it through its real interface the way a user would. `red-team` looks for inputs and conditions where it is wrong while its checks pass, and for ways the check itself was satisfied wrongly. Both create files only in a temporary directory outside the checkout, return findings with the commands that reproduce them, and never fix what they find.
 
 ### Workflow Prompts
 

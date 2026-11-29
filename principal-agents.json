@@ -67,6 +67,18 @@
       "agent": "agents/principal-refactor.md",
       "skillSha256": "cd8a962c16db530cfe7c1fa0adb89b67f3e6120dff1b9e32e522c23160a2bc66",
       "agentSha256": "dce67d181f806aa95d22384daef1c052fded86d339323939b24be29ca22261df"
+    },
+    "qa": {
+      "skill": "qa/SKILL.md",
+      "agent": "agents/principal-qa.md",
+      "skillSha256": "a349a28eee2ab33143ea02c921398711d58c47a7b00312e2d2c702db979fdf4f",
+      "agentSha256": "468ad7c893e55779c734ebb848a0be1ae321018f187d6732addf46b01a68e54d"
+    },
+    "red-team": {
+      "skill": "red-team/SKILL.md",
+      "agent": "agents/principal-red-team.md",
+      "skillSha256": "85cb516b88b7a3cefd6829e5d4b0e1efcd6d8b7a609e072edaea152fada5a648",
+      "agentSha256": "7c7eacb853f7e7717900770f6be354b83322160ee8ed1d14c5e6717b5250db17"
     }
   }
 }

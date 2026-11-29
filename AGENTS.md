@@ -4,7 +4,7 @@
 
 `principal-pi-skills` ships a minimal, zero-bloat engineering layer for Pi 1.6+:
 - **5 core skills:** `architect`, `build`, `review`, `debug`, `git-ops`
-- **11 named agent definitions** bound by SHA-256 digests in `principal-agents.json`. Reviewers use read-only tools and return findings to the coordinator.
+- **13 named agent definitions** bound by SHA-256 digests in `principal-agents.json`. Reviewers use read-only tools and return findings to the coordinator. `qa` and `red-team` run the delivery with `bash` and no edit tools, and never fix what they find.
 - **2 passive extensions (0 custom tools):**
   - `extensions/bootstrap.ts` — injects `bootstrap/BOOTSTRAP.md` via `systemPromptOptions.sections`
   - `extensions/verify-before-settle.ts` — workspace boundary guard, thrash/edit-loop breaker (emits `principal:thrash-detected:v1`), and post-edit verification check

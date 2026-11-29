@@ -18,6 +18,8 @@ const SKILLS = [
   "test-engineer",
   "orchestrator",
   "refactor",
+  "qa",
+  "red-team",
 ];
 
 const AGENTS = [
@@ -32,6 +34,8 @@ const AGENTS = [
   "principal-test-engineer",
   "principal-orchestrator",
   "principal-refactor",
+  "principal-qa",
+  "principal-red-team",
 ];
 
 const REQUIRED = [

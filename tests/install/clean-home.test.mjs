@@ -40,6 +40,8 @@ const SKILLS = [
   "test-engineer",
   "orchestrator",
   "refactor",
+  "qa",
+  "red-team",
 ];
 const AGENTS = [
   "principal-architect",
@@ -48,6 +50,8 @@ const AGENTS = [
   "principal-investigate",
   "principal-orchestrator",
   "principal-plan",
+  "principal-qa",
+  "principal-red-team",
   "principal-refactor",
   "principal-review",
   "principal-review-perf",
@@ -139,7 +143,7 @@ test("installing the tarball into a clean HOME sets up the namespaced agents", (
   assert.deepEqual(
     Object.keys(bindings.bindings).sort(),
     AGENTS.map((a) => a.replace(/^principal-/, "")).sort(),
-    "packed bindings must match the exact 11 delegated Principal roles",
+    "packed bindings must match the exact 13 delegated Principal roles",
   );
   assert.equal("git-ops" in bindings.bindings, false, "git-ops stays inline-only with no delegated twin");
   assert.deepEqual(

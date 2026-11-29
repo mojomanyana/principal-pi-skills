@@ -21,6 +21,8 @@ export const SKILLS = [
   "test-engineer",
   "orchestrator",
   "refactor",
+  "qa",
+  "red-team",
 ];
 
 export function lintSkill(path, text) {
