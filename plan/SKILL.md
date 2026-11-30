@@ -3,9 +3,8 @@ name: plan
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use when decomposing a multi-file feature, migration, or cross-repo change into ordered
-  implementation steps, explicit invariants, target files, and executable verification checks
-  before editing code.
+  Use when breaking a multi-file feature, migration or cross-repo change into ordered steps,
+  invariants, target files and verification checks before editing.
 allowed-tools: read, grep, find, ls, codemode, parallel, scout_research, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:summary
 ---
 

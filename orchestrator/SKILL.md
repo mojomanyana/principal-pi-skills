@@ -3,9 +3,9 @@ name: orchestrator
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use when coordinating a multi-step or multi-repo engineering effort across specialists
-  (plan, architect, investigate, build, refactor, test-engineer, qa, red-team, review,
-  review-security, review-perf, debug) while sharing session fanout and depth budgets.
+  Use when coordinating multi-step or multi-repo work across specialists (plan, architect,
+  investigate, build, refactor, test-engineer, qa, red-team, review, review-security, review-perf,
+  debug) within shared fanout and depth budgets.
 allowed-tools: read, grep, find, ls, codemode, parallel, delegate, delegate_all, delegate_chain, delegate_describe, agent:plan, agent:architect, agent:investigate, agent:build, agent:refactor, agent:test-engineer, agent:qa, agent:red-team, agent:review, agent:review-security, agent:review-perf, agent:debug, agent:git-ops, scout_research, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:summary
 ---
 

@@ -39,19 +39,19 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 
 | Skill | Purpose | Execution | Words |
 |---|---|---|---|
-| `architect` | Design structure, boundaries, interfaces, and migrations | inline or subagent (`agents/principal-architect.md`, 334) | 301 |
-| `plan` | Outcome contract, invariant-first breakdown, target files, and verification plan | inline or subagent (`agents/principal-plan.md`, 250) | 205 |
-| `investigate` | Read-only codebase tracing with call paths and file references | subagent (`agents/principal-investigate.md`, 198) or inline | 149 |
-| `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 1804) | 1746 |
+| `architect` | Design structure, boundaries, interfaces, and migrations | inline or subagent (`agents/principal-architect.md`, 334) | 286 |
+| `plan` | Outcome contract, invariant-first breakdown, target files, and verification plan | inline or subagent (`agents/principal-plan.md`, 250) | 201 |
+| `investigate` | Read-only codebase tracing with call paths and file references | subagent (`agents/principal-investigate.md`, 198) or inline | 148 |
+| `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 1804) | 1740 |
 | `refactor` | Behavior-preserving cleanup with characterization checks | inline or subagent (`agents/principal-refactor.md`, 151) | 136 |
 | `test-engineer` | Adversarial edge-case, concurrency, and regression test suites | subagent (`agents/principal-test-engineer.md`, 205) or inline | 169 |
-| `qa` | Uses the built change through its real interface as a user would; reproducible findings, no edits | subagent (`agents/principal-qa.md`, 201) or inline | 192 |
-| `red-team` | Tries to show the delivery is wrong while its checks are green; counterexamples, no edits | subagent (`agents/principal-red-team.md`, 217) or inline | 213 |
-| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1400) or inline | 1273 |
-| `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 181) or inline | 175 |
-| `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 170) or inline | 164 |
-| `debug` | Reproduce, isolate root cause, apply minimal fix, add regression test | inline or subagent (`agents/principal-debug.md`, 1477) | 1292 |
-| `orchestrator` | Multi-specialist coordinator: fits the crew to the task, routes findings, shares fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 350) or inline | 328 |
+| `qa` | Uses the built change through its real interface as a user would; reproducible findings, no edits | subagent (`agents/principal-qa.md`, 201) or inline | 190 |
+| `red-team` | Tries to show the delivery is wrong while its checks are green; counterexamples, no edits | subagent (`agents/principal-red-team.md`, 217) or inline | 211 |
+| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1400) or inline | 1262 |
+| `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 181) or inline | 173 |
+| `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 170) or inline | 160 |
+| `debug` | Reproduce, isolate root cause, apply minimal fix, add regression test | inline or subagent (`agents/principal-debug.md`, 1477) | 1283 |
+| `orchestrator` | Multi-specialist coordinator: fits the crew to the task, routes findings, shares fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 350) or inline | 325 |
 | `git-ops` | Safe branching, commit hygiene, release prep, and recovery playbooks | inline | 2536 |
 
 Named reviewers share a checkout using only `read`, `grep`, `find` and `ls`. Supply the candidate diff, test results and any research or memory excerpts approved for these reviewers as files. The coordinator owns executable follow-up checks and can send a separate `test-engineer` or `build` assignment when needed. On reviewed work, one independent reviewer checks the complete final code and tests. A subsequent change needs fresh sign-off. A blocked review remains visible in the handoff.

@@ -3,8 +3,8 @@ name: review-perf
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use when auditing code or diffs for performance bottlenecks, algorithmic complexity,
-  concurrency hazards, race conditions, deadlocks, memory/handle leaks, or unbounded I/O.
+  Use when auditing code or diffs for performance or concurrency: complexity, races,
+  deadlocks, leaks or unbounded I/O.
 allowed-tools: read, grep, find, ls, context:files
 ---
 

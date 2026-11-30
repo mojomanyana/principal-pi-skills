@@ -3,8 +3,8 @@ name: red-team
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use when a delivery whose checks pass needs an adversary to find where it is wrong while its
-  acceptance check stays green, or how the check was satisfied wrongly. Not for writing tests
+  Use when a delivery whose checks pass needs an adversary to show it is wrong while its
+  check stays green, or that the check was satisfied wrongly. Not for writing tests
   (test-engineer), diff or security review (review, review-security), or diagnosing a failure
   (debug).
 allowed-tools: read, grep, find, ls, bash, scout_brief_read, bookie_search, bookie_read, context:files

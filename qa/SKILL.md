@@ -3,9 +3,9 @@ name: qa
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use to try a built change the way its user would, through the real command line, HTTP
-  endpoint, library call, or page, and report what happened. Not for writing tests
-  (test-engineer), reviewing a diff (review), or diagnosing a failure (debug).
+  Use to try a built change as its user would, through the real CLI, HTTP endpoint, library
+  call or page, and report what happened. Not for writing tests (test-engineer), reviewing a diff
+  (review), or diagnosing a failure (debug).
 allowed-tools: read, grep, find, ls, bash, scout_brief_read, bookie_search, bookie_read, context:files
 ---
 

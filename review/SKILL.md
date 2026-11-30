@@ -3,11 +3,10 @@ name: review
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use to review code before it lands — "review this", "is this ready to merge", "check
-  this diff", "simplify this", "is this over-engineered", or after any non-trivial
-  implementation. Covers both correctness (bugs, edge cases, error handling, test quality,
-  security) and simplicity (dead code, needless abstraction, unneeded dependencies).
-  Use the test-quality reference when reviewing tests.
+  Use to review code before it lands — "review this", "is this ready to merge", "check this
+  diff", "simplify this", "is this over-engineered" — or after non-trivial implementation. Covers
+  correctness (bugs, edge cases, errors, tests, security) and simplicity (dead code, needless
+  abstraction, dependencies).
 allowed-tools: read, grep, find, ls, context:files
 ---
 
