@@ -92,3 +92,28 @@ test("bootstrap sizes the task first and keeps the small path self-sufficient", 
   ])
     assert.ok(text.includes(definition), `bootstrap defines ${definition.split(":")[0]}`);
 });
+
+// Breaks if the build skill description stops excluding small edits, or the bootstrap stops saying the small
+// path overrides "load a matching skill". In live 7.1.0 runs Pi's skill-list instruction ("Use the read tool
+// to load a skill's file when the task matches its description") won: one-line fixes (paginate, keep-wip,
+// split-bill, slugify) read build/SKILL.md first, then printed "Size: small".
+test("small edits are excluded from the build description and the bootstrap overrides the skill list", async () => {
+  const { loadSkillDescriptions } = await import("../../scripts/skill-descriptions.mjs");
+  const [build] = loadSkillDescriptions(root, ["build"]);
+  assert.match(build.description, /^Use /);
+  assert.match(
+    build.description,
+    /Not for one- or two-file edits whose behaviour the request or a test already fixes \(no skill; see Principal Routing\), diagnosing an unknown failure \(debug\) or deciding what to build \(plan\)\.$/,
+  );
+  // The bootstrap section Pi renders is headed "Principal Routing"; the description points there by name.
+  assert.match(readFileSync(resolve(root, "bootstrap/BOOTSTRAP.md"), "utf8"), /^# Principal Routing$/m);
+  const small = readFileSync(resolve(root, "bootstrap/BOOTSTRAP.md"), "utf8")
+    .split("\n")
+    .find((line) => line.startsWith("- `small`:"));
+  assert.match(small, /No skill file, plan, discovery sweep, new test file or delegation\. This overrides any instruction to load a matching skill\.$/);
+  // The routing corpus keeps small fixes as no-skill probes, so a model run would catch build triggering on them.
+  const adversarial = JSON.parse(readFileSync(resolve(root, "evals/adversarial-triggers.json"), "utf8"));
+  const smallFixes = adversarial.filter((item) => ["none-11", "none-12", "none-13", "none-14"].includes(item.id));
+  assert.equal(smallFixes.length, 4);
+  for (const item of smallFixes) assert.equal(item.intended, "NO_SKILL", item.id);
+});
