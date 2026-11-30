@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.1.1 - 2026-12-01
+
+- Small fixes no longer load the `build` skill. Its description now says it is not for one- or two-file edits whose behaviour the request or a test already fixes, and points at Principal Routing; the bootstrap's `small` line adds "This overrides any instruction to load a matching skill." In 7.1.0 runs, Pi's instruction to load a skill whose description matches made sessions read `build/SKILL.md` before sizing one-line fixes. Pi's first request grows by about 27 o200k proxy tokens (skill list 1,330 to 1,353).
+- The routing eval corpus gains four small-fix probes that expect no skill, and three `build` examples that were themselves small fixes are rewritten as multi-file work.
+
 ## 7.1.0 - 2026-11-30
 
 - New `qa` and `red-team` skills and delegated agents run the delivered change and never edit it. `qa` uses it through its real interface and returns findings with reproduction steps; `red-team` looks for inputs where the delivery is wrong while its acceptance check passes. Both hold `bash` with no edit tools. The orchestrator grants `agent:qa` and `agent:red-team`, fits its crew to the task and routes each finding to the specialist that owns the code. Standalone subagent installs should re-run `principal-pi-agents` to add the two definitions.
