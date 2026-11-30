@@ -11,14 +11,14 @@
     "build": {
       "skill": "build/SKILL.md",
       "agent": "agents/principal-build.md",
-      "skillSha256": "139db3392fe9ab88daf3b9b7509703301bedf30d7f02244f483463e3154bd66b",
-      "agentSha256": "dc22a24ef6db8dfe4d820f1716ec194f49f78c304b9a6ec265cab9622581fa63"
+      "skillSha256": "04285e075cfa84d5d18320dac3ee3da57ce3658eb3445b23a1b2fb16c1d65180",
+      "agentSha256": "45802400cf4b82dad0e1fa1083ae348a2e0985387de55955547ead55eb5ede6e"
     },
     "review": {
       "skill": "review/SKILL.md",
       "agent": "agents/principal-review.md",
-      "skillSha256": "c4ee8b56f2fb2de70db6ff8e932a4520cc747dc778c5fed406226a664868ee0b",
-      "agentSha256": "ae35d7deca57022f483f7f0a3a555e327bab52b19b6f6804ab0da9f3ed0d7a25"
+      "skillSha256": "b8787dd6deb7426f70b53a8b3bca092e2447632fa3e89e1865011c96136c60b3",
+      "agentSha256": "7c97d94b313df425442ed0d3831f4d9c13bbeecbb4fc67eb172b9b1fe521c2c1"
     },
     "debug": {
       "skill": "debug/SKILL.md",

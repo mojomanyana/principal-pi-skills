@@ -67,3 +67,20 @@ test("bootstrap does not inject when no Principal skills are selected", async ()
     cleanup();
   }
 });
+
+// Breaks if bootstrap/BOOTSTRAP.md drops the sizing rule or sends small edits back through a skill
+// file, a plan or delegation (the 2026-11-30 benchmark: a one-line fix first read build/SKILL.md).
+test("bootstrap sizes the task first and keeps the small path self-sufficient", () => {
+  const text = readFileSync(resolve(root, "bootstrap/BOOTSTRAP.md"), "utf8");
+  const sizing = text.indexOf("Size the task before choosing a workflow");
+  assert.ok(sizing >= 0 && sizing < text.indexOf("Roles for medium or large work"), "sizing precedes roles");
+  assert.match(text, /`Size: small/);
+  const small = text.split("\n").find((line) => line.startsWith("- `small`:"));
+  assert.ok(small, "small size has its own rule");
+  assert.match(small, /This note is the whole procedure/);
+  assert.match(small, /run the covering test once/);
+  assert.match(small, /No skill file, plan, discovery sweep, new test file or delegation\./);
+  assert.match(text, /- `medium`:.*at most one independent review/);
+  assert.match(text, /- `large`:.*`delegate_tournament` belong here or when requested/);
+  assert.match(text, /`delegate_tournament` on request, or at large size/);
+});

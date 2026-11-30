@@ -105,7 +105,8 @@ posting authorized separately through Git-Ops.
 ## Right-sizing
 A described nonbehavioral typo may get a one-line verdict. A tiny change to a normative MUST,
 authority, security or failure semantics still needs evidence. Depth follows impact and uncertainty,
-not diff length.
+not diff length. A small fix whose covering test passes needs no separate review unless one is
+requested; spend at most one reviewer on medium work and add a second only for a distinct question.
 
 ## Final sign-off assignment
 When the runtime assigns final sign-off, read the original requirements and inspect the complete
