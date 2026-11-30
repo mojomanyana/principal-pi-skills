@@ -55,7 +55,18 @@ for (const line of readme.split("\n")) {
   }
 }
 
-const EXPECTED_SKILLS = 12;
+// BOOTSTRAP.md is injected into every Principal session, so small models read every word of it.
+const BOOTSTRAP_BUDGET = 340;
+const bootstrapClaim = readme.match(/bootstrap\/BOOTSTRAP\.md\s.*\((\d+) words\)/);
+const bootstrapWords = words("bootstrap/BOOTSTRAP.md");
+if (!bootstrapClaim) errors.push("README file map does not state the bootstrap/BOOTSTRAP.md word count");
+else if (Number(bootstrapClaim[1]) !== bootstrapWords)
+  errors.push(`bootstrap/BOOTSTRAP.md: README says ${bootstrapClaim[1]} words, file has ${bootstrapWords}`);
+if (bootstrapWords > BOOTSTRAP_BUDGET)
+  errors.push(`bootstrap/BOOTSTRAP.md: ${bootstrapWords} words exceeds budget ${BOOTSTRAP_BUDGET}`);
+checked.push("bootstrap/BOOTSTRAP.md");
+
+const EXPECTED_SKILLS = 14;
 const skillFiles = checked.filter((p) => p.endsWith("/SKILL.md")).length;
 if (skillFiles !== EXPECTED_SKILLS) {
   errors.push(`parsed ${skillFiles} skill row(s) from README table, expected ${EXPECTED_SKILLS}`);

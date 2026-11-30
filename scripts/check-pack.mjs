@@ -18,6 +18,8 @@ const SKILLS = [
   "test-engineer",
   "orchestrator",
   "refactor",
+  "qa",
+  "red-team",
 ];
 
 const AGENTS = [
@@ -32,6 +34,8 @@ const AGENTS = [
   "principal-test-engineer",
   "principal-orchestrator",
   "principal-refactor",
+  "principal-qa",
+  "principal-red-team",
 ];
 
 const REQUIRED = [
@@ -42,7 +46,7 @@ const REQUIRED = [
   "AGENTS.md",
   "principal-agents.json",
   ...SKILLS.map((s) => `${s}/SKILL.md`),
-  ...["principal-feature", "principal-bugfix", "principal-refactor", "principal-review-branch"].map((p) => `prompts/${p}.md`),
+  ...["principal-feature", "principal-bugfix", "principal-refactor", "principal-review-branch", "principal-deeper"].map((p) => `prompts/${p}.md`),
   ...AGENTS.map((a) => `agents/${a}.md`),
   "scripts/install-agents.mjs",
   "scripts/snapshot-workspace.mjs",

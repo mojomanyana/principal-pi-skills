@@ -3,8 +3,8 @@ name: investigate
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use when mapping unfamiliar code, tracing a call path, locating where a behavior or bug
-  originates, or answering factual codebase questions with exact file and symbol references.
+  Use when mapping unfamiliar code, tracing a call path, finding where a behavior or bug
+  originates, or answering codebase questions with exact file and symbol references.
 allowed-tools: read, grep, find, ls, codemode, parallel, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:files
 ---
 

@@ -3,9 +3,8 @@ name: review-security
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use when auditing code or diffs for security vulnerabilities: authorization/capability
-  escalation, injection, path traversal, symlink/TOCTOU hazards, secret leakage, or unsafe
-  command execution.
+  Use when auditing code or diffs for security: capability escalation, injection, path
+  traversal, symlink/TOCTOU, secret leakage or unsafe command execution.
 allowed-tools: read, grep, find, ls, context:files
 ---
 

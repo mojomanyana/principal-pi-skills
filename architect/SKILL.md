@@ -3,11 +3,9 @@ name: architect
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use when discussing system structure, planning a shared boundary, or building against
-  a design assumption that new evidence challenges. Examples include "how should I structure",
-  "design a system", "review our architecture", or "write an ADR". Invoked directly, it can
-  ask the operator a design question; delegated, it returns a recommendation, assumptions,
-  and decisions for the coordinator.
+  Use when deciding system structure or a shared boundary, or when new evidence challenges
+  a design assumption — "how should I structure", "design a system", "review our architecture",
+  "write an ADR". Delegated, it returns a recommendation, assumptions and decisions to raise.
 allowed-tools: read, grep, find, ls, codemode, parallel, scout_research, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:summary
 ---
 
@@ -19,7 +17,9 @@ labels that decide the result.
 
 When invoked directly in the main session, check Bookie for prior architecture decisions
 and ask the operator one crisp deciding question when a load-bearing constraint or tradeoff
-is genuinely missing. Do not invent numeric targets or silently commit through a one-way door.
+is genuinely missing and someone can answer. Otherwise recommend the reading that keeps the
+stronger guarantee or is easiest to reverse, and name the conflict and how to switch. Do not
+invent numeric targets or silently commit through a one-way door.
 
 ## Process
 1. **Find an observable driver.** Identify the concrete constraint that decides the design

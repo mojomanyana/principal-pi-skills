@@ -1,6 +1,6 @@
 # Principal Pi Skills
 
-Five core principal-engineering skills (`architect`, `build`, `review`, `debug`, `git-ops`), eleven
+Five core principal-engineering skills (`architect`, `build`, `review`, `debug`, `git-ops`), thirteen
 named subagent definitions listed in `principal-agents.json`, and two passive Pi 1.6
 extensions (`bootstrap.ts`, `verify-before-settle.ts`) built for fast, low-token coding loops on
 256K–512K open-weight and frontier flash models.
@@ -15,7 +15,7 @@ extensions (`bootstrap.ts`, `verify-before-settle.ts`) built for fast, low-token
 
 ## Install
 
-For the full ecosystem, follow [Pi DaddyΓÇÖs ecosystem quickstart](https://github.com/mojomanyana/pi-daddy#start-here).
+For the full ecosystem, follow [Pi Daddy's ecosystem quickstart](https://github.com/mojomanyana/pi-daddy#start-here).
 It lists the package versions tested together and explains how to update an existing installation.
 
 To install Principal on its own:
@@ -39,20 +39,24 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 
 | Skill | Purpose | Execution | Words |
 |---|---|---|---|
-| `architect` | Design structure, boundaries, interfaces, and migrations | inline or subagent (`agents/principal-architect.md`, 334) | 301 |
-| `plan` | Invariant-first breakdown, target files, and verification plan | inline or subagent (`agents/principal-plan.md`, 208) | 163 |
-| `investigate` | Read-only codebase tracing with call paths and file references | subagent (`agents/principal-investigate.md`, 198) or inline | 149 |
-| `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 1804) | 1746 |
+| `architect` | Design structure, boundaries, interfaces, and migrations | inline or subagent (`agents/principal-architect.md`, 334) | 312 |
+| `plan` | Outcome contract, invariant-first breakdown, target files, and verification plan | inline or subagent (`agents/principal-plan.md`, 277) | 228 |
+| `investigate` | Read-only codebase tracing with call paths and file references | subagent (`agents/principal-investigate.md`, 198) or inline | 148 |
+| `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 1939) | 1861 |
 | `refactor` | Behavior-preserving cleanup with characterization checks | inline or subagent (`agents/principal-refactor.md`, 151) | 136 |
 | `test-engineer` | Adversarial edge-case, concurrency, and regression test suites | subagent (`agents/principal-test-engineer.md`, 205) or inline | 169 |
-| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1400) or inline | 1273 |
-| `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 181) or inline | 175 |
-| `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 170) or inline | 164 |
-| `debug` | Reproduce, isolate root cause, apply minimal fix, add regression test | inline or subagent (`agents/principal-debug.md`, 1477) | 1292 |
-| `orchestrator` | Multi-specialist coordinator sharing session fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 254) or inline | 232 |
+| `qa` | Uses the built change through its real interface as a user would; reproducible findings, no edits | subagent (`agents/principal-qa.md`, 201) or inline | 190 |
+| `red-team` | Tries to show the delivery is wrong while its checks are green; counterexamples, no edits | subagent (`agents/principal-red-team.md`, 217) or inline | 211 |
+| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1432) or inline | 1294 |
+| `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 181) or inline | 173 |
+| `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 170) or inline | 160 |
+| `debug` | Reproduce, isolate root cause, apply minimal fix, add regression test | inline or subagent (`agents/principal-debug.md`, 1477) | 1283 |
+| `orchestrator` | Multi-specialist coordinator: fits the crew to the task, routes findings, shares fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 365) or inline | 340 |
 | `git-ops` | Safe branching, commit hygiene, release prep, and recovery playbooks | inline | 2536 |
 
 Named reviewers share a checkout using only `read`, `grep`, `find` and `ls`. Supply the candidate diff, test results and any research or memory excerpts approved for these reviewers as files. The coordinator owns executable follow-up checks and can send a separate `test-engineer` or `build` assignment when needed. On reviewed work, one independent reviewer checks the complete final code and tests. A subsequent change needs fresh sign-off. A blocked review remains visible in the handoff.
+
+`qa` and `red-team` run the delivery with `bash` and no edit tools. `qa` uses it through its real interface the way a user would. `red-team` looks for inputs and conditions where it is wrong while its checks pass, and for ways the check itself was satisfied wrongly. Both create files only in a temporary directory outside the checkout, return findings with the commands that reproduce them, and never fix what they find. The `orchestrator` sends each finding to the specialist that owns the code at fault.
 
 ### Workflow Prompts
 
@@ -61,6 +65,7 @@ Slash-command prompts shipped in `prompts/`:
 - `/principal-bugfix <symptom>` — reproduce, root-cause debug, minimal fix, regression test
 - `/principal-refactor <scope>` — behavior-preserving refactor with characterization checks
 - `/principal-review-branch [base]` — cold branch diff review against `main` (or `[base]`)
+- `/principal-deeper <task>` — rewrite the task as a deeper (not bigger) version with an outside check, then confirm before starting
 
 ---
 
@@ -88,7 +93,7 @@ debug/SKILL.md                debugging skill (generated from contracts/debug.md
 git-ops/SKILL.md              git safety & release skill
 agents/principal-*.md         delegated agent definitions for build, review, debug
 principal-agents.json         SHA-256 binding manifest for pi-daddy
-bootstrap/BOOTSTRAP.md        concise session operating habits (195 words)
+bootstrap/BOOTSTRAP.md        task sizing and session operating habits (340 words)
 extensions/bootstrap.ts       structured system-prompt section injector
 extensions/verify-before-settle.ts  workspace guard, thrash detector, verification hook
 prompts/principal-*.md        workflow slash-command prompts

@@ -5,49 +5,49 @@
     "architect": {
       "skill": "architect/SKILL.md",
       "agent": "agents/principal-architect.md",
-      "skillSha256": "6acd2a098aff8a3c0ef507e0aa993f396b949d8f6d88d25c464e7d41dc14db4b",
+      "skillSha256": "13efee78b368677ffb7cb3ee65686358a58b7518be488f30c0a963c1dad538a6",
       "agentSha256": "a70eaffdb7af1064f750fe4373b34eb48ce927c3718c64165108640bfa187f54"
     },
     "build": {
       "skill": "build/SKILL.md",
       "agent": "agents/principal-build.md",
-      "skillSha256": "6336aabfedd066aaee9b086d7f5e2f5386e67b522e0f4df1a6c54d5ac5d3bc57",
-      "agentSha256": "dc22a24ef6db8dfe4d820f1716ec194f49f78c304b9a6ec265cab9622581fa63"
+      "skillSha256": "e78debd9430eb1682d2da583e6d0ef35a8c8cfb2c9cc4e5e30060a698024fe71",
+      "agentSha256": "fa16b75d7d9179c4e7e1ed5301194fef86c14e75e782d0d3d6e6896e4c42bb17"
     },
     "review": {
       "skill": "review/SKILL.md",
       "agent": "agents/principal-review.md",
-      "skillSha256": "dbf86e383eef0395befcc67a5c92a4eb74bf9f5ac85b4f93d330255be2fead79",
-      "agentSha256": "ae35d7deca57022f483f7f0a3a555e327bab52b19b6f6804ab0da9f3ed0d7a25"
+      "skillSha256": "b8787dd6deb7426f70b53a8b3bca092e2447632fa3e89e1865011c96136c60b3",
+      "agentSha256": "7c97d94b313df425442ed0d3831f4d9c13bbeecbb4fc67eb172b9b1fe521c2c1"
     },
     "debug": {
       "skill": "debug/SKILL.md",
       "agent": "agents/principal-debug.md",
-      "skillSha256": "756a05b6ee31ba9881af4294ade63d8c9d44fcbcf606ca13fdde124d277df5a8",
+      "skillSha256": "c3afdd6b24917a0230e0ba5a50c425a083cc6e135b8f0bc47dd03c5c74b7357b",
       "agentSha256": "e84d6ee11c349bba61aa66ccc9e97cc72b44b8f8a78d2438c8f06412bbf6774e"
     },
     "plan": {
       "skill": "plan/SKILL.md",
       "agent": "agents/principal-plan.md",
-      "skillSha256": "736543f00918bb0bf589412146485f102855e21f4efe76889116b0239ca2039f",
-      "agentSha256": "88eae243b2e9c1a09ce50390c84aa77e31980dc1161509c6152dc3202e7ddecf"
+      "skillSha256": "9db5bd9fdc4f4cc47b5d1a836cfce49cfea1fda0ce49964baecd91a69e0c24b9",
+      "agentSha256": "a0ed4e1575f127cc4c1fb4e47e672f87ece6d189c6ecc273657360d37ea6655a"
     },
     "investigate": {
       "skill": "investigate/SKILL.md",
       "agent": "agents/principal-investigate.md",
-      "skillSha256": "62d161dc15f0612ba6787156b7eb94f768c3b156d9804af7e0edcbd26f6f5e34",
+      "skillSha256": "efbc0df683ddd345901789c1786994a5bfcd237e4132eaf75ec22b528bf07f11",
       "agentSha256": "d8d3ce1df2456dddb213309e4f17ce1e9eab3f4cd352095ed1ba91ebd0186b1b"
     },
     "review-security": {
       "skill": "review-security/SKILL.md",
       "agent": "agents/principal-review-security.md",
-      "skillSha256": "837f1a0d9fa468ff88d47d2edd94fa73f55ec6a5d9a415a39ee9c71084e87e2a",
+      "skillSha256": "ec793a6e040447f50e794c3909d0a9831d345966d2e0ea76394f4010190f7b72",
       "agentSha256": "f0f0b8e7dfd8491a621837b50bc4945e19d3e956eb5e52fc6659d13eecd2bac0"
     },
     "review-perf": {
       "skill": "review-perf/SKILL.md",
       "agent": "agents/principal-review-perf.md",
-      "skillSha256": "fcdc3d1eda4bf94dfbbc2aeafd696febe9dead29dc46de3feb9d54775cf2de9b",
+      "skillSha256": "4964ac7c1aebacfc1648ba6dae9e3faa60cb5377705209c9a8e46fd7c7d38a49",
       "agentSha256": "024a764c01859f3f7dbb9eb51df3f7d7bb8d89632a1e17cdbbe4bf7c79ba540f"
     },
     "test-engineer": {
@@ -59,14 +59,26 @@
     "orchestrator": {
       "skill": "orchestrator/SKILL.md",
       "agent": "agents/principal-orchestrator.md",
-      "skillSha256": "b225f6dabd048f87f992acba66d3faaf70f29161012b1363c53f3ac5cbc1e7ea",
-      "agentSha256": "83cc0fcbd9524422928075ae7fe5396636178b03734265d9efc850be8db00b76"
+      "skillSha256": "303edea845e4bd06c3879f3d65b45fa19d7692ea28c4ded16c19b1a957fecad5",
+      "agentSha256": "871fd1442dc5527c9b59479174c478241bb6aa977550d6932d656d1c35ddd1b6"
     },
     "refactor": {
       "skill": "refactor/SKILL.md",
       "agent": "agents/principal-refactor.md",
       "skillSha256": "cd8a962c16db530cfe7c1fa0adb89b67f3e6120dff1b9e32e522c23160a2bc66",
       "agentSha256": "dce67d181f806aa95d22384daef1c052fded86d339323939b24be29ca22261df"
+    },
+    "qa": {
+      "skill": "qa/SKILL.md",
+      "agent": "agents/principal-qa.md",
+      "skillSha256": "95f2626f2c96f5fdea3528ffa4412b933f3127cc71b204248f397cb1ae7c10b1",
+      "agentSha256": "468ad7c893e55779c734ebb848a0be1ae321018f187d6732addf46b01a68e54d"
+    },
+    "red-team": {
+      "skill": "red-team/SKILL.md",
+      "agent": "agents/principal-red-team.md",
+      "skillSha256": "0b51d130c74407a2e72eb945ddfee67b2585feb100eb6c11a2ada08b98f0b8e5",
+      "agentSha256": "7c7eacb853f7e7717900770f6be354b83322160ee8ed1d14c5e6717b5250db17"
     }
   }
 }

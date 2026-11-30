@@ -3,11 +3,10 @@ name: review
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use to review code before it lands — "review this", "is this ready to merge", "check
-  this diff", "simplify this", "is this over-engineered", or after any non-trivial
-  implementation. Covers both correctness (bugs, edge cases, error handling, test quality,
-  security) and simplicity (dead code, needless abstraction, unneeded dependencies).
-  Use the test-quality reference when reviewing tests.
+  Use to review code before it lands — "review this", "is this ready to merge", "check this
+  diff", "simplify this", "is this over-engineered" — or after non-trivial implementation. Covers
+  correctness (bugs, edge cases, errors, tests, security) and simplicity (dead code, needless
+  abstraction, dependencies).
 allowed-tools: read, grep, find, ls, context:files
 ---
 
@@ -99,7 +98,8 @@ posting authorized separately through Git-Ops.
 ## Right-sizing
 A described nonbehavioral typo may get a one-line verdict. A tiny change to a normative MUST,
 authority, security or failure semantics still needs evidence. Depth follows impact and uncertainty,
-not diff length.
+not diff length. A small fix whose covering test passes needs no separate review unless one is
+requested; spend at most one reviewer on medium work and add a second only for a distinct question.
 
 
 ## Output — review verdict

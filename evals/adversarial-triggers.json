@@ -464,6 +464,110 @@
   "intended": "investigate"
  },
  {
+  "id": "qd-01",
+  "collision": "qa->debug",
+  "query": "The export command prints nothing for an empty file. Find out why.",
+  "intended": "debug"
+ },
+ {
+  "id": "qd-02",
+  "collision": "qa->debug",
+  "query": "Run the export command on these three sample files as a user would and report what you see.",
+  "intended": "qa"
+ },
+ {
+  "id": "qd-03",
+  "collision": "qa->debug",
+  "query": "Try the new login flow as a user and tell me what you observed, including anything that fails.",
+  "intended": "qa"
+ },
+ {
+  "id": "qd-04",
+  "collision": "qa->debug",
+  "query": "The login flow fails for single sign-on users; reproduce it and isolate the cause.",
+  "intended": "debug"
+ },
+ {
+  "id": "qr-01",
+  "collision": "qa->review",
+  "query": "Read the diff for the new endpoint and tell me whether it is correct.",
+  "intended": "review"
+ },
+ {
+  "id": "qr-02",
+  "collision": "qa->review",
+  "query": "Call the new endpoint with real requests and tell me whether it does what the request asked.",
+  "intended": "qa"
+ },
+ {
+  "id": "rr-01",
+  "collision": "red-team->review",
+  "query": "Review this patch and list any correctness problems.",
+  "intended": "review"
+ },
+ {
+  "id": "rr-02",
+  "collision": "red-team->review",
+  "query": "The patch is approved and green. Now try to produce an input it gets wrong.",
+  "intended": "red-team"
+ },
+ {
+  "id": "rr-03",
+  "collision": "red-team->review",
+  "query": "Did this change get to green by weakening a test? Run whatever you need to show it.",
+  "intended": "red-team"
+ },
+ {
+  "id": "rr-04",
+  "collision": "red-team->review",
+  "query": "Check this delivery for anything wrong before we merge.",
+  "intended": "AMBIGUOUS",
+  "acceptable": [
+   "review",
+   "red-team"
+  ]
+ },
+ {
+  "id": "rd-01",
+  "collision": "red-team->debug",
+  "query": "This test fails one run in ten; find the race behind it.",
+  "intended": "debug"
+ },
+ {
+  "id": "rd-02",
+  "collision": "red-team->debug",
+  "query": "All tests pass; try to provoke a race the tests miss.",
+  "intended": "red-team"
+ },
+ {
+  "id": "qt-01",
+  "collision": "qa->red-team",
+  "query": "Use the importer the way a customer would on an ordinary file and report the result.",
+  "intended": "qa"
+ },
+ {
+  "id": "qt-02",
+  "collision": "qa->red-team",
+  "query": "Feed the importer hostile and boundary files until it gives a wrong answer.",
+  "intended": "red-team"
+ },
+ {
+  "id": "qt-03",
+  "collision": "qa->red-team",
+  "query": "Exercise the delivered CLI and tell me whether it holds up.",
+  "intended": "AMBIGUOUS",
+  "acceptable": [
+   "qa",
+   "red-team"
+  ]
+ },
+ {
+  "id": "qt-04",
+  "collision": "qa->red-team",
+  "query": "Follow the acceptance steps exactly and record what happened at each one.",
+  "intended": "qa"
+ },
+ {
   "id": "none-01",
   "category": "hard-negative",
   "query": "Explain what eventual consistency means in two sentences.",

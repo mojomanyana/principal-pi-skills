@@ -1,6 +1,6 @@
 {
   "name": "principal-pi-skills",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "description": "Five core principal engineering skills (architect, build, review, debug, git-ops) and passive Pi 1.6 verification/routing extensions.",
   "license": "MIT",
   "author": "Nemanja Alavanja",
@@ -42,7 +42,9 @@
       "./review-perf",
       "./test-engineer",
       "./orchestrator",
-      "./refactor"
+      "./refactor",
+      "./qa",
+      "./red-team"
     ],
     "prompts": [
       "./prompts"
@@ -73,6 +75,8 @@
     "test-engineer/SKILL.md",
     "orchestrator/SKILL.md",
     "refactor/SKILL.md",
+    "qa/SKILL.md",
+    "red-team/SKILL.md",
     "prompts/*.md",
     "agents/*.md",
     "scripts/install-agents.mjs",

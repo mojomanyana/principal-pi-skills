@@ -44,6 +44,8 @@ const SOURCE_NAMES = [
   "principal-investigate.md",
   "principal-orchestrator.md",
   "principal-plan.md",
+  "principal-qa.md",
+  "principal-red-team.md",
   "principal-refactor.md",
   "principal-review-perf.md",
   "principal-review-security.md",
