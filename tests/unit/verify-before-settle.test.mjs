@@ -88,6 +88,39 @@ test("treats node -e and python -c verification commands as passing checks", asy
   }
 });
 
+// Breaks if VERIFY_CMD_RE stops matching stdin scripts (`node -`, heredocs) or newline-separated commands:
+// in the 2026-11-30 benchmark run 9 of 30 sessions verified this way and were still nudged, which cost a
+// turn and replaced the final answer with a verification report.
+test("treats stdin and heredoc scripts and newline-separated commands as passing checks", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    for (const command of [
+      "node - <<'NODE'\nconst assert = require('node:assert/strict');\nNODE",
+      "node <<'EOF'\nconsole.log(1)\nEOF",
+      "set -e\nnode - <<'NODE'\nrequire('./a.cjs')\nNODE",
+      "python3 - <<'PY'\nassert True\nPY",
+    ]) {
+      const { fire, runTool } = createHarness(fn);
+      await fire("before_agent_start", {});
+      await runTool("c1", "edit", { path: "greet.cjs" }, false);
+      await new Promise((r) => setTimeout(r, 5));
+      await runTool("c2", "bash", { command }, false);
+      assert.equal(await fire("agent_before_settle", { entries: [] }), undefined, command);
+    }
+    const { fire, runTool } = createHarness(fn);
+    await fire("before_agent_start", {});
+    await runTool("c1", "edit", { path: "greet.cjs" }, false);
+    await new Promise((r) => setTimeout(r, 5));
+    await runTool("c2", "bash", { command: "node --check greet.cjs" }, false);
+    const nudge = await fire("agent_before_settle", { entries: [] });
+    assert.equal(nudge?.continue, true, "a syntax check alone is not a passing check");
+    // Breaks if the nudge stops asking for the complete final answer (conflicts and choices were lost).
+    assert.match(nudge.entries[0].content, /complete final answer again/);
+  } finally {
+    cleanup();
+  }
+});
+
 test("preserves Daddy review continuations and terminal blocked decisions", async () => {
   const { fn, cleanup } = await loadExtension();
   try {

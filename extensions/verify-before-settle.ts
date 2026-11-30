@@ -6,7 +6,7 @@
 // when pi-daddy-cold-review already requested a continuation on the same settle boundary).
 
 const VERIFY_CMD_RE =
-  /(?:^|[;&|]\s*)(?:(?:npx|pnpm|yarn|bun)\s+(?:test|vitest|jest|mocha|tsc|eslint|biome|check|run\s+(?:test|check|lint|typecheck|build))\b|npm\s+(?:test|run\s+(?:test|check|lint|typecheck|build))\b|node\s+(?:--test\b|-e\b|--eval\b|--input-type=\S+|[\w./-]+\.(?:c|m)?js\b)|python3?\s+(?:-m\s+(?:pytest|unittest)\b|-c\b|[\w./-]+\.py\b)|(?:bash|sh)\s+[\w./-]*test[\w./-]*|(?:vitest|jest|mocha|pytest|tsc|eslint|biome)\b|(?:cargo|go)\s+(?:test|check|vet)\b)/i;
+  /(?:^|[;&|\n(]\s*)(?:(?:npx|pnpm|yarn|bun)\s+(?:test|vitest|jest|mocha|tsc|eslint|biome|check|run\s+(?:test|check|lint|typecheck|build))\b|npm\s+(?:test|run\s+(?:test|check|lint|typecheck|build))\b|node\s+(?:--test\b|-e\b|--eval\b|--input-type=\S+|-(?=\s|$)|<<|[\w./-]+\.(?:c|m)?js\b)|python3?\s+(?:-m\s+(?:pytest|unittest)\b|-c\b|-(?=\s|$)|<<|[\w./-]+\.py\b)|(?:bash|sh)\s+[\w./-]*test[\w./-]*|(?:vitest|jest|mocha|pytest|tsc|eslint|biome)\b|(?:cargo|go)\s+(?:test|check|vet)\b)/i;
 
 const WHOLE_FS_SCAN_RE =
   /(?:^|[;&|]\s*)(?:find\s+\/(?:\s|$)|(?:grep|egrep|fgrep|rg)\s+(?:[^\n]*\s)?\/(?:\s|$))/;
@@ -161,8 +161,8 @@ export default function verifyBeforeSettleExtension(pi) {
     nudgesUsed++;
     const fileList = [...editedFiles].slice(0, 6).join(", ");
     const reason = lastVerifyFailCmd
-      ? `Your last verification command failed (${lastVerifyFailCmd}). Fix the issue and re-verify before finishing.`
-      : `You edited ${fileList} after your last passing check. Run the relevant tests or executable verification (including edge cases) and confirm they pass before concluding.`;
+      ? `Your last verification command failed (${lastVerifyFailCmd}). Fix the issue and re-verify before finishing, then give your complete final answer again.`
+      : `You edited ${fileList} after your last passing check. Run the relevant tests or executable verification (including edge cases) and confirm they pass before concluding. Then give your complete final answer again: what changed, any requirement conflict and the choice you made.`;
 
     return {
       entries: [
