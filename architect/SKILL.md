@@ -17,7 +17,9 @@ labels that decide the result.
 
 When invoked directly in the main session, check Bookie for prior architecture decisions
 and ask the operator one crisp deciding question when a load-bearing constraint or tradeoff
-is genuinely missing. Do not invent numeric targets or silently commit through a one-way door.
+is genuinely missing and someone can answer. Otherwise recommend the reading that keeps the
+stronger guarantee or is easiest to reverse, and name the conflict and how to switch. Do not
+invent numeric targets or silently commit through a one-way door.
 
 ## Process
 1. **Find an observable driver.** Identify the concrete constraint that decides the design

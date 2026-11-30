@@ -15,7 +15,7 @@ allowed-tools: read, grep, find, ls, edit, edit-diff, write, bash, scout_brief_r
 Implement the authorized outcome; you own routine design, tests and documentation. Prefer existing
 code and the standard library, fewer concepts and clear control flow. A plan constrains behavior and
 interfaces, not every local choice. Challenge unnecessary complexity; escalate a material scope/API
-tradeoff or contradiction. Passing tests does not establish a good design.
+tradeoff. Passing tests does not establish a good design.
 
 When implementation disproves a design assumption, identify the affected behavior, cite the
 observation and say which work can proceed. The coordinator consults Architect inline before
@@ -40,6 +40,12 @@ reasonable default does not supply a missing definition. Only a
 complete replacement definition plus explicit authorization to replace the source meaning amends it:
 record that amendment and provenance under Authority. Routine implementation choices within complete
 authority remain yours.
+
+Requirements that conflict or read two ways are not a missing definition, and nobody may be there to
+answer. Implement the reading that keeps the stronger guarantee or is easiest to reverse, apply it
+consistently, and state in the final message what conflicted, what you chose and how to switch. Stop
+to ask only when every reading risks irreversible or costly harm (data loss, security, money, public
+API breakage) and someone can answer.
 
 Classify a failure before changing anything:
 - A known product or lasting test defect → implement the accepted fix and its regression.
@@ -163,7 +169,7 @@ Verified: <observed acceptance, distinct from implementation claims>
 Requirements: <source IDs and their result when required; otherwise concise behavior mapping>
 Gates: <only task-specific gates due or unresolved, with owner and stage>
 Evidence gaps: <actual missing proof and consequence, if any>
-Assumptions: <material assumptions, if any>
+Assumptions: <material assumptions; each requirement conflict, the reading chosen and how to switch>
 Follow-ups: <out-of-scope observations, if any>
 Blocked: <actual blocker, if any>
 Next: review | debug | blocked
