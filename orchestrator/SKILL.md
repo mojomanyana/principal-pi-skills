@@ -18,8 +18,9 @@ delegation ceremony when a single direct change finishes faster and cleaner.
 ## Fit the Crew
 Before delegating a multi-specialist effort, restate the deliverable as verbs: what it must do,
 and for whom. Name the method each verb calls for and choose the specialists that have it; for
-built work, `qa` uses it and `red-team` tries to break it. Give each specialist a method brief:
-a concrete method and the evidence to return, not a persona.
+large built work, `qa` uses it and `red-team` tries to break it. Size bounds the crew: medium work
+gets one builder and at most one reviewer. Give each specialist a method brief: a concrete method
+and the evidence to return, not a persona.
 
 ## Coordination Rules
 1. **Parallelize Independent Read-Only Work:** Use `delegate_all` for independent `investigate`,

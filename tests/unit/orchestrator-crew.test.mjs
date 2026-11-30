@@ -123,6 +123,15 @@ for (const rel of GENERATED) {
     has(section(rel, "Fit the Crew"), ["`qa` uses it", "`red-team` tries to break it"], `${rel} crew step`);
   });
 
+  // Breaks if the crew step again sends `qa` and `red-team` at every built change, or drops the
+  // medium-size bound (the 2026-11-30 benchmark: a complex task ran 8 children in Ambitious).
+  test(`${rel}: the crew follows the task size`, () => {
+    has(section(rel, "Fit the Crew"), [
+      "large built work, `qa` uses it",
+      "Size bounds the crew: medium work gets one builder and at most one reviewer.",
+    ], `${rel} crew step`);
+  });
+
   // Breaks if the routing rule is deleted, stops naming a source of findings, or sends findings
   // somewhere other than the specialist that owns the code at fault.
   test(`${rel}: findings are routed to the specialist that owns the code at fault`, () => {

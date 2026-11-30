@@ -83,4 +83,12 @@ test("bootstrap sizes the task first and keeps the small path self-sufficient", 
   assert.match(text, /- `medium`:.*at most one independent review/);
   assert.match(text, /- `large`:.*`delegate_tournament` belong here or when requested/);
   assert.match(text, /`delegate_tournament` on request, or at large size/);
+  // The same three definitions appear in pi-daddy's src/kernel/work-mode.ts, whose Ambitious hook bounds delegation
+  // by the stated size; change both together.
+  for (const definition of [
+    "`small`: one or two files, behaviour fixed by the request or an existing test, no contract, schema, security or public API change",
+    "`medium`: several files, or behaviour no test pins yet, inside existing contracts",
+    "`large`: a new module or contract, a shared boundary, or depth the user asked for",
+  ])
+    assert.ok(text.includes(definition), `bootstrap defines ${definition.split(":")[0]}`);
 });
