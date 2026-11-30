@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.1.0 - 2026-11-30
+
+- New `qa` and `red-team` skills and delegated agents run the delivered change and never edit it. `qa` uses it through its real interface and returns findings with reproduction steps; `red-team` looks for inputs where the delivery is wrong while its acceptance check passes. Both hold `bash` with no edit tools. The orchestrator grants `agent:qa` and `agent:red-team`, fits its crew to the task and routes each finding to the specialist that owns the code. Standalone subagent installs should re-run `principal-pi-agents` to add the two definitions.
+- The bootstrap asks for a one-line size (small, medium, large) before choosing a workflow. Small edits use no skill, plan or delegation; medium loads one skill with at most one review; the orchestrator's crew and tournaments are for large work. The size definitions match pi-daddy 1.4.0's Ambitious guidance word for word.
+- Conflicting requirements are resolved instead of ending on a question: implement the reading with the stronger guarantee or the easiest reversal, and state the conflict, the choice and how to switch.
+- The plan contract opens with an Outcome Contract: what must be true, an outside check, a hard target where one exists, and one plausible wrong answer the check must catch. The new `/principal-deeper` prompt rewrites a request to be deeper rather than bigger.
+- Shorter skill descriptions in Pi's skill listing (1,423 to 1,330 tokens for all skills).
+- Verify-before-settle counts heredoc and stdin scripts (`node - <<'NODE'`) and commands after a newline as verification; `node --check` alone still does not. After a nudge the model is asked for its complete final answer again.
+
 ## 7.0.0 - 2026-11-28
 
 - Named review, review-security and review-perf delegates share a checkout with read-only tools. Coordinators upgrading from 6.x should supply review evidence as files and assign shell verification and edits to build or test-engineer.
