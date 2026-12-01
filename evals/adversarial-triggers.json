@@ -626,5 +626,29 @@
   "category": "hard-negative",
   "query": "Define idempotency without applying it to a system.",
   "intended": "NO_SKILL"
+ },
+ {
+  "id": "none-11",
+  "category": "hard-negative",
+  "query": "The last page of paginate() is off by one and the existing test shows it; fix it.",
+  "intended": "NO_SKILL"
+ },
+ {
+  "id": "none-12",
+  "category": "hard-negative",
+  "query": "Make slugify strip trailing dashes in src/slugify.js; the test already expects it.",
+  "intended": "NO_SKILL"
+ },
+ {
+  "id": "none-13",
+  "category": "hard-negative",
+  "query": "splitBill shares must add up to the total; the failing test pins it. Fix the rounding.",
+  "intended": "NO_SKILL"
+ },
+ {
+  "id": "none-14",
+  "category": "hard-negative",
+  "query": "keepWip should skip files ending in .tmp, as the request says; change that one function.",
+  "intended": "NO_SKILL"
  }
 ]

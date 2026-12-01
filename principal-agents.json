@@ -11,7 +11,7 @@
     "build": {
       "skill": "build/SKILL.md",
       "agent": "agents/principal-build.md",
-      "skillSha256": "e78debd9430eb1682d2da583e6d0ef35a8c8cfb2c9cc4e5e30060a698024fe71",
+      "skillSha256": "48b691f18794638629e8ba33277a8a4dc0d8f9268967f2a04fae1b38b4b87201",
       "agentSha256": "fa16b75d7d9179c4e7e1ed5301194fef86c14e75e782d0d3d6e6896e4c42bb17"
     },
     "review": {
