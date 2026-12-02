@@ -98,8 +98,10 @@ posting authorized separately through Git-Ops.
 ## Right-sizing
 A described nonbehavioral typo may get a one-line verdict. A tiny change to a normative MUST,
 authority, security or failure semantics still needs evidence. Depth follows impact and uncertainty,
-not diff length. A small fix whose covering test passes needs no separate review unless one is
-requested; spend at most one reviewer on medium work and add a second only for a distinct question.
+not diff length. Review count follows size: a small fix whose covering test passes needs no separate
+review unless one is requested; spend at most one reviewer on medium work and add a second at large
+only for a distinct question. After a passing review, a later fix gets a check of only what changed,
+not a fresh complete review.
 
 
 ## Output — review verdict

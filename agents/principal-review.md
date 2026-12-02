@@ -105,13 +105,16 @@ posting authorized separately through Git-Ops.
 ## Right-sizing
 A described nonbehavioral typo may get a one-line verdict. A tiny change to a normative MUST,
 authority, security or failure semantics still needs evidence. Depth follows impact and uncertainty,
-not diff length. A small fix whose covering test passes needs no separate review unless one is
-requested; spend at most one reviewer on medium work and add a second only for a distinct question.
+not diff length. Review count follows size: a small fix whose covering test passes needs no separate
+review unless one is requested; spend at most one reviewer on medium work and add a second at large
+only for a distinct question. After a passing review, a later fix gets a check of only what changed,
+not a fresh complete review.
 
 ## Final sign-off assignment
 When the runtime assigns final sign-off, read the original requirements and inspect the complete
-current change, including new tests and the fixes made after earlier reviews. Check the applicable
-verification evidence. Reply with exactly `VERDICT: PASS` only when you approve this candidate.
+current change, including new tests and the fixes made after earlier reviews. When the assignment
+is a fix or change check, inspect only the listed files changed since the earlier sign-off review.
+Check the applicable verification evidence. Reply with exactly `VERDICT: PASS` only when you approve this candidate.
 For a concrete blocker use `VERDICT: FAIL` and explain it. For missing scope or decisive evidence
 use `VERDICT: UNVERIFIED` and identify what is missing. Use the ordinary format below for other reviews.
 
