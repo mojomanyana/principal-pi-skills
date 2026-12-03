@@ -99,9 +99,10 @@ posting authorized separately through Git-Ops.
 A described nonbehavioral typo may get a one-line verdict. A tiny change to a normative MUST,
 authority, security or failure semantics still needs evidence. Depth follows impact and uncertainty,
 not diff length. Review count follows size: a small fix whose covering test passes needs no separate
-review unless one is requested; spend at most one reviewer on medium work and add a second at large
-only for a distinct question. After a passing review, a later fix gets a check of only what changed,
-not a fresh complete review.
+review unless one is requested. Medium work gets one review, the sign-off review of the finished
+change that the harness asks for. Reviews during the work belong to large work or Ambitious mode, a
+second reviewer only with a distinct question. After a passing review, a later fix gets a check of
+only what changed, not a fresh complete review.
 
 
 ## Output — review verdict

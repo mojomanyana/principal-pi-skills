@@ -11,14 +11,14 @@
     "build": {
       "skill": "build/SKILL.md",
       "agent": "agents/principal-build.md",
-      "skillSha256": "f45df2a54750042e1ea96d42500432e7c595535861cb07552932556902fb0508",
-      "agentSha256": "bb015e9fc9443a7eac2e84a8bdae28e6f6f184a8bc882c9d5968fa409d0f68ea"
+      "skillSha256": "c71c15a6a62a5dc08ec3edfc60bef9284fa2f0149d9a4edd26f668c6e180f208",
+      "agentSha256": "ca56f8a9c670466ebd23bb13be2e52d83af9dd1ad562c317e9a1a5562295f834"
     },
     "review": {
       "skill": "review/SKILL.md",
       "agent": "agents/principal-review.md",
-      "skillSha256": "19a487f68ebd1609ab0d3d3340d3c0c64bef15a8ea21fb7cd2f519b1c7161cd8",
-      "agentSha256": "1a252724e89f737ca174a642f7deedcc494ce4b226879d3cdf93ca91b782630d"
+      "skillSha256": "5354ec8ed7e16772d412ff13dad636e18d8bf651839d63c0dffbc39678f0cded",
+      "agentSha256": "fed520322346efd8a98be3c3b88c2c60354a068582e848d4a952103e3cc78cfc"
     },
     "debug": {
       "skill": "debug/SKILL.md",
@@ -65,8 +65,8 @@
     "refactor": {
       "skill": "refactor/SKILL.md",
       "agent": "agents/principal-refactor.md",
-      "skillSha256": "37e8fa295686a1fc56495b8e2f8b4344152c295530c9aaf9195e96fd2cfd11af",
-      "agentSha256": "981b776127542464a4161784fe467bd94e82b0e4e413bdc85e423c763ea9b0d5"
+      "skillSha256": "5427d725abe67d6ea39892214646fcd339411136eb92565103ad0029b6511069",
+      "agentSha256": "c279d6eb56eb8ff534c80c5b0d00fd216862e00ee56fbe04d290a4ba53ad25f8"
     },
     "qa": {
       "skill": "qa/SKILL.md",

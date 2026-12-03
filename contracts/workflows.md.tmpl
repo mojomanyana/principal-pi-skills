@@ -46,16 +46,17 @@ verified.
    - If the same failing check repeats, stop repeating the same edit — switch to root-cause diagnosis
      (`debug`) or inspect the full error trace.
 4. **Independent review when warranted.**
-   - Review count follows size: none at small, one reviewer at medium, a second with a distinct
-     question at large, more only on request.
-   - For consequential changes, release gates, or explicit review requests, run independent cold
-     review via `delegate({ agent: "review", ... })` (or `quick_review` / `pi-daddy` Cold Diff
-     Review) against the actual git diff and test output — never pass a summary in place of code.
-   - Resolve accepted findings and verify the final edits. For a reviewed delivery, obtain independent
-     sign-off on the code and tests as they now stand. Give one read-only reviewer the complete change,
-     original requirements and current test evidence. After a passing review, a later fix gets a check
-     of only what changed, not a fresh complete review. If the reviewer cannot finish, report the
-     outstanding review.
+   - Review count follows size: none at small. At medium, start no review yourself: one sign-off
+     review of the finished change happens when the harness asks for it. Reviews during the work
+     belong to large work or Ambitious mode, a second reviewer only with a distinct question, more
+     only on request.
+   - Where a review during the work applies, or the user asked for one, run independent cold
+     review via `delegate({ agent: "review", ... })` (or `quick_review`) against the actual git
+     diff and test output — never pass a summary in place of code.
+   - Resolve accepted findings and verify the final edits. When the harness asks for sign-off, give
+     one read-only reviewer the complete change, original requirements and current test evidence.
+     After a passing review, a later fix gets a check of only what changed, not a fresh complete
+     review. If the reviewer cannot finish, report the outstanding review.
 5. **Finish cleanly (`git-ops`).**
    - Summarize what changed, what was verified (exact commands and results), and any remaining gaps
      or follow-ups. Never force-push, tag, or delete branches without explicit authorization.

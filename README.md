@@ -42,19 +42,19 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 | `architect` | Design structure, boundaries, interfaces, and migrations | inline or subagent (`agents/principal-architect.md`, 334) | 312 |
 | `plan` | Outcome contract, invariant-first breakdown, target files, and verification plan | inline or subagent (`agents/principal-plan.md`, 277) | 228 |
 | `investigate` | Read-only codebase tracing with call paths and file references | subagent (`agents/principal-investigate.md`, 198) or inline | 148 |
-| `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 1977) | 1917 |
-| `refactor` | Behavior-preserving cleanup with characterization checks | inline or subagent (`agents/principal-refactor.md`, 204) | 189 |
+| `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 2004) | 1944 |
+| `refactor` | Behavior-preserving cleanup with characterization checks | inline or subagent (`agents/principal-refactor.md`, 227) | 212 |
 | `test-engineer` | Adversarial edge-case, concurrency, and regression test suites | subagent (`agents/principal-test-engineer.md`, 205) or inline | 169 |
 | `qa` | Uses the built change through its real interface as a user would; reproducible findings, no edits | subagent (`agents/principal-qa.md`, 201) or inline | 190 |
 | `red-team` | Tries to show the delivery is wrong while its checks are green; counterexamples, no edits | subagent (`agents/principal-red-team.md`, 217) or inline | 211 |
-| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1477) or inline | 1319 |
+| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1494) or inline | 1336 |
 | `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 181) or inline | 173 |
 | `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 170) or inline | 160 |
 | `debug` | Reproduce, isolate root cause, apply minimal fix, add regression test | inline or subagent (`agents/principal-debug.md`, 1477) | 1283 |
 | `orchestrator` | Multi-specialist coordinator: fits the crew to the task, routes findings, shares fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 365) or inline | 340 |
 | `git-ops` | Safe branching, commit hygiene, release prep, and recovery playbooks | inline | 2536 |
 
-Named reviewers share a checkout using only `read`, `grep`, `find` and `ls`. Supply the candidate diff, test results and any research or memory excerpts approved for these reviewers as files. The coordinator owns executable follow-up checks and can send a separate `test-engineer` or `build` assignment when needed. Review count follows size: none at small, one reviewer at medium, a second with a distinct question at large. On reviewed work, one independent reviewer checks the complete code and tests; after a passing review, a later fix gets a check of only what changed. A blocked review remains visible in the handoff.
+Named reviewers share a checkout using only `read`, `grep`, `find` and `ls`. Supply the candidate diff, test results and any research or memory excerpts approved for these reviewers as files. The coordinator owns executable follow-up checks and can send a separate `test-engineer` or `build` assignment when needed. Review count follows size: none at small. At medium the coordinator starts no review itself: one sign-off review of the finished change happens when the harness asks for it, and that reviewer checks the complete code and tests. Reviews during the work belong to large work or Ambitious mode, a second reviewer only with a distinct question. After a passing review, a later fix gets a check of only what changed. A blocked review remains visible in the handoff.
 
 `qa` and `red-team` run the delivery with `bash` and no edit tools. `qa` uses it through its real interface the way a user would. `red-team` looks for inputs and conditions where it is wrong while its checks pass, and for ways the check itself was satisfied wrongly. Both create files only in a temporary directory outside the checkout, return findings with the commands that reproduce them, and never fix what they find. The `orchestrator` sends each finding to the specialist that owns the code at fault.
 

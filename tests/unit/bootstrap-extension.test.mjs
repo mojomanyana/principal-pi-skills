@@ -80,7 +80,7 @@ test("bootstrap sizes the task first and keeps the small path self-sufficient", 
   assert.match(small, /This note is the whole procedure/);
   assert.match(small, /run the covering test once/);
   assert.match(small, /No skill file, plan, discovery sweep, new test file, review or delegation\./);
-  assert.match(text, /- `medium`:.*at most one independent review/);
+  assert.match(text, /- `medium`:.*start no review yourself\./);
   assert.match(text, /- `large`:.*`delegate_tournament` belong here or when requested/);
   assert.match(text, /`delegate_tournament` on request, or at large size/);
   // The same three definitions appear in pi-daddy's src/kernel/work-mode.ts, whose Ambitious hook bounds delegation
