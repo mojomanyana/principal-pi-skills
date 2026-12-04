@@ -18,7 +18,7 @@
       "skill": "review/SKILL.md",
       "agent": "agents/principal-review.md",
       "skillSha256": "5354ec8ed7e16772d412ff13dad636e18d8bf651839d63c0dffbc39678f0cded",
-      "agentSha256": "fed520322346efd8a98be3c3b88c2c60354a068582e848d4a952103e3cc78cfc"
+      "agentSha256": "473f7d902e4a3cd37206129a6138ea4224be893a4377838eba0dda9de09bd378"
     },
     "debug": {
       "skill": "debug/SKILL.md",

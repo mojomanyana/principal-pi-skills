@@ -142,10 +142,13 @@ only what changed, not a fresh complete review.
 ## Final sign-off assignment
 When the runtime assigns final sign-off, read the original requirements and inspect the complete
 current change, including new tests and the fixes made after earlier reviews. When the assignment
-is a fix or change check, inspect only the listed files changed since the earlier sign-off review.
-Check the applicable verification evidence. Reply with exactly `VERDICT: PASS` only when you approve this candidate.
-For a concrete blocker use `VERDICT: FAIL` and explain it. For missing scope or decisive evidence
-use `VERDICT: UNVERIFIED` and identify what is missing. Use the ordinary format below for other reviews.
+is a fix, change or evidence check, inspect only what it lists. The assignment's definition of a
+blocker and its answer format replace this contract's severity rules and output format: a finding
+that meets none of its four kinds is a note, and notes never fail the review. Judge runs from the
+evidence section the runtime recorded; do not ask for a run it already shows. Do not reverse an
+earlier finding the worker followed unless the request requires it. `VERDICT: FAIL` means at least
+one blocker; `VERDICT: UNVERIFIED` means no blocker and something the request asks is unconfirmed.
+Use the ordinary format below for other reviews.
 {{/agent}}
 
 ## Output — review verdict

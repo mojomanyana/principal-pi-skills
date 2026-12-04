@@ -63,7 +63,19 @@ test("build, review and refactor right-sizing: no self-started review at medium,
     assert.match(read(path), /Medium work gets one review, the sign-off review of the finished change that the harness asks for\./, path);
     assert.doesNotMatch(read(path), /start no review yourself/, path);
   }
-  assert.match(read("agents/principal-review.md"), /When the assignment is a fix or change check, inspect only the listed files/);
+  assert.match(read("agents/principal-review.md"), /When the assignment is a fix, change or evidence check, inspect only what it lists/);
+});
+
+// Breaks if the sign-off reviewer's contract stops deferring to the runtime's definition of a blocker and its answer
+// format, or stops telling UNVERIFIED (no blocker, something unconfirmed) from FAIL. pi-daddy decision 2026-12-04: the
+// Luna reviewer check failed most correct deliveries on findings no request asked for.
+test("the sign-off reviewer follows the assignment's definition of a blocker and reads runs from its evidence", () => {
+  const agent = read("agents/principal-review.md");
+  assert.match(agent, /The assignment's definition of a\s+blocker and its answer format replace this contract's severity rules and output format/);
+  assert.match(agent, /notes never fail the review/);
+  assert.match(agent, /Judge runs from the\s+evidence section the runtime recorded/);
+  assert.match(agent, /`VERDICT: UNVERIFIED` means no blocker and something the request asks is unconfirmed/);
+  assert.doesNotMatch(read("review/SKILL.md"), /assignment's definition of a/, "an interactive review keeps its own rules");
 });
 
 test("workflow prompts and README: review at medium is the sign-off the harness asks for, with no fresh sign-off after every change", () => {
