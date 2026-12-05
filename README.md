@@ -47,7 +47,7 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 | `test-engineer` | Adversarial edge-case, concurrency, and regression test suites | subagent (`agents/principal-test-engineer.md`, 205) or inline | 169 |
 | `qa` | Uses the built change through its real interface as a user would; reproducible findings, no edits | subagent (`agents/principal-qa.md`, 201) or inline | 190 |
 | `red-team` | Tries to show the delivery is wrong while its checks are green; counterexamples, no edits | subagent (`agents/principal-red-team.md`, 217) or inline | 211 |
-| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1535) or inline | 1336 |
+| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1481) or inline | 1279 |
 | `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 181) or inline | 173 |
 | `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 170) or inline | 160 |
 | `debug` | Reproduce, isolate root cause, apply minimal fix, add regression test | inline or subagent (`agents/principal-debug.md`, 1477) | 1283 |

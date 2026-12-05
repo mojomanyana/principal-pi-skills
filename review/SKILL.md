@@ -109,22 +109,15 @@ only what changed, not a fresh complete review.
 ```
 ## Review: <change, one line>
 Verdict: APPROVE | APPROVE-WITH-NITS | CHANGES-REQUESTED | UNVERIFIED
-Scope: task | integrated | scoped-repair — <baseline and covered boundary>
-Authority: <source/definition references; exact task and plan/map if present>
-Candidate: <reviewed identity; whether reused evidence matches>
-Intent: <original objective, constraints and verified current amendments>
-Judgments: domain quality <pass/fail/unverified>; goal alignment <pass/fail/unverified>; evidence sufficiency <pass/fail/unverified>
-Requirement reconciliation: <source ID → map/implementation/evidence; omissions and gate results>
-Evidence gaps: <missing/stale evidence and consequence> | none
-Follow-ups: <out-of-scope observations; full review needed?> | none
-Workspace: <candidate path or supplied diff reviewed>
-Verified: <tests run + result verbatim; paths exercised; or what blocked verification>
+Scope: task | integrated | scoped-repair — <baseline>
+Checked: <what you read; the tests or recorded runs you relied on, with their results>
 Findings:
-  [REV-001] [BLOCKER] file:line — <defect + violated source locator/definition> → <fix + acceptance condition>
+  [REV-001] [BLOCKER] file:line — <defect, with the input, request line or broken caller that shows it> → <fix>
   [REV-002] [SHOULD-FIX] file:line — … → …
-  [REV-003] [SIMPLIFY] file:line — <show the smaller version>
+  [REV-003] [SIMPLIFY] file:line — <the smaller version>
   [REV-004] [NIT] …
-Top concern: <the one thing most worth the author's attention>
+Evidence gaps: <what is unconfirmed and why> | none
+Follow-ups: <out-of-scope observations; full review needed?> | none
 Next: build | evidence | git-ops
 ```
 
