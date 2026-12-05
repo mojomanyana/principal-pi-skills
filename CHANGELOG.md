@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.2.0 - 2026-12-05
+
+- Review count follows size: a small fix whose covering test passes needs no separate review, medium work starts no review of its own and gets one sign-off review of the finished change when the harness asks for it, and reviews during the work belong to large work or Ambitious mode. After a passing review, a later fix gets a check of only what changed.
+- In a final sign-off assignment, the reviewer follows the runtime's definition of a blocker and answer format (pi-daddy 1.6.0) instead of this contract's own severity rules: a finding that meets none of its kinds is a note and never fails the review, runs are judged from the evidence section the runtime recorded, an earlier finding the worker followed is not reversed unless the request requires it, and `VERDICT: UNVERIFIED` means no blocker and something unconfirmed.
+
 ## 7.1.1 - 2026-12-01
 
 - Small fixes no longer load the `build` skill. Its description now says it is not for one- or two-file edits whose behaviour the request or a test already fixes, and points at Principal Routing; the bootstrap's `small` line adds "This overrides any instruction to load a matching skill." In 7.1.0 runs, Pi's instruction to load a skill whose description matches made sessions read `build/SKILL.md` before sizing one-line fixes. Pi's first request grows by about 27 o200k proxy tokens (skill list 1,330 to 1,353).

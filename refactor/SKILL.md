@@ -21,3 +21,10 @@ Improve clarity, modularity, and maintainability without changing observable con
 3. **Mandatory Verification Before Completion:** Re-run the full relevant test/typecheck/lint
    suite after the final edit. Report exact commands, observed results, files changed, and
    anything still unverified.
+
+## Right-sizing
+Review count follows size: a small refactor whose covering tests pass needs no review unless
+requested. At medium, start no review yourself: one sign-off review of the finished change happens
+when the harness asks for it. Reviews during the work belong to large work or Ambitious mode, a
+second reviewer only with a distinct question. After a passing review, a later fix gets a check of
+only what changed, not a fresh complete review.

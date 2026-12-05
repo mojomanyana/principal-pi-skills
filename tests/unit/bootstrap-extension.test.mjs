@@ -79,8 +79,8 @@ test("bootstrap sizes the task first and keeps the small path self-sufficient", 
   assert.ok(small, "small size has its own rule");
   assert.match(small, /This note is the whole procedure/);
   assert.match(small, /run the covering test once/);
-  assert.match(small, /No skill file, plan, discovery sweep, new test file or delegation\./);
-  assert.match(text, /- `medium`:.*at most one independent review/);
+  assert.match(small, /No skill file, plan, discovery sweep, new test file, review or delegation\./);
+  assert.match(text, /- `medium`:.*start no review yourself\./);
   assert.match(text, /- `large`:.*`delegate_tournament` belong here or when requested/);
   assert.match(text, /`delegate_tournament` on request, or at large size/);
   // The same three definitions appear in pi-daddy's src/kernel/work-mode.ts, whose Ambitious hook bounds delegation
@@ -110,7 +110,7 @@ test("small edits are excluded from the build description and the bootstrap over
   const small = readFileSync(resolve(root, "bootstrap/BOOTSTRAP.md"), "utf8")
     .split("\n")
     .find((line) => line.startsWith("- `small`:"));
-  assert.match(small, /No skill file, plan, discovery sweep, new test file or delegation\. This overrides any instruction to load a matching skill\.$/);
+  assert.match(small, /No skill file, plan, discovery sweep, new test file, review or delegation\. This overrides any instruction to load a matching skill\.$/);
   // The routing corpus keeps small fixes as no-skill probes, so a model run would catch build triggering on them.
   const adversarial = JSON.parse(readFileSync(resolve(root, "evals/adversarial-triggers.json"), "utf8"));
   const smallFixes = adversarial.filter((item) => ["none-11", "none-12", "none-13", "none-14"].includes(item.id));
