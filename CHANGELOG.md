@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.3.0 - 2026-12-06
+
+- The review verdict form is shorter: Verdict, Scope, Checked, Findings, Evidence gaps, Follow-ups and Next. Each blocker names the input, the request line or the broken caller that shows it, then the fix; the limits of what was checked go under Checked and Evidence gaps instead of their own sections.
+- Pairs with pi-daddy 1.7.0, whose sign-off assignment may add a request's `Done when:` lines and ask the reviewer to mark each MET, NOT MET or UNCONFIRMED; this contract's form does not change that.
+
 ## 7.2.0 - 2026-12-05
 
 - Review count follows size: a small fix whose covering test passes needs no separate review, medium work starts no review of its own and gets one sign-off review of the finished change when the harness asks for it, and reviews during the work belong to large work or Ambitious mode. After a passing review, a later fix gets a check of only what changed.

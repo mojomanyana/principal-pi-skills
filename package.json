@@ -1,6 +1,6 @@
 {
   "name": "principal-pi-skills",
-  "version": "7.2.0",
+  "version": "7.3.0",
   "description": "Five core principal engineering skills (architect, build, review, debug, git-ops) and passive Pi 1.6 verification/routing extensions.",
   "license": "MIT",
   "author": "Nemanja Alavanja",
