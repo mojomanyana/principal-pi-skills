@@ -99,3 +99,17 @@ test("workflow prompts and README: review at medium is the sign-off the harness 
   assert.match(readme, changeOnly);
   assert.doesNotMatch(readme, /A subsequent change needs fresh sign-off|one reviewer at medium/);
 });
+
+// Breaks if the reviewer's verdict form grows back the fields the 2026-12-02 strategy review measured as cost
+// without use (authority, candidate, intent, judgments, requirement reconciliation, workspace, top concern), or if a
+// blocker stops carrying what shows it: an input, a request line or a broken caller.
+test("the review verdict form is the verdict, what was checked and findings that show their defect", () => {
+  for (const path of ["review/SKILL.md", "agents/principal-review.md"]) {
+    const form = read(path).split("## Output — review verdict")[1].split("## Output — BLOCKED")[0];
+    for (const field of ["Verdict:", "Scope:", "Checked:", "Findings:", "Evidence gaps:", "Follow-ups:", "Next:"])
+      assert.ok(form.includes(field), `${path}: ${field}`);
+    for (const gone of ["Authority:", "Candidate:", "Intent:", "Judgments:", "Requirement reconciliation:", "Workspace:", "Top concern:", "Verified:"])
+      assert.ok(!form.includes(gone), `${path}: ${gone} is back`);
+    assert.match(form, /\[BLOCKER\] file:line — <defect, with the input, request line or broken caller that shows it>/);
+  }
+});
