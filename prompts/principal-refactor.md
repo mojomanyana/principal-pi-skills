@@ -30,7 +30,7 @@ verified.
 4. **Independent review when warranted.**
    - Review count follows size: none at small. At medium, start no review yourself: one sign-off
      review of the finished change happens when the harness asks for it. Reviews during the work
-     belong to large work or Ambitious mode, a second reviewer only with a distinct question, more
+     belong to large work or a request for one, a second reviewer only with a distinct question, more
      only on request.
    - Where a review during the work applies, or the user asked for one, run independent cold
      review via `delegate({ agent: "review", ... })` (or `quick_review`) against the actual git
