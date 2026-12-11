@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.4.0 - 2026-12-11
+
+- The orchestrator no longer lists `delegate_chain`, which pi-daddy 2.0.0 removed (never called in 282 benchmark sessions). pi-daddy 2.0.0 also starts an older orchestrator that still lists it, without the tool.
+- Reviews during the work belong to large work or a request that asks for one, in either mode. pi-daddy 2.0.0 refuses a review the model starts at medium unless the request asks for one, and Ambitious no longer allows more. The sign-off review still happens when the harness asks for it; in pi-daddy 2.0.0 that is when the request asks for a review, or with its verify review on.
+- `delegate_tournament` is used only when it is offered: pi-daddy 2.0.0 offers it when the user turns it on.
+
 ## 7.3.0 - 2026-12-06
 
 - The review verdict form is shorter: Verdict, Scope, Checked, Findings, Evidence gaps, Follow-ups and Next. Each blocker names the input, the request line or the broken caller that shows it, then the fix; the limits of what was checked go under Checked and Evidence gaps instead of their own sections.

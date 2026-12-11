@@ -153,7 +153,7 @@ fix (one or two files, behaviour fixed by the request or an existing test, no co
 the edit and one run of the covering test: no new test file when one already covers it, no review
 unless requested. Review count follows size: none at small. At medium, start no review yourself: one
 sign-off review of the finished change happens when the harness asks for it. Reviews during the work
-belong to large work or Ambitious mode, a second reviewer only with a distinct question. After a
+belong to large work or a request for one, a second reviewer only with a distinct question. After a
 passing review, a later fix gets a check of only what changed, not a fresh complete review. Other
 clearly specified, reversible, localized work may finish inline with meaningful checks. Honor
 requested review and existing approval boundaries. Authorization, security, schema, public API,

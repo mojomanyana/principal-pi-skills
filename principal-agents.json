@@ -11,14 +11,14 @@
     "build": {
       "skill": "build/SKILL.md",
       "agent": "agents/principal-build.md",
-      "skillSha256": "c71c15a6a62a5dc08ec3edfc60bef9284fa2f0149d9a4edd26f668c6e180f208",
-      "agentSha256": "ca56f8a9c670466ebd23bb13be2e52d83af9dd1ad562c317e9a1a5562295f834"
+      "skillSha256": "3618a15d102fc198a0466cea335158660a16477af34cced8c2571643ad530454",
+      "agentSha256": "8852f53d977319d3359de02e9f4703805c5441fe98b7a02d6d6973245518b2fb"
     },
     "review": {
       "skill": "review/SKILL.md",
       "agent": "agents/principal-review.md",
-      "skillSha256": "4afaf0e1d9b6077b1922ab3e8da1cb0f632376c08d7fe44fd1e04c2d5b79d01f",
-      "agentSha256": "85a303faf4a30740f225037f84c1a575c4c25dcfbe8f0c5535ab6d2857016edb"
+      "skillSha256": "cb4ffde4e61ca5bc61495d02b670f412c7a8bfbb511ff1bfbdf73461440d70f4",
+      "agentSha256": "eb58cdd718d4910a473c700d553fd763d50fedd68317897960e3e919a921c116"
     },
     "debug": {
       "skill": "debug/SKILL.md",
@@ -59,14 +59,14 @@
     "orchestrator": {
       "skill": "orchestrator/SKILL.md",
       "agent": "agents/principal-orchestrator.md",
-      "skillSha256": "303edea845e4bd06c3879f3d65b45fa19d7692ea28c4ded16c19b1a957fecad5",
-      "agentSha256": "871fd1442dc5527c9b59479174c478241bb6aa977550d6932d656d1c35ddd1b6"
+      "skillSha256": "793f3c2234338d1a113d96c3c40fb2f726f63bb12eb112c49ee0e6320943c74d",
+      "agentSha256": "ef6e1b299631568bcc6298091bd934b21f482b098c67c69861431fd50d62ace3"
     },
     "refactor": {
       "skill": "refactor/SKILL.md",
       "agent": "agents/principal-refactor.md",
-      "skillSha256": "5427d725abe67d6ea39892214646fcd339411136eb92565103ad0029b6511069",
-      "agentSha256": "c279d6eb56eb8ff534c80c5b0d00fd216862e00ee56fbe04d290a4ba53ad25f8"
+      "skillSha256": "204ff2d7ed73bf88b5f94d7c92c8f7040f2ba555303a40b8cc9d61050ce74bc8",
+      "agentSha256": "891678184446be98666bf768f52722cfaea5e7b9f9bea25b676b908c55d9559c"
     },
     "qa": {
       "skill": "qa/SKILL.md",

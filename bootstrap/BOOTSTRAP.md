@@ -7,10 +7,10 @@ Size the task before choosing a workflow; state it on one line, e.g. `Size: smal
 Questions need no size: read what answers them, then answer.
 Conflicting or unclear requirements: implement the stronger-guarantee or easier-to-undo reading; finish by naming the conflict, your choice and how to switch. Ask only if every reading risks irreversible harm and someone can answer.
 
-Roles for medium or large work: `plan`, `architect`, `investigate`, `build`, `refactor`, `test-engineer`, `debug`, `orchestrator` (within depth and fanout limits). Reviewers (`review`, `review-security`, `review-perf`) get diff and test evidence as files; reviews during the work belong to large work, Ambitious mode or a request. `git-ops` fits any size: read state first, never rewrite published history, scan for secrets.
+Roles for medium or large work: `plan`, `architect`, `investigate`, `build`, `refactor`, `test-engineer`, `debug`, `orchestrator` (within depth and fanout limits). Reviewers (`review`, `review-security`, `review-perf`) get diff and test evidence as files; reviews during the work belong to large work or a request for one. `git-ops` fits any size: read state first, never rewrite published history, scan for secrets.
 
 Execution habits:
 - Batch independent read-only inspections via `codemode` or `parallel`; run edits and shell checks sequentially.
 - Verify by execution after the final edit. When the harness asks, run one sign-off review of the finished change; after a passing review, a later fix gets a check of only what changed. Report a blocked review as outstanding.
 - After changing a skill with evaluations, run its relevant scenarios via `skill_check_run`; a failed scenario keeps the task open.
-- Use `delegate_tournament` on request, or at large size in Ambitious when competing approaches can be judged concretely.
+- Use `delegate_tournament` only when it is offered: on request, or at large size when competing approaches can be judged concretely.

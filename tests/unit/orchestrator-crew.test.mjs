@@ -73,6 +73,18 @@ for (const rel of GENERATED) {
     }
   });
 
+  // Breaks if `delegate_chain` is named again in either tool line of contracts/orchestrator.md.tmpl. pi-daddy 2.0.0
+  // removed the tool (its decision of 2026-12-11: never called in 282 benchmark sessions); a newer pi-daddy that
+  // dropped its allowance for the name would refuse this orchestrator.
+  test(`${rel}: the tool lines name no removed pi-daddy tool`, () => {
+    const lines = [toolLine(rel, "allowed-tools")];
+    if (rel.startsWith("agents/")) lines.push(toolLine(rel, "tools"));
+    for (const tools of lines) {
+      assert.ok(tools && tools.includes("delegate_all"), `${rel}: the governed delegation tools are listed`);
+      assert.ok(!tools.includes("delegate_chain"), `${rel}: delegate_chain was removed in pi-daddy 2.0.0`);
+    }
+  });
+
   // Breaks if an `agent:<name>` grant is added or kept for a role this package does not ship as
   // a skill, for example after a role is renamed in scripts/generate-contracts.mjs but not here.
   test(`${rel}: every agent grant names a role this package ships`, () => {

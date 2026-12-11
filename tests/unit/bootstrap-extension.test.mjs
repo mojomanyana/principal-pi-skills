@@ -82,9 +82,8 @@ test("bootstrap sizes the task first and keeps the small path self-sufficient", 
   assert.match(small, /No skill file, plan, discovery sweep, new test file, review or delegation\./);
   assert.match(text, /- `medium`:.*start no review yourself\./);
   assert.match(text, /- `large`:.*`delegate_tournament` belong here or when requested/);
-  assert.match(text, /`delegate_tournament` on request, or at large size/);
-  // The same three definitions appear in pi-daddy's src/kernel/work-mode.ts, whose Ambitious hook bounds delegation
-  // by the stated size; change both together.
+  assert.match(text, /`delegate_tournament` only when it is offered: on request, or at large size/);
+  // pi-daddy carried the same three definitions in its Ambitious guidance until 2.0.0 removed that guidance.
   for (const definition of [
     "`small`: one or two files, behaviour fixed by the request or an existing test, no contract, schema, security or public API change",
     "`medium`: several files, or behaviour no test pins yet, inside existing contracts",

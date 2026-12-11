@@ -5,7 +5,9 @@
 // that followed, Standard still took 17 to 18 model calls where plain Pi took about 7: the model started a review,
 // fixed its findings, and the harness's sign-off review then asked for the opposite. pi-daddy now gives a delivered
 // change in Standard one independent check, the sign-off review it asks for itself, and refuses a review the model
-// starts at medium (its AGENTS.md decisions of 2026-12-02 and 2026-12-03); change both together.
+// starts at medium (its AGENTS.md decisions of 2026-12-02 and 2026-12-03); change both together. Since pi-daddy
+// 2.0.0 (decision 2026-12-11) the harness asks for that review only when the request asks for one or verify is on,
+// and allows a review during the work at large size or when the request asks for one, in either mode.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -15,16 +17,16 @@ const root = resolve(import.meta.dirname, "../..");
 const read = (path) => readFileSync(resolve(root, path), "utf8").replace(/\s+/g, " ");
 const changeOnly = /after a passing review, a later fix gets a check of only what changed/i;
 
-// The text is mode-neutral: it holds in pi-daddy's Standard mode, where a review the model starts at medium is
-// refused, and in Ambitious, whose own guidance allows one.
+// The text is mode-neutral: pi-daddy 2.0.0 refuses a review the model starts at medium in both modes unless the
+// request asks for one.
 const signoff = /sign-off review of the finished change/;
-const duringWork = /reviews during the work belong to large work or Ambitious mode/i;
+const duringWork = /reviews during the work belong to large work or a request for one/i;
 
 test("bootstrap: no review at small, none of the model's own at medium, sign-off when the harness asks", () => {
   const text = read("bootstrap/BOOTSTRAP.md");
   assert.match(text, /No skill file, plan, discovery sweep, new test file, review or delegation\./);
   assert.match(text, /- `medium`: [^-]*Load the one matching skill, add tests, start no review yourself\./);
-  assert.match(text, /reviews during the work belong to large work, Ambitious mode or a request\./);
+  assert.match(text, /reviews during the work belong to large work or a request for one\./);
   assert.match(
     text,
     /When the harness asks, run one sign-off review of the finished change; after a passing review, a later fix gets a check of only what changed\./,
