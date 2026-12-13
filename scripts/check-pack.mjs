@@ -39,6 +39,15 @@ const AGENTS = [
 ];
 
 const REQUIRED = [
+  "practice/menu.mjs",
+  "practice/scout/LICENSE",
+  "practice/scout/direct-brief.mjs",
+  "practice/pages/Start-here.html",
+  "practice/pages/Computer-lab.html",
+  "practice/pages/Teaching-recorder.html",
+  "practice/engine/projects/pi-director/planning/standalone.mts",
+  "practice/engine/checks/release-plan.test.mjs",
+  "practice/engine/experiments/teaching/tests.mts",
   "package.json",
   "README.md",
   "LICENSE",

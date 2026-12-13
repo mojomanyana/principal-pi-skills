@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.5.0 - 2026-12-13
+
+- Open `/principal` in Pi to practice citation review, step approvals and caption matching offline. No model tools are added.
+- Run `/principal check` with Node 24 and Git for seven synthetic exercises covering planning, research, memory, learning, computer use, teaching and migration.
+- Use `/principal guide` to find the offline Computer lab and Teaching Studio. Both can be explored without recording.
+
 ## 7.4.0 - 2026-12-11
 
 - The orchestrator no longer lists `delegate_chain`, which pi-daddy 2.0.0 removed (never called in 282 benchmark sessions). pi-daddy 2.0.0 also starts an older orchestrator that still lists it, without the tool.

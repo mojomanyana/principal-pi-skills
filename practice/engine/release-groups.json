@@ -1,0 +1,75 @@
+{
+  "demo-1": {
+    "artifacts": [
+      {
+        "name": "example-demo-1-helper",
+        "version": "1.0.0",
+        "dependencies": []
+      },
+      {
+        "name": "example-demo-1",
+        "version": "1.0.0",
+        "dependencies": [
+          "example-demo-1-helper"
+        ]
+      }
+    ]
+  },
+  "demo-2": {
+    "artifacts": [
+      {
+        "name": "example-demo-2-helper",
+        "version": "1.0.0",
+        "dependencies": []
+      },
+      {
+        "name": "example-demo-2",
+        "version": "1.0.0",
+        "dependencies": [
+          "example-demo-2-helper"
+        ]
+      }
+    ]
+  },
+  "demo-3": {
+    "artifacts": [
+      {
+        "name": "example-demo-3-helper",
+        "version": "1.0.0",
+        "dependencies": []
+      },
+      {
+        "name": "example-demo-3",
+        "version": "1.0.0",
+        "dependencies": [
+          "example-demo-3-helper"
+        ]
+      }
+    ]
+  },
+  "demo-4": {
+    "artifacts": [
+      {
+        "name": "example-demo-4-helper",
+        "version": "1.0.0",
+        "dependencies": []
+      },
+      {
+        "name": "example-demo-4",
+        "version": "1.0.0",
+        "dependencies": [
+          "example-demo-4-helper"
+        ]
+      }
+    ]
+  },
+  "demo-5": {
+    "artifacts": [
+      {
+        "name": "example-demo-5",
+        "version": "1.0.0",
+        "dependencies": []
+      }
+    ]
+  }
+}

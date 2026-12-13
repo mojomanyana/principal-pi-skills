@@ -1,11 +1,11 @@
 # Principal Pi Skills
 
 Five core principal-engineering skills (`architect`, `build`, `review`, `debug`, `git-ops`), thirteen
-named subagent definitions listed in `principal-agents.json`, and two passive Pi 1.6
+named subagent definitions listed in `principal-agents.json`, and two Pi 1.6
 extensions (`bootstrap.ts`, `verify-before-settle.ts`) built for fast, low-token coding loops on
 256K–512K open-weight and frontier flash models.
 
-- **Zero extra Turn-1 tools:** Both extensions are purely passive (`systemPromptOptions.sections`,
+- **Zero extra Turn-1 tools:** Routing and verification use passive hooks (`systemPromptOptions.sections`,
   `tool_call` / `tool_result` hooks, and `before_agent_start` / `agent_end` verification).
 - **Cross-OS (macOS / Linux / Windows):** Pure Node.js + Pi extensions; no Linux-only dependencies.
 - **Native `pi-daddy` binding:** `principal-agents.json` binds `build`, `review`, and `debug` to
@@ -33,6 +33,33 @@ npm exec --package=principal-pi-skills@latest --call "principal-pi-agents instal
 
 ---
 
+## Practice in Pi
+
+Start Pi or run `/reload`, then enter `/principal`. The menu is a user command.
+It adds no model tools and does not change how ordinary Pi prompts reach your provider.
+Use one copy of Principal per profile.
+
+| Command | Try it |
+| --- | --- |
+| `/principal scout` | Choose a quote. See why a partial or invented line is withheld. |
+| `/principal lab` | Approve simulated moves one by one, then match captions. Cancel at any step. |
+| `/principal check` | Confirm a seven-part rehearsal with temporary projects. Allow about a minute. |
+| `/principal guide` | Get the local path to the Computer lab and Teaching Studio. |
+| `/principal status` | Check the installed version and practice limits. |
+
+Use Pi running under **Node 24 or newer** for `lab` and `check`. The full check also needs Git.
+It tests planning after restart, bounded research, memory withdrawal, regression vetoes,
+stale approvals, uncertain teaching examples and migration against fictional Git histories.
+The result applies only to those fixtures. It grants no production approvals.
+
+The exercises need no account, model calls, device access or recording. The browser pages
+can use synthetic exports and WebVTT captions. Teaching Studio can also record your screen and optional microphone after you start recording and give browser permission.
+Keep any recordings and annotations private.
+
+The citation exercise bundles six [Scout 1.4.0](https://github.com/mojomanyana/pi-scout-research/tree/v1.4.0/lib)
+modules under their [MIT license](practice/scout/LICENSE). Install `pi-scout-research`
+separately for its research skills.
+
 ## Skills & Delegated Agents
 
 Every word count below is verified by `node scripts/check-word-budgets.mjs`.
@@ -42,16 +69,16 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 | `architect` | Design structure, boundaries, interfaces, and migrations | inline or subagent (`agents/principal-architect.md`, 334) | 312 |
 | `plan` | Outcome contract, invariant-first breakdown, target files, and verification plan | inline or subagent (`agents/principal-plan.md`, 277) | 228 |
 | `investigate` | Read-only codebase tracing with call paths and file references | subagent (`agents/principal-investigate.md`, 198) or inline | 148 |
-| `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 2004) | 1944 |
-| `refactor` | Behavior-preserving cleanup with characterization checks | inline or subagent (`agents/principal-refactor.md`, 227) | 212 |
+| `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 2006) | 1946 |
+| `refactor` | Behavior-preserving cleanup with characterization checks | inline or subagent (`agents/principal-refactor.md`, 229) | 214 |
 | `test-engineer` | Adversarial edge-case, concurrency, and regression test suites | subagent (`agents/principal-test-engineer.md`, 205) or inline | 169 |
 | `qa` | Uses the built change through its real interface as a user would; reproducible findings, no edits | subagent (`agents/principal-qa.md`, 201) or inline | 190 |
 | `red-team` | Tries to show the delivery is wrong while its checks are green; counterexamples, no edits | subagent (`agents/principal-red-team.md`, 217) or inline | 211 |
-| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1481) or inline | 1279 |
+| `review` | Cold, evidence-backed code review of diffs and behavior | subagent (`agents/principal-review.md`, 1483) or inline | 1281 |
 | `review-security` | Cold read-only security audit (authz, injection, secrets, boundaries) | subagent (`agents/principal-review-security.md`, 181) or inline | 173 |
 | `review-perf` | Cold read-only performance, scaling, and concurrency audit | subagent (`agents/principal-review-perf.md`, 170) or inline | 160 |
 | `debug` | Reproduce, isolate root cause, apply minimal fix, add regression test | inline or subagent (`agents/principal-debug.md`, 1477) | 1283 |
-| `orchestrator` | Multi-specialist coordinator: fits the crew to the task, routes findings, shares fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 365) or inline | 340 |
+| `orchestrator` | Multi-specialist coordinator: fits the crew to the task, routes findings, shares fanout and depth limits | subagent (`agents/principal-orchestrator.md`, 363) or inline | 339 |
 | `git-ops` | Safe branching, commit hygiene, release prep, and recovery playbooks | inline | 2536 |
 
 Named reviewers share a checkout using only `read`, `grep`, `find` and `ls`. Supply the candidate diff, test results and any research or memory excerpts approved for these reviewers as files. The coordinator owns executable follow-up checks and can send a separate `test-engineer` or `build` assignment when needed. Review count follows size: none at small. At medium the coordinator starts no review itself: one sign-off review of the finished change happens when the harness asks for it, and that reviewer checks the complete code and tests. Reviews during the work belong to large work or a request for one, a second reviewer only with a distinct question. After a passing review, a later fix gets a check of only what changed. A blocked review remains visible in the handoff.
@@ -69,7 +96,7 @@ Slash-command prompts shipped in `prompts/`:
 
 ---
 
-## Passive Extensions
+## Extensions
 
 1. **`extensions/bootstrap.ts`** — Injects `bootstrap/BOOTSTRAP.md` into Pi's structured
    `systemPromptOptions.sections` (preserving provider prompt-cache stability). Reinforces:

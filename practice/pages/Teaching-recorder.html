@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l0sen9RLJ1iruq1AVnCqIoU59Z/X22QmXWtrL2OcWV0='; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Principal · Teaching studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;color:#152f2a;font:15px/1.5 system-ui,sans-serif}
+header{padding:15px max(5%,calc((100% - 1130px)/2));background:#112f2c;color:#fff;display:flex;align-items:center;gap:14px}
+header strong{font-size:18px;letter-spacing:.3px}
+header span{border-left:1px solid #70978b;padding-left:14px}
+header small{margin-left:auto;color:#abebd4}
+main{max-width:1170px;margin:auto;padding:26px 20px 70px}
+h1,h2,h3,p{margin:0 0 11px}
+h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.75px}
+h2{font-size:18px}
+h3{font-size:15px}
+p,small{color:#4b635e}
+section{background:white;border-radius:14px;border:1px solid #d3dfdc;padding:21px;margin-top:16px}
+label{font-weight:600;display:block}
+button,input,select{font:inherit;color:inherit}
+input:not([type=checkbox]),select{display:block;width:100%;border:1px solid #a3b7b1;border-radius:7px;padding:9px 11px;background:#fcfdfc;margin:4px 0 10px;font-weight:400}
+button{border:1px solid #b8c9c3;border-radius:8px;background:white;font-weight:600;padding:9px 14px;cursor:pointer}
+button:hover:enabled{border-color:#147064;background:#edf9f4;color:#094839}
+.primary{color:white;background:#126854;border-color:#126854}
+.warn{color:#a43425;border-color:#e3b3ab}
+#stop{background:#b03526;color:white}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #d58f27;outline-offset:2px}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls label{font-weight:500;margin-right:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+#clock,.stamp{font:600 14px ui-monospace,monospace;letter-spacing:.2px}
+#clock{margin-left:auto;color:#9e3318}
+#message{padding:11px 16px;border-radius:8px;background:#def0e8;color:#134836;margin-top:16px}
+#message.error{background:#fbe7df;color:#842e18}
+video{width:100%;max-height:360px;min-height:170px;border-radius:10px;background:#14211e;display:block;margin:12px 0}
+#timeline{display:flex;gap:6px;flex-wrap:wrap;max-height:174px;overflow:auto;margin:11px 0}
+#timeline button{font-size:13px;font-weight:500;padding:5px 9px;overflow-wrap:anywhere}
+#timeline [aria-pressed=true]{background:#e3f5ef;border-color:#237967}
+#record{margin-bottom:14px}
+#takes{display:grid;gap:10px;margin:12px 0}
+.take{display:flex;gap:10px;align-items:center;border-top:1px solid #d3dfdc;padding-top:10px;flex-wrap:wrap}
+.take strong{min-width:160px;flex:1;overflow-wrap:anywhere;font-size:14px}
+.take small{display:block;font-weight:400}
+.take select{width:auto;margin:0}
+#summary{border-top:1px solid #d3dfdc;margin:15px 0;padding-top:14px;overflow-wrap:anywhere}
+#summary li{margin-bottom:9px}
+#summary small{display:block}
+#summary .issue{border-left:3px solid #b35c24;padding:5px 12px;margin:10px 0}
+#summary .issue p{margin-bottom:4px}
+#summary button{font-size:13px;overflow-wrap:anywhere;padding:6px 9px;margin:3px 5px 3px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){.row{grid-template-columns:1fr;gap:15px}section{padding:15px}header small{display:none}main{padding:18px 12px}button{font-size:14px}}
+.captions{padding:12px 16px;border-radius:10px;background:#edf5ef;margin:15px 0;overflow-wrap:anywhere}
+.captions summary{cursor:pointer;font-weight:650;color:#16563f}
+.captions p{max-width:78ch;line-height:1.55}.captions button{margin-top:6px}
+#alignRows,#labelIssues{padding:0;list-style:none;max-height:330px;overflow:auto;margin:14px 0}
+#alignRows li,#labelIssues li{border:1px solid #d3dfdc;border-radius:10px;background:white;padding:12px;margin:7px 0;overflow-wrap:anywhere}
+#alignRows label{display:flex;align-items:center;gap:10px;cursor:pointer}
+#alignRows input[type=checkbox]{width:18px;height:18px;flex-shrink:0;margin:0;accent-color:#126854}
+#alignRows p{margin:5px 0}#alignRows small{display:block}
+#alignRows button,#labelIssues button{font-size:13px;margin:6px 6px 0 0}
+#alignOffset{max-width:180px}#alignStatus{font-weight:600}
+#labelIssues:empty,#alignStatus:empty{display:none}
+</style>
+</head>
+<body>
+<header><strong>Principal</strong><span>Teaching studio</span><small>Local only · No upload</small></header>
+<main>
+<h1>Teach a workflow by example</h1>
+<p>Record two demonstrations. Keep a third aside to test the draft. Use the same goal and action names throughout.</p>
+<noscript>Enable JavaScript to use this local recorder.</noscript>
+<div id="message" role="status" aria-live="polite">Nothing is recording. Save the files you want to keep before closing this tab.</div>
+<section id="record">
+<h2>1 &nbsp; Add a demonstration</h2>
+<label>Goal<input id="goal" placeholder="Inspect a release review and return to the summary" maxlength="200" autocomplete="off"></label>
+<details class="captions">
+<summary>Use a transcript without recording</summary>
+<p>Enter a goal above. Choose a plain WebVTT file with up to 160 non-overlapping cues. Each cue becomes a private annotation at its start time. This does not read audio or video.</p>
+<p>For suggestions, first open two or more labelled examples of the same goal and choose Teach. Matches use words in those examples only. Check every suggestion. Captions start as Set aside and cannot validate a workflow.</p>
+<button id="openCaptions">Open captions</button><input id="captionFile" type="file" accept=".vtt,text/vtt" hidden>
+</details>
+<p>Choose just the tab or window you want to share. Hide private data first. Voice is optional. No system audio. Up to 15 minutes or 256 MiB per recording. Larger recordings are discarded.</p>
+<div class="controls">
+<label><input type="checkbox" id="voice"> Include microphone</label>
+<button class="primary" id="start">Choose screen &amp; record</button>
+<button id="mark" hidden>Mark moment</button>
+<button id="stop" hidden>Stop</button>
+<span id="clock" role="timer"></span>
+</div>
+</section>
+<section id="editor" hidden>
+<h2>2 &nbsp; Review and annotate</h2>
+<p id="editing"></p>
+<div class="row">
+<div>
+<video id="preview" controls playsinline preload="metadata"></video>
+<p id="noVideo" hidden>Annotations only. You can attach the original media for local playback if this example has a recording reference.</p>
+<div class="controls">
+<button id="add">Mark playhead</button>
+<button id="saveVideo">Save recording</button>
+<button id="attach" hidden>Open matching recording</button>
+<input id="media" type="file" accept="video/webm,video/mp4" hidden>
+</div>
+<div id="timeline" aria-label="Annotated moments"></div>
+<small>Mark moments during capture or pause playback and add them here. Enter the words you want to teach. Voice stays in the video and is never transcribed automatically.</small>
+</div>
+<div>
+<p id="blank">Add or select a moment to describe the action.</p>
+<div id="fields" hidden>
+<h3 class="stamp" id="time"></h3>
+<label>Action<input id="action" maxlength="64" placeholder="open-review"></label>
+<label>Target<input id="target" maxlength="128" placeholder="Release summary"></label>
+<label>Intent<input id="intent" maxlength="240" placeholder="Check whether evidence is incomplete"></label>
+<label>Narration excerpt · optional<input id="narration" maxlength="500"></label>
+<label>Scope<select id="scope"><option value="reusable">Teach this step</option><option value="once">One-time exception</option><option value="uncertain">Ask before using</option></select></label>
+<div class="controls"><button id="remove" class="warn">Remove moment</button><button id="next">Next moment</button></div>
+</div>
+</div>
+</div>
+<details class="captions" id="alignPanel">
+<summary>Match captions to existing moments</summary>
+<p>Select WebVTT for this demonstration. Only a cue that covers one marker with empty narration can be attached. Review the times and choose individual cues. The text stays in your private annotations.</p>
+<div class="controls"><button id="alignLoad">Preview captions</button><input id="alignFile" type="file" accept=".vtt,text/vtt" hidden>
+<button id="undoCues" hidden>Undo attachment</button></div>
+<p id="alignStatus" role="status"></p>
+<div id="alignPreview" hidden>
+<div class="controls"><label>Caption offset in milliseconds<input id="alignOffset" type="number" min="-7200000" max="7200000" value="0" step="1" aria-describedby="alignHint"></label>
+<button id="shiftCues">Update preview</button></div>
+<small id="alignHint">Positive moves captions later. Changing the offset clears selections.</small>
+<ol id="alignRows" aria-label="Caption matches"></ol>
+<div class="controls"><button class="primary" id="applyCues" disabled>Attach selected narration</button>
+<button id="cancelCues">Discard preview</button></div>
+<small>Undo is available until you edit, compare or switch examples. Saved files stay unchanged.</small>
+</div></details>
+</section>
+<section id="examples">
+<h2>3 &nbsp; Assemble examples</h2>
+<p>Save a JSON annotation file for each take. Reopen files to continue later. Downloaded files remain on your device after deleting an example here.</p>
+<fieldset>
+<legend>Review history</legend>
+<p>Returning to a workflow? Open your saved history or a full comparison report before comparing. Save the updated history before leaving. It contains example IDs and available recording hashes only.</p>
+<div class="controls"><button id="openHistory">Open history</button><input id="historyFile" type="file" accept=".json,application/json" hidden><button id="saveHistory" disabled>Save history</button><small id="historyCount" aria-live="polite"></small></div>
+</fieldset>
+<div class="controls"><button id="load">Open annotations</button><input id="files" type="file" multiple accept=".json,application/json" hidden><small id="count">0 examples</small></div>
+<details><summary>Teach two paths for one goal or add a follow-up</summary>
+<p>Enter a question you can answer before starting. Assign at least two Teach and one Validate example for each answer. If the answer is unknown, stop and ask. Clear the question and use ordinary roles for a single path.</p>
+<label>Yes or no question <input id="condition" maxlength="180" placeholder="Are any checks blocked?"></label>
+<label>Optional question after Yes <input id="afterYes" maxlength="180" placeholder="Is saved evidence available?"></label>
+<label>Optional question after No <input id="afterNo" maxlength="180"></label>
+<p>For a follow-up after Yes, use Yes / Yes and Yes / No roles. Keep No for the direct path. Each final path needs two teaching examples and a separate validation run.</p></details>
+<div id="takes"></div>
+<details class="captions"><summary>Evaluate narration suggestions</summary>
+<p>Compare labels alone with labels plus narration. Use two Teach examples and two separate, manually labelled Validate examples with at least four new spoken cues. No rule is activated.</p>
+<button id="scoreLabels">Compare suggestions</button><p id="labelResult" role="status"></p><ol id="labelIssues" aria-label="Moments to inspect"></ol></details>
+<p>Use at least two teaching examples. Choose one different example for validation. Only the teaching examples determine the steps. After corrections, set the previous validation examples aside or use them for teaching. Choose fresh validation runs for each path. Open questions must be resolved before a draft is available.</p>
+<div class="controls"><button class="primary" id="build">Compare examples</button><button id="saveDraft" hidden>Save draft JSON</button><button id="saveBookie" hidden>Save private Bookie examples</button><button id="saveQuestions" hidden>Save questions JSON</button></div>
+<div id="summary" aria-live="polite" hidden></div>
+</section>
+</main>
+<script type="module">// Plain, deterministic inference over reviewed labels. No media parsing, skill installation or execution.
+                  
+                                                                          
+                                      
+  
+                                                           
+                                                                                                 
+export const maxAnnotations=160,maxDemos=17,maxMedia=256*1024*1024;
+const validText=(s        ,n       )            =>typeof s==='string'&&!!s.trim()&&s.length<=n&&
+  !/[\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(s);
+const plain=(o        ,keys         )=>!!o&&typeof o==='object'&&!Array.isArray(o)&&
+  Object.keys(o).every(k=>keys.includes(k));
+const normalized=(s       )=>s.trim().normalize('NFC').replace(/\s+/gu,' ');
+const key=(m     )=>JSON.stringify([m.action,normalized(m.target),normalized(m.intent)]);
+
+export function parseDemo(value        )     {
+  const d=value        ;
+  if(!plain(d,['version','id','goal','durationMs','markers','media'])||d.version!==1||
+    !validText(d.id,64)||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(d.id)||!validText(d.goal,200)||
+    !Number.isSafeInteger(d.durationMs)||d.durationMs<1||d.durationMs>7_200_000||
+    !Array.isArray(d.markers)||d.markers.length<1||d.markers.length>maxAnnotations)
+    throw Error('Check the demonstration ID, goal, duration and marker count.');
+  if(d.media!==undefined){
+    const m=d.media;
+    if(!plain(m,['mime','bytes','sha256'])||!validText(m.mime,160)||!/^video\/(?:mp4|webm)(;.*)?$/i.test(m.mime)||
+      !Number.isSafeInteger(m.bytes)||m.bytes<=0||m.bytes>maxMedia||!validText(m.sha256,64)||!/^[0-9a-f]{64}$/.test(m.sha256))
+      throw Error('Invalid recording reference.');
+  }
+  let previous=0;
+  for(const [i,m] of d.markers.entries()){
+    if(!plain(m,['atMs','action','target','intent','narration','scope'])||
+      !Number.isSafeInteger(m.atMs)||m.atMs<previous||m.atMs>d.durationMs||
+      !validText(m.action,64)||!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(m.action)||
+      !validText(m.target,128)||!validText(m.intent,240)||
+      m.narration!==undefined&&m.narration!==''&&!validText(m.narration,500)||
+      m.scope!==undefined&&!['reusable','once','uncertain'].includes(m.scope))
+      throw Error('Check marker '+(i+1)+' in '+d.id+'. Add an action such as open-review, a target and an intent.');
+    previous=m.atMs;
+  }
+  return structuredClone(d);
+}
+
+                                                 
+                                        
+function moments(d     )         {
+  return d.markers.map((marker,i)=>({source:{id:d.id,index:i+1,atMs:marker.atMs},marker}));
+}
+const ordinary=({marker}       )=>(marker.scope??'reusable')==='reusable';
+const brief=({source,marker:m}       )=>({source,action:m.action,target:m.target,intent:m.intent});
+
+// Match in order, retaining individual occurrences of repeated actions. The
+// deterministic pairwise intersection is conservative for three or more runs.
+// Skipped observations stay visible, including order and intent disagreements.
+function align(a       ,b         ){
+  const left=a.map(key),right=b.map(r=>key(r.marker));
+  const lengths=Array.from({length:left.length+1},()=>new Uint16Array(right.length+1));
+  for(let i=left.length-1;i>=0;i--)for(let j=right.length-1;j>=0;j--){
+    lengths[i][j]=left[i]===right[j]?1+lengths[i+1][j+1]:Math.max(lengths[i+1][j],lengths[i][j+1]);
+  }
+  const pairs                  =[];
+  let i=0,j=0;
+  while(i<left.length&&j<right.length){
+    if(left[i]===right[j])pairs.push([i++,j++]);
+    else if(lengths[i+1][j]>=lengths[i][j+1])i++;
+    else j++;
+  }
+  return pairs;
+}
+
+export function learn(training          ,heldOut        ){
+  if(training.length<2||training.length>=maxDemos)throw Error('Choose 2 to 16 teaching examples and a separate validation example.');
+  const examples=Array.from(training,parseDemo).sort((x,y)=>x.id<y.id?-1:x.id>y.id?1:0);
+  const validation=parseDemo(heldOut),all=[...examples,validation];
+  if(validation.id.startsWith('caption-'))throw Error('Use a separate manually labelled validation example.');
+  const media=all.flatMap(d=>d.media?[d.media.sha256]:[]);
+  if(new Set(all.map(d=>d.id)).size!==all.length||new Set(media).size!==media.length)
+    throw Error('Use distinct examples and a different recording for validation.');
+  const goal=normalized(examples[0].goal);
+  if(!all.every(d=>normalized(d.goal)===goal))throw Error('Use the same goal in all examples.');
+  const tracks=examples.map(moments);
+  let common=tracks[0].filter(ordinary).map(m=>({marker:m.marker,evidence:[m.source]}));
+  for(const track of tracks.slice(1)){
+    const items=track.filter(ordinary);
+    common=align(common.map(c=>c.marker),items).map(([i,j])=>({
+      marker:common[i].marker,evidence:[...common[i].evidence,items[j].source]
+    }));
+  }
+  const steps=common.map(({marker,evidence},i)=>({step:i+1,action:marker.action,
+    target:normalized(marker.target),intent:normalized(marker.intent),evidence}));
+  const included=new Set(steps.flatMap(s=>s.evidence.map(e=>e.id+'/'+e.index)));
+  const differences=tracks.flat().filter(({source,marker})=>
+    !included.has(source.id+'/'+source.index)&&marker.scope!=='once')
+    .map(m=>({...brief(m),reason:m.marker.scope==='uncertain'?'uncertain':'not-common-in-order'}));
+  const excluded=all.flatMap(moments).filter(m=>m.marker.scope==='once').map(m=>m.source);
+  const observed=moments(validation).filter(m=>m.marker.scope!=='once');
+  const reusable=observed.filter(ordinary);
+  const matched=align(common.map(c=>c.marker),reusable).map(([i,j])=>({step:i+1,source:reusable[j].source}));
+  const missing=steps.filter(s=>!matched.some(p=>s.step===p.step)).map(s=>s.step);
+  const extra=observed.filter(m=>!matched.some(p=>p.source.index===m.source.index))
+    .map(m=>({...brief(m),reason:m.marker.scope==='uncertain'?'uncertain':'unexpected-in-validation'}));
+  const consistent=steps.length>0&&!missing.length&&!extra.length;
+  const questions=[];
+  if(!steps.length)questions.push('No shared step was established. Check action names, order and intended outcomes.');
+  if([...differences,...extra].some(m=>m.reason==='uncertain'))
+    questions.push('Review each moment marked Ask before using. Is it reusable, a one-time exception or still unresolved?');
+  if(differences.some(m=>m.reason==='not-common-in-order'))
+    questions.push('Why do the teaching examples differ in action, intent or order?');
+  if(missing.length||extra.some(m=>m.reason==='unexpected-in-validation'))
+    questions.push('Does the validation example follow a different path? Check missing and unexpected moments.');
+  const comparison={version:1,executable:false,approved:false,goal,training:examples.map(d=>d.id),
+    sources:all.map(d=>({id:d.id,durationMs:d.durationMs,...(d.media?{media:d.media}:{})})),
+    steps,differences,excluded,validation:{id:validation.id,consistent,matched,missing,extra},questions};
+  if(questions.length)return {...comparison,state:'clarify'         ,kind:'workflow-clarification'         };
+  return {...comparison,state:'review'         ,kind:'workflow-draft'         };
+}
+
+// Keep the training comparison stable across validation runs, but never offer
+// its common subsequence as a proposed workflow when any question is open.
+export function compareExamples(training          ,heldOut        ){
+  const comparison=learn(training,heldOut);
+  if(comparison.state==='review')return comparison;
+  const {steps,...evidence}=comparison;
+  const missingEvidence=evidence.validation.missing.map(step=>{
+    const {action,target,intent,evidence:sources}=steps[step-1];
+    return {step,action,target,intent,sources};
+  });
+  return {...evidence,missingEvidence};
+}
+
+// The operator labels a single binary observation. Never infer it from speech,
+// the held-out steps, or the absence of an action.
+export function compareBranches(question       ,yes          ,no          ){
+  if(!validText(question,180))throw Error('Enter a yes or no question about the starting situation.');
+  if(yes.length<3||no.length<3||yes.length+no.length>maxDemos)
+    throw Error('Each answer needs at least two teaching examples and one validation example.');
+  const all=[...yes,...no].map(parseDemo);
+  const media=all.flatMap(d=>d.media?[d.media.sha256]:[]);
+  if(new Set(all.map(d=>d.id)).size!==all.length||new Set(media).size!==media.length)
+    throw Error('Use distinct examples and recordings across both answers.');
+  const goal=normalized(all[0].goal);
+  if(!all.every(d=>normalized(d.goal)===goal))throw Error('Use one goal for both answers.');
+  const fit=(group          )=>compareExamples(group.slice(0,-1),group.at(-1));
+  const a=fit(yes),b=fit(no);
+  const base={version:1,goal,question:normalized(question),unknown:'ask',approved:false,executable:false,
+    sources:[...a.sources,...b.sources],excluded:[...a.excluded,...b.excluded]};
+  if(a.state==='review'&&b.state==='review'){
+    const pattern=(d         )=>JSON.stringify(d.steps.map(s=>[s.action,s.target,s.intent]));
+    if(pattern(a)!==pattern(b))return {...base,state:'review'         ,kind:'conditional-draft'         ,yes:a,no:b};
+  }
+  const issues=[a,b].flatMap((d,i)=>d.state==='clarify'?[{answer:i?'No':'Yes',report:d}]:[]);
+  return {...base,state:'clarify'         ,kind:'conditional-clarification'         ,issues,
+    questions:issues.length?issues.flatMap(x=>x.report.questions.map(q=>x.answer+' - '+q)):
+      ['Both answers have the same reusable steps. Review a single workflow instead.']};
+}
+
+// An optional second decision on either side. Every final outcome needs
+// independent examples, even when its first steps agree with another path.
+export function treeKeys(follow        ){
+  if(!plain(follow,['yes','no'])||!Object.keys(follow          ).length)
+    throw Error('Choose a follow-up for Yes or No.');
+  return ['yes','no'].flatMap(k=>Object.hasOwn(follow          ,k)?[k+'.yes',k+'.no']:[k]);
+}
+export function compareTree(question       ,followUps                      ,routes                         ){
+  const keys=treeKeys(followUps);
+  if(!validText(question,180)||Object.values(followUps).some(q=>!validText(q,180)||normalized(q)===normalized(question)))
+    throw Error('Use a different, short question for the follow-up.');
+  if(!plain(routes,keys)||keys.some(k=>!Object.hasOwn(routes,k)||!Array.isArray(routes[k])||routes[k].length<3))
+    throw Error('Each path needs two teaching runs and a separate validation run.');
+  if(keys.reduce((n,k)=>n+routes[k].length,0)>maxDemos)throw Error('Too many examples.');
+  const all=keys.flatMap(k=>routes[k].map(parseDemo));
+  const media=all.flatMap(d=>d.media?[d.media.sha256]:[]);
+  if(new Set(all.map(d=>d.id)).size!==all.length||new Set(media).size!==media.length)
+    throw Error('Use distinct examples and recordings across all paths.');
+  const goal=normalized(all[0].goal);
+  if(!all.every(d=>normalized(d.goal)===goal))throw Error('Use one goal for every path.');
+  const leaves=keys.map(key=>({key,report:compareExamples(routes[key].slice(0,-1),routes[key].at(-1))}));
+  const base={version:1,goal,question:normalized(question),unknown:'ask',approved:false,executable:false,
+    followUps:Object.fromEntries(Object.entries(followUps).map(([k,q])=>[k,normalized(q)])),
+    sources:leaves.flatMap(x=>x.report.sources),excluded:leaves.flatMap(x=>x.report.excluded)};
+  const issues=leaves.flatMap(({key,report})=>report.state==='clarify'?[{answer:key,report}]:[]);
+  const questions=issues.flatMap(i=>i.report.questions.map(q=>i.answer+' - '+q));
+  const ready=leaves.flatMap(({key,report})=>report.state==='review'?[{key,report}]:[]);
+  const patterns=new Set(ready.map(({report})=>JSON.stringify(report.steps.map(s=>[s.action,s.target,s.intent]))));
+  if(patterns.size!==ready.length)questions.push('Some paths have identical steps. Simplify the questions.');
+  if(questions.length)return {...base,state:'clarify'         ,kind:'tree-clarification'         ,questions,issues};
+  return {...base,state:'review'         ,kind:'tree-draft'         ,leaves:ready};
+}
+
+// Always re-evaluate the demonstrations before previewing an answer.
+export function previewAnswer(question       ,yes          ,no          ,answer        ){
+  const result=compareBranches(question,yes,no);
+  if(result.state==='clarify')return result;
+  if(answer!=='yes'&&answer!=='no')return {state:'ask',question:result.question,approved:false,executable:false};
+  return {state:'review',question:result.question,answer,branch:result[answer],approved:false,executable:false};
+}
+
+                                                                                                                     
+                                         
+export function historyOf(value        )           {
+  const prior=value                                     ;
+  if((value                   )?.kind==='teaching-history'){
+    const file=value                                       ;
+    if(!plain(file,['version','kind','entries'])||file.version!==1||!Array.isArray(file.entries)||
+      !file.entries.length||file.entries.length>512||file.entries.some(x=>!plain(x,['id','sha256'])))
+      throw Error('Invalid teaching history.');
+    return mergeIdentities([],file.entries);
+  }
+  if(!prior||prior.version!==1||prior.approved!==false||prior.executable!==false||
+     !['tree-draft','tree-clarification','conditional-draft','conditional-clarification','workflow-clarification','workflow-draft'].includes(prior.kind)||
+     !Array.isArray(prior.sources)||prior.sources.length<3||prior.sources.length>maxDemos||
+     (prior.previous!==undefined&&!Array.isArray(prior.previous)))
+    throw Error('Use a complete previous comparison with source identities.');
+  if((prior.previous?.length??0)>512||prior.sources.some(s=>s?.media!==undefined&&
+     (typeof s.media?.sha256!=='string'||!/^[a-f0-9]{64}$/.test(s.media.sha256))))
+    throw Error('Invalid comparison history or recording digest.');
+  return mergeIdentities(prior.previous??[],prior.sources.map(s=>({id:s?.id,sha256:s?.media?.sha256})));
+}
+export function mergeIdentities(current           ,incoming           ){
+  const identities           =[];
+  for(const item of [...current,...incoming]){
+    if(!item||typeof item.id!=='string'||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(item.id)||
+       item.sha256!==undefined&&(typeof item.sha256!=='string'||!/^[a-f0-9]{64}$/.test(item.sha256)))
+      throw Error('Invalid comparison identity.');
+    if(!identities.some(x=>x.id===item.id&&x.sha256===item.sha256))
+      identities.push({id:item.id,...(item.sha256?{sha256:item.sha256}:{})});
+    if(identities.length>512)throw Error('Comparison history limit reached.');
+  }
+  return identities;
+}
+export function requireFresh(previous           ,held       ){
+  for(const d of held)if(previous.some(p=>p.id===d.id||p.sha256&&p.sha256===d.media?.sha256))
+    throw Error('Choose fresh validation examples. Move reviewed runs to teaching or set them aside.');
+}
+
+// Browser APIs are injected for deterministic tests without using the screen or microphone.
+                   
+                                              
+                                                     
+                                                        
+  
+                          
+                  
+                                               
+                          
+                         
+                               
+                
+  
+                         
+                               
+                             
+                                        
+                 
+                                             
+  
+                                                               
+export const durationCap=15*60*1000;
+export const permissionCap=60*1000;
+
+export function capture(api            ,voice        ,byteLimit       ,
+  events                                                                     ){
+  const requested=api.now();
+  let state                                        ='asking';
+  let tracks        =[],chunks       =[];
+  let recorder                       ,startedAt=0,durationMs=0,bytes=0,reason='';
+  let cancelTimer         =()=>{};
+  function release(){
+    cancelTimer();
+    for(const t of tracks){
+      t.removeEventListener('ended',sourceClosed);
+      try{t.stop();}catch{}
+    }
+    tracks=[];
+  }
+  function finish(result            ,message       ){
+    if(state==='done')return;
+    state='done';
+    release();
+    if(recorder){
+      recorder.ondataavailable=null;
+      recorder.onerror=null;
+      recorder.onstop=null;
+    }
+    chunks=[];events.ended(result,message);
+  }
+  function elapsed(){
+    return state==='recording'?Math.max(0,Math.round(api.now()-startedAt)):durationMs;
+  }
+  function stop(message='Recording stopped.'){
+    if(state==='asking'){finish(null,'Capture cancelled. Close any remaining permission prompt.');return;}
+    if(state!=='recording')return;
+    durationMs=Math.max(1,elapsed());
+    reason=message;
+    state='finishing';
+    release();
+    cancelTimer=api.schedule(()=>finish(null,'The recorder did not settle. Recording discarded.'),10_000);
+    try{recorder .stop();}catch{
+      // If the display disappeared first, the native recorder may already have queued its final event.
+    }
+  }
+  function sourceClosed(){stop('The selected screen or microphone stopped sharing.');}
+  function timedOut(){
+    if(state==='asking')finish(null,'Capture permission timed out. Close any remaining permission prompt.');
+  }
+  function accept(received        ,kind       ){
+    const now=api.now();
+    if(now<requested||now-requested>=permissionCap)timedOut();
+    if(state!=='asking'){
+      received.forEach(t=>t.stop());
+      return false;
+    }
+    tracks.push(...received);
+    if(received.length!==1||received[0].kind!==kind||received[0].readyState!=='live')throw Error('Unavailable capture source');
+    received[0].addEventListener('ended',sourceClosed);
+    return true;
+  }
+  async function begin(){
+    try{
+      if(!accept(await api.display(),'video'))return;
+      if(voice&&!accept(await api.voice(),'audio'))return;
+      if(!tracks.every(t=>t.readyState==='live'))throw Error('Inactive source');
+      recorder=api.create(tracks);
+      recorder.ondataavailable=({data})=>{
+        if(!data.size||state==='done')return;
+        bytes+=data.size;
+        if(bytes>byteLimit){
+          finish(null,'Recording exceeded the local size limit and was discarded. Try a shorter example.');
+          return;
+        }
+        chunks.push(data);
+      };
+      recorder.onerror=()=>finish(null,'Capture failed. All recording tracks were stopped.');
+      recorder.onstop=()=>{
+        if(state==='recording'){durationMs=Math.max(1,elapsed());reason='The recorder stopped.';}
+        if(!bytes){finish(null,'No video was recorded.');return;}
+        const mime=recorder .mimeType||chunks[0].type;
+        if(!/^video\/(?:webm|mp4)(;.*)?$/i.test(mime)){finish(null,'Unsupported recording format.');return;}
+        finish({blob:new Blob(chunks,{type:mime}),durationMs,reason},reason);
+      };
+      cancelTimer();
+      startedAt=api.now();
+      recorder.start(1000);
+      state='recording';
+      cancelTimer=api.schedule(()=>stop('Reached the 15 minute recording limit.'),durationCap);
+      events.started();
+    }catch{
+      finish(null,'Capture could not start. Check permission for the selected sources and browser support.');
+    }
+  }
+  // One shared deadline covers both permission prompts. A browser prompt may
+  // remain open after cancellation. accept() stops each subsequently returned track.
+  cancelTimer=api.schedule(timedOut,permissionCap);
+  void begin();
+  return {elapsed,stop,cancel:()=>finish(null,'Recording discarded.')};
+}
+
+// A local nearest-neighbour text classifier. The only possible suggestions are
+// labels observed in at least two reviewed examples. No external model or storage.
+
+                                                      
+                                                 
+const labelOf=({action,target,intent}      )=>({action,target,intent});
+const labelKey=(m      )=>JSON.stringify(labelOf(m));
+export const captionLimit=256*1024;
+export function parseCaptions(source       )      {
+  if(typeof source!=='string'||source.length>captionLimit)throw Error('Use at most 256 KiB of plain WebVTT text.');
+  const blocks=source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim().split(/\n[ \t]*\n+/);
+  if(blocks.shift()!=='WEBVTT'||!blocks.length||blocks.length>maxAnnotations)
+    throw Error('Use a WEBVTT header, a blank line and 1 to 160 plain cues.');
+  function time(t       ){
+    const m=/^(?:(\d{2}):)?([0-5]\d):([0-5]\d)\.(\d{3})$/.exec(t);
+    if(!m)throw Error('Use hh:mm:ss.mmm or mm:ss.mmm timestamps.');
+    return (((Number(m[1]||0)*60+Number(m[2]))*60)+Number(m[3]))*1000+Number(m[4]);
+  }
+  let last=0;
+  return blocks.map((block,i)=>{
+    const lines=block.split('\n');
+    if(/^\d{1,8}$/.test(lines[0]))lines.shift();
+    const pair=lines.shift()?.trim().split(/[ \t]+-->[ \t]+/);
+    if(!pair||pair.length!==2)throw Error('Check the timestamp on cue '+(i+1)+'.');
+    const start=time(pair[0]),end=time(pair[1]);
+    const text=lines.join(' ').trim().normalize('NFC');
+    if(start<last||end<=start||end>7200000||!text||text.length>500||/[<>\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(text))
+      throw Error('Check cue '+(i+1)+'. Use non-overlapping plain text within two hours and up to 500 characters per cue.');
+    last=end;
+    return {start,end,text};
+  });
+}
+function words(s       ){
+  return new Set((s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>w.length>1));
+}
+const phraseKey=(s       )=>[...words(s)].sort().join(' ');
+function independent(demos       ){
+  const media=demos.flatMap(d=>d.media?[d.media.sha256]:[]);
+  if(new Set(demos.map(d=>d.id)).size!==demos.length||new Set(media).size!==media.length||
+     new Set(demos.map(d=>d.goal.trim().normalize('NFC'))).size!==1)
+    throw Error('Use independent examples of the same goal.');
+}
+export function trainLabels(examples          ,withSpeech=true){
+  if(examples.length<2||examples.length>16)throw Error('Choose 2 to 16 Teach examples.');
+  const training=examples.map(parseDemo);
+  independent(training);
+  const owners=new Map               (),ambiguous=new Set        ();
+  const groups=new Map                                                     ();
+  for(const d of training)for(const m of d.markers){
+    if((m.scope??'reusable')!=='reusable')continue;
+    const key=labelKey(m);
+    if(withSpeech&&m.narration){
+      const phrase=phraseKey(m.narration);
+      if(owners.has(phrase)&&owners.get(phrase)!==key)ambiguous.add(phrase);
+      owners.set(phrase,key);
+    }
+    if(!groups.has(key))groups.set(key,{label:labelOf(m),rows:new Map()});
+    const group=groups.get(key) ;
+    const vectors=group.rows.get(d.id)??[];
+    vectors.push(words([m.action,m.target,m.intent].join(' ')));
+    group.rows.set(d.id,vectors);
+  }
+  // Fit spoken vectors in a second pass once conflicting mappings are known.
+  if(withSpeech)for(const d of training)for(const m of d.markers){
+    if(m.narration&&(m.scope??'reusable')==='reusable'&&!ambiguous.has(phraseKey(m.narration)))
+      groups.get(labelKey(m)) .rows.get(d.id) .push(words(m.narration));
+  }
+  const usable=[...groups.values()].filter(g=>g.rows.size>=2);
+  // Require two distinct demonstrations to support the result, even when
+  // one example repeats a label. Conflicting and weak evidence abstain.
+  function classify(text       )                {
+    if(!text||text.length>500||/\b(?:never|not|don['’]?t|skip|except|avoid|cancel|stop)\b/i.test(text))return;
+    if(ambiguous.has(phraseKey(text)))return;
+    const query=words(text);
+    if(query.size<2)return;
+    const ranked=usable.map(({label,rows})=>{
+      const scores=[...rows.values()].map(row=>Math.max(...row.map(vector=>{
+        let shared=0;
+        for(const word of query)if(vector.has(word))shared++;
+        return shared<2?0:shared/Math.sqrt(vector.size*query.size);
+      }))).sort((a,b)=>b-a);
+      return {label,score:scores[1]};
+    }).sort((a,b)=>b.score-a.score);
+    if(!ranked.length||ranked[0].score<0.55||ranked[0].score-(ranked[1]?.score??0)<0.15)return;
+    return {...ranked[0].label};
+  }
+  return {classify,labels:usable.length,goal:training[0].goal};
+}
+// Review only. The caption itself stays in the private narration field.
+// An unknown cue has blank labels and must be edited or removed before use.
+export function captionDraft(cues      ,id       ,goal       ,examples       ){
+  const model=examples.length>=2?trainLabels(examples):undefined;
+  if(!goal.trim()||goal.length>200||model&&goal.trim()!==model.goal.trim())
+    throw Error('Enter the same goal as the Teach examples.');
+  if(!/^caption-[a-f0-9]{32}$/.test(id)||!cues.length||cues.length>maxAnnotations)throw Error('Invalid caption draft.');
+  let suggested=0;
+  const markers=cues.map(cue=>{
+    const label=model?.classify(cue.text);
+    if(label)suggested++;
+    return {atMs:cue.start,narration:cue.text,scope:'uncertain'         ,...(label??{action:'',target:'',intent:''})};
+  });
+  const demo     ={version:1,id,goal:goal.trim(),durationMs:cues.at(-1) .end,markers};
+  return {demo,suggested,unresolved:cues.length-suggested,approved:false,executable:false};
+}
+
+// Keep the coordinates of disputed labels inside Studio. Summaries contain
+// only counts. A repeated phrase can disprove a mapping but cannot score a win.
+                                                     
+export function inspectLabels(teach          ,validation          ){
+  if(teach.length+validation.length>17||!validation.length)throw Error('Choose separate validation examples.');
+  const train=teach.map(parseDemo),held=validation.map(parseDemo);
+  independent([...train,...held]);
+  if(held.some(d=>d.id.startsWith('caption-')))throw Error('Validate on independent, manually labelled examples.');
+  const baseline=trainLabels(train,false),candidate=trainLabels(train,true);
+  const first=new Map                                      ();
+  const conflicts=new Map                                            ();
+  const seen=new Set        (),cases=new Set        (),frequency=new Map               ();
+  const issues                                                                      =[];
+  for(const d of [...train,...held])for(const [index,m] of d.markers.entries()){
+    if(!m.narration)continue;
+    const k=phraseKey(m.narration);
+    if(train.includes(d))seen.add(k);
+    if(!k||(m.scope??'reusable')!=='reusable')continue;
+    if(held.includes(d))frequency.set(k,(frequency.get(k)??0)+1);
+    const point={id:d.id,index:index+1,atMs:m.atMs},key=labelKey(m);
+    const old=first.get(k);
+    if(!old)first.set(k,{key,point});
+    else if(old.key!==key&&!conflicts.has(k))conflicts.set(k,{first:old.point,other:point});
+  }
+  for(const pair of conflicts.values())issues.push({kind:'conflict',point:pair.first,other:pair.other});
+  const control={correct:0,wrong:0,abstained:0},trial={...control};
+  let duplicates=0,regressions=0,disputed=0;
+  for(const d of held)for(const [index,m] of d.markers.entries()){
+    if(!m.narration||(m.scope??'reusable')!=='reusable')continue;
+    const text=m.narration,k=phraseKey(text);
+    if(conflicts.has(k)){disputed++;continue;}
+    // Exclude every copy so reordering two validation runs cannot change
+    // how many independent runs contributed a scored cue.
+    if(!k||seen.has(k)||frequency.get(k)!==1){duplicates++;continue;}
+    cases.add(d.id);
+    function classify(model                               ,counts               ){
+      const found=model.classify(text);
+      if(!found){counts.abstained++;return 0;}
+      if(labelKey(found)===labelKey(m)){counts.correct++;return 1;}
+      counts.wrong++;return -1;
+    }
+    const before=classify(baseline,control),after=classify(candidate,trial);
+    if(before>after)regressions++;
+    if(after<0||before>after)issues.push({kind:after<0?'wrong':'lost',point:{id:d.id,index:index+1,atMs:m.atMs}});
+  }
+  const total=trial.correct+trial.wrong+trial.abstained;
+  const verdict=conflicts.size||regressions||trial.wrong?'regression':cases.size<2||total<4?'insufficient':
+    trial.correct>control.correct?'review':'no-gain';
+  const summary={verdict,heldOut:cases.size,total,duplicates,regressions,conflicts:conflicts.size,disputed,control,trial,activated:false,modelCalls:0};
+  return {summary,issues};
+}
+export function evaluateLabels(teach          ,validation          ){
+  return inspectLabels(teach,validation).summary;
+}
+
+// Match only on the existing demonstration clock. No action, timing, role,
+// scope, media reference or identity is inferred from a caption file.
+                                                                       
+                                                                                   
+export function planCaptions(demo     ,source       ,offsetMs=0){
+  if(!Number.isSafeInteger(offsetMs)||Math.abs(offsetMs)>7200000)throw Error('Enter a whole millisecond offset within two hours.');
+  if(!demo.markers.length||demo.markers.length>maxAnnotations||!Number.isSafeInteger(demo.durationMs)||
+    demo.durationMs<1||demo.durationMs>7200000||demo.markers.some(m=>!Number.isSafeInteger(m.atMs)||m.atMs<0||m.atMs>demo.durationMs))
+    throw Error('Open a demonstration with at least one timed moment.');
+  const snapshot=structuredClone(demo);
+  const rows=parseCaptions(source).map((cue)          =>{
+    const start=cue.start+offsetMs,end=cue.end+offsetMs;
+    const range={start,end,text:cue.text};
+    if(start<0||end>demo.durationMs)return {...range,state:'outside'};
+    const hits=snapshot.markers.flatMap(({atMs},i)=>atMs>=start&&
+      (atMs<end||atMs===end&&end===demo.durationMs)?[i]:[]);
+    if(hits.length!==1)return {...range,state:hits.length?'ambiguous':'unmatched'};
+    const marker=hits[0];
+    return {...range,marker,state:snapshot.markers[marker].narration?'occupied':'available'};
+  });
+  let used=false;
+  function apply(current     ,chosen         ){
+    if(used||JSON.stringify(current)!==JSON.stringify(snapshot))
+      throw Error('The demonstration changed. Preview the captions again.');
+    if(!Array.isArray(chosen)||!chosen.length||chosen.length>rows.length||new Set(chosen).size!==chosen.length||
+       chosen.some(i=>!Number.isSafeInteger(i)||rows[i]?.state!=='available'))
+      throw Error('Choose only unique matches with empty narration.');
+    const next=structuredClone(snapshot);
+    for(const i of chosen)next.markers[rows[i].marker ].narration=rows[i].text;
+    used=true;
+    return next;
+  }
+  return {rows:structuredClone(rows),apply};
+}
+
+// Included as an inline ES module along with the workflow and capture sources.
+
+
+
+
+
+function studio(){
+                                                           
+  const byId=                                   (id       )=>document.getElementById(id)     ;
+  const input=(id       )=>byId                  (id);
+  const btn=(id       )=>byId                   (id);
+  const video=byId                  ('preview');
+  const takes       =[];
+  let current               ,focus               ,session                                     ;
+  let pending         =[],ticker                 ,draft                                                                                                               ;
+  let locked=false,generation=0;
+  const announce=(message       ,error=false)=>{
+    byId('message').textContent=message;
+    byId('message').className=error?'error':'';
+  };
+  const problem=(err        )=>announce(err instanceof Error?err.message:'The operation failed.',true);
+  const text=(parent            ,tag       ,value       )=>{
+    const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;
+  };
+  const button=(parent            ,label       ,callback         )=>{
+    const el=text(parent,'button',label);el.onclick=callback;return el;
+  };
+  const save=(url       ,name       )=>{
+    const a=document.createElement('a');a.href=url;a.download=name;a.click();
+  };
+  const json=(value        ,name       )=>{
+    const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'}));
+    save(url,name+'.json');window.setTimeout(()=>URL.revokeObjectURL(url),10000);
+  };
+  const hash=async(blob     )=>{
+    if(!blob.size||blob.size>maxMedia)throw Error('The media file is empty or exceeds 256 MiB.');
+    const digest=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+    return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  };
+  const stamp=(ms       )=>[Math.floor(ms/60000),Math.floor(ms/1000)%60].map(n=>String(n).padStart(2,'0')).join(':')+
+    '.'+String(ms%1000).padStart(3,'0');
+  function limit(){
+    btn('openCaptions').disabled=locked||takes.length>=maxDemos;
+    btn('start').disabled=locked||takes.length>=maxDemos;
+    input('goal').disabled=input('voice').disabled=locked;
+    byId('examples').inert=byId('editor').inert=locked;
+  }
+  let previous                             =[];
+  function historyStatus(){
+    byId('historyCount').textContent=previous.length+' reviewed identities';
+    btn('saveHistory').disabled=!previous.length;
+  }
+  historyStatus();
+  btn('saveHistory').onclick=()=>{
+    if(previous.length)json({version:1,kind:'teaching-history',entries:previous},'teaching-history');
+  };
+  btn('openHistory').onclick=()=>input('historyFile').click();
+  input('historyFile').onchange=async()=>{
+    const field=input('historyFile'),file=field.files?.[0];field.value='';
+    if(!file||locked)return;
+    const epoch=generation;
+    locked=true;limit();
+    try{
+      if(file.size>8*1024*1024)throw Error('History must fit in 8 MiB.');
+      const content=await file.text();
+      if(epoch!==generation)return;
+      let value;
+      try{value=JSON.parse(content);}catch{throw Error('Choose a JSON history or comparison report.');}
+      const incoming=historyOf(value);
+      const combined=mergeIdentities(previous,incoming);
+      const added=combined.length-previous.length;
+      if(!added){announce('These examples are already in the review history.');return;}
+      if(!window.confirm('Add '+added+' reviewed identities to the current '+previous.length+
+        '? These examples cannot validate a new draft. The current comparison will be cleared.')){
+        announce('History unchanged.');return;
+      }
+      previous=combined;invalidate();historyStatus();
+      announce('Review history loaded. Choose fresh validation examples.');
+    }catch(err){if(epoch===generation)problem(err);}
+    finally{if(epoch===generation){locked=false;limit();}}
+  };
+  // Freeze only the inputs used for this successful comparison. Earlier
+  // history must exclude the validation examples that are being exported.
+  let handoff        ;
+  function packGroup(all       ){
+    const cleaned=all.map(d=>({...d,markers:d.markers.filter(m=>m.scope!=='once')
+      .map(({narration,...label})=>label)}));
+    return {training:cleaned.slice(0,-1),validation:cleaned.at(-1)};
+  }
+  function checked                                     (result  ,held       ,examples        ){
+    requireFresh(previous,held);
+    const report=previous.length?{...result,previous}:result;
+    const prior=previous;
+    previous=historyOf(report);historyStatus();
+    if(result.state==='review'){
+      handoff={examples,...(prior.length?{prior:{version:1,kind:'teaching-history',entries:prior}}:{})};
+      btn('saveBookie').hidden=false;
+    }
+    return report;
+  }
+  function invalidate(){
+    clearAlignment();byId('labelIssues').replaceChildren();
+    byId('labelResult').textContent='';
+    draft=undefined;
+    handoff=undefined;btn('saveBookie').hidden=true;
+    byId('summary').hidden=byId('saveDraft').hidden=byId('saveQuestions').hidden=true;
+    byId('summary').replaceChildren();
+  }
+  function unbind(){
+    clearAlignment();
+    video.pause();video.removeAttribute('src');video.load();
+    current=undefined;focus=undefined;byId('editor').hidden=true;
+    for(const key of ['action','target','intent','narration'])input(key).value='';
+    byId('editing').textContent='';byId('timeline').replaceChildren();
+  }
+  function drawTimeline(){
+    const line=byId('timeline');line.replaceChildren();
+    if(!current)return;
+    for(const m of current.demo.markers){
+      const el=button(line,stamp(m.atMs)+' '+(m.action||'Add label'),()=>select(m));
+      el.setAttribute('aria-pressed',String(m===focus));
+    }
+  }
+  function select(m      ){
+    focus=m;
+    byId('fields').hidden=!m;byId('blank').hidden=!!m;drawTimeline();
+    for(const k of ['action','target','intent','narration']         )input(k).value=m?.[k]||'';
+    byId                   ('scope').value=m?.scope||'reusable';
+    byId('time').textContent=m?stamp(m.atMs):'';
+    if(!m||!current)return;
+    if(current.url){
+      video.pause();
+      try{video.currentTime=m.atMs/1000;}catch{announce('Wait for the recording to load, then select this moment again.');}
+    }
+    btn('next').disabled=current.demo.markers.at(-1)===m;
+  }
+  function open(take     ){
+    unbind();current=take;
+    const d=take.demo;
+    byId('editor').hidden=false;byId('editing').textContent=d.goal+' · '+d.id+' · '+stamp(d.durationMs);
+    video.hidden=btn('saveVideo').hidden=btn('add').hidden=!take.url;
+    byId('noVideo').hidden=!!take.url;
+    btn('attach').hidden=!!take.url||!d.media;
+    if(take.url)video.src=take.url;
+    select(d.markers[0]);
+    list();
+  }
+  for(const key of ['action','target','intent','narration']         ){
+    input(key).oninput=()=>{if(focus){focus[key]=input(key).value;invalidate();if(key==='action')drawTimeline();}};
+  }
+  byId                   ('scope').onchange=()=>{
+    if(focus){focus.scope=byId                   ('scope').value                 ;invalidate();}
+  };
+  const blank=(atMs       )     =>({atMs,action:'',target:'',intent:'',scope:'reusable'});
+  btn('add').onclick=()=>{
+    if(!current)return;
+    const d=current.demo;
+    if(d.markers.length>=maxAnnotations){announce('This example already contains 160 moments.',true);return;}
+    video.pause();
+    const m=blank(Math.min(d.durationMs,Math.round(video.currentTime*1000)));
+    d.markers.push(m);d.markers.sort((a,b)=>a.atMs-b.atMs);invalidate();select(m);list();input('action').focus();
+  };
+  btn('remove').onclick=()=>{
+    if(!current||!focus)return;
+    const ms=current.demo.markers,i=ms.indexOf(focus);
+    ms.splice(i,1);invalidate();select(ms[i]||ms[i-1]);list();
+  };
+  btn('next').onclick=()=>{
+    if(current&&focus)select(current.demo.markers[current.demo.markers.indexOf(focus)+1]);
+  };
+  btn('saveVideo').onclick=()=>{
+    if(current?.url)save(current.url,current.demo.id+(current.blob?.type.includes('mp4')?'.mp4':'.webm'));
+  };
+  btn('attach').onclick=()=>input('media').click();
+  input('media').onchange=async()=>{
+    const file=input('media').files?.[0],take=current;input('media').value='';
+    if(!file||!take?.demo.media)return;
+    const epoch=generation;
+    locked=true;limit();
+    try{
+      if(file.size!==take.demo.media.bytes||await hash(file)!==take.demo.media.sha256)
+        throw Error('This recording does not match the original annotation file.');
+      if(epoch!==generation)return;
+      if(take.url)URL.revokeObjectURL(take.url);
+      take.blob=file;take.url=URL.createObjectURL(file);open(take);
+    }catch(err){if(epoch===generation)problem(err);}finally{if(epoch===generation){locked=false;limit();}}
+  };
+  function list(){
+    const area=byId('takes');area.replaceChildren();
+    byId('count').textContent=takes.length+' / '+maxDemos+' examples';limit();
+    for(const t of takes){
+      const row=document.createElement('div');row.className='take';area.append(row);
+      const name=text(row,'strong',t.demo.id+(t===current?' · editing':''));
+      text(name,'small',t.demo.goal+' · '+t.demo.markers.length+' moments');
+      const menu=document.createElement('select');menu.setAttribute('aria-label','Role for '+t.demo.id);
+      for(const [value,label] of [['teach','Teach'],['validate','Validate'],['yes','Teach Yes'],['checkYes','Validate Yes'],['no','Teach No'],['checkNo','Validate No'],['ignore','Set aside']])menu.add(new Option(label,value));
+      for(const route of ['yes.yes','yes.no','no.yes','no.no']){
+        const label=routeLabel(route);
+        menu.add(new Option('Teach '+label,route));menu.add(new Option('Validate '+label,'check.'+route));
+      }
+      if(t.demo.id.startsWith('caption-')){
+        for(const option of Array.from(menu.options||[]))if(/^(validate|check)/.test(option.value))option.disabled=true;
+      }
+      menu.value=t.role;row.append(menu);
+      menu.onchange=()=>{t.role=menu.value                ;invalidate();};
+      button(row,'Review',()=>{open(t);byId('editor').scrollIntoView({block:'start'});});
+      button(row,'Save annotations',()=>{
+        try{json(parseDemo(t.demo),t.demo.id);}catch(err){problem(err);byId('message').scrollIntoView();}
+      });
+      button(row,'Delete',()=>{
+        if(!window.confirm('Delete this example from the tab? Exported files will remain on disk.'))return;
+        if(current===t)unbind();
+        if(t.url)URL.revokeObjectURL(t.url);
+        takes.splice(takes.indexOf(t),1);
+        invalidate();list();announce('Removed the example from this tab.');
+      }).className='warn';
+    }
+  }
+  // A preview belongs to a specific open take and is discarded on edits.
+                                                                                                                              
+  let aligned                  ,undo                                             ;
+  let alignmentEpoch=0;
+  function clearPreview(){
+    aligned=undefined;alignmentEpoch++;
+    byId('alignRows').replaceChildren();
+    byId('alignPreview').hidden=true;
+    byId('alignStatus').textContent='';
+    input('alignFile').value='';input('alignOffset').value='0';
+    btn('applyCues').disabled=true;
+  }
+  function clearAlignment(){
+    clearPreview();undo=undefined;btn('undoCues').hidden=true;
+  }
+  const descriptions={
+    available:'Empty narration',occupied:'Already annotated',outside:'Outside timeline',
+    unmatched:'No marker here',ambiguous:'Multiple markers'
+  };
+  function showAlignment(take     ,file       ,offset       ){
+    const plan=planCaptions(take.demo,file,offset);
+    const checks=new Map                         ();
+    const active=aligned={take,file,offset,plan,checks};
+    const area=byId('alignRows');area.replaceChildren();
+    const clock=(t       )=>(t<0?'-':'')+stamp(Math.abs(t));
+    function count(){
+      if(active!==aligned)return;
+      const picked=[...checks.values()].filter(c=>c.checked).length;
+      byId('alignStatus').textContent=picked+' selected. '+checks.size+' of '+plan.rows.length+
+        ' cues match one empty moment. Skipped cues will leave the timeline unchanged.';
+      btn('applyCues').disabled=!picked;
+    }
+    for(const [i,row] of plan.rows.entries()){
+      const line=document.createElement('li');area.append(line);
+      const title=clock(row.start)+' to '+clock(row.end);
+      const m=row.marker===undefined?undefined:take.demo.markers[row.marker];
+      if(m&&row.state==='available'){
+        const label=document.createElement('label'),box=document.createElement('input');
+        box.type='checkbox';box.checked=false;box.onchange=count;
+        checks.set(i,box);label.append(box);text(label,'strong',title);
+        line.append(label);
+      }else text(line,'strong',title);
+      text(line,'p',row.text);
+      text(line,'small',descriptions[row.state]);
+      if(m)button(line,'Inspect '+stamp(m.atMs)+' / '+(m.action||'unlabelled'),()=>{
+        if(!locked&&aligned===active&&take===current){select(m);input('narration').focus();}
+      });
+    }
+    byId('alignPreview').hidden=false;count();
+  }
+  btn('alignLoad').onclick=()=>{if(!locked&&current)input('alignFile').click();};
+  input('alignFile').onchange=async()=>{
+    const field=input('alignFile'),file=field.files?.[0],take=current;field.value='';
+    if(!file||!take||locked)return;
+    clearPreview();locked=true;limit();
+    const epoch=generation,request=alignmentEpoch;
+    try{
+      if(file.size>captionLimit)throw Error('Use at most 256 KiB of plain WebVTT text.');
+      const content=await file.text();
+      if(epoch!==generation||request!==alignmentEpoch||take!==current)return;
+      showAlignment(take,content,0);
+    }catch(err){if(epoch===generation&&request===alignmentEpoch)problem(err);}
+    finally{if(epoch===generation){locked=false;limit();}}
+  };
+  function offsetValue(){
+    const raw=input('alignOffset').value.trim();
+    return /^-?\d+$/.test(raw)?Number(raw):NaN;
+  }
+  input('alignOffset').oninput=()=>{
+    if(!aligned)return;
+    btn('applyCues').disabled=true;
+    byId('alignRows').replaceChildren();
+    aligned.checks.clear();
+    byId('alignStatus').textContent='Update the preview to review the shifted times.';
+  };
+  btn('shiftCues').onclick=()=>{
+    if(locked||!aligned||current!==aligned.take)return;
+    try{showAlignment(current,aligned.file,offsetValue());}
+    catch(err){problem(err);}
+  };
+  btn('cancelCues').onclick=()=>{if(!locked)clearPreview();};
+  function replaceAnnotations(take     ,demo     ){
+    const i=focus?take.demo.markers.indexOf(focus):0;
+    invalidate();take.demo=demo;select(demo.markers[Math.max(0,i)]);
+  }
+  btn('applyCues').onclick=()=>{
+    if(locked||!aligned||current!==aligned.take||aligned.offset!==offsetValue())return;
+    const chosen=[...aligned.checks].filter(([,c])=>c.checked).map(([i])=>i);
+    if(!chosen.length)return;
+    const take=current,before=take.demo;
+    try{
+      const after=aligned.plan.apply(before,chosen);
+      replaceAnnotations(take,after);undo={take,before,after};
+      btn('undoCues').hidden=false;
+      byId('alignStatus').textContent='Added narration to '+chosen.length+' moments. Labels and times are unchanged.';
+    }catch(err){clearPreview();problem(err);}
+  };
+  btn('undoCues').onclick=()=>{
+    if(locked||!undo||current!==undo.take||current.demo!==undo.after)return;
+    replaceAnnotations(current,undo.before);
+    byId('alignStatus').textContent='Previous narration restored.';
+  };
+
+  // Caption suggestions never populate a validation role or start capture.
+  btn('openCaptions').onclick=()=>input('captionFile').click();
+  input('captionFile').onchange=async()=>{
+    const field=input('captionFile'),file=field.files?.[0];field.value='';
+    if(!file||locked)return;
+    const epoch=generation;
+    locked=true;limit();
+    try{
+      if(takes.length>=maxDemos)throw Error('Open at most 17 examples at once.');
+      if(file.size>captionLimit)throw Error('Use at most 256 KiB of plain WebVTT text.');
+      const cues=parseCaptions(await file.text());
+      if(epoch!==generation)return;
+      const id='caption-'+(await hash(new Blob([JSON.stringify(cues)]))).slice(0,32);
+      if(epoch!==generation)return;
+      if(takes.some(t=>t.demo.id===id))throw Error('These captions are already open.');
+      const examples=takes.filter(t=>t.role==='teach').map(t=>t.demo);
+      const {demo,suggested,unresolved}=captionDraft(cues,id,input('goal').value,examples);
+      const take={demo,role:'ignore'};
+      takes.push(take);invalidate();open(take);
+      announce(suggested+' suggested labels. '+unresolved+' need labels. Review every cue and its scope before choosing Teach. Captions are set aside.');
+      byId('editor').scrollIntoView({block:'start'});
+    }catch(err){if(epoch===generation)problem(err);}
+    finally{if(epoch===generation){locked=false;limit();}}
+  };
+  btn('scoreLabels').onclick=()=>{
+    if(locked)return;
+    const output=byId('labelResult');
+    const issues=byId('labelIssues');issues.replaceChildren();
+    output.textContent='';
+    try{
+      const group=(role       )=>takes.filter(t=>t.role===role).map(t=>t.demo);
+      const {summary:result,issues:items}=inspectLabels(group('teach'),group('validate'));
+      const explanations                      ={
+        regression:'Review the flagged moments. A conflict or a worse suggestion blocks adoption.',
+        insufficient:'Use at least four new cues across two independent validation examples.',
+        review:'More correct suggestions on this sample. Review before any change.',
+        'no-gain':'No improvement on this sample.'
+      };
+      output.textContent=explanations[result.verdict]+' '+result.total+' unseen cues. Correct with labels alone '+result.control.correct+
+        ', with narration '+result.trial.correct+'. Wrong '+result.trial.wrong+', left blank '+result.trial.abstained+
+        ', repeats excluded '+result.duplicates+', conflicting phrases '+result.conflicts+
+        ', disputed validation cues '+result.disputed+'. No policy changed.';
+      for(const item of items){
+        const row=text(issues,'li',item.kind==='conflict'?'Conflicting actions for the same words':
+          item.kind==='wrong'?'Incorrect suggestion':'A correct match was lost');
+        linkMoment(row,item.point);
+        if(item.other)linkMoment(row,item.other);
+      }
+    }catch(err){problem(err);}
+  };
+  btn('load').onclick=()=>input('files').click();
+  input('files').onchange=async()=>{
+    const files=Array.from(input('files').files||[]);input('files').value='';
+    if(!files.length)return;
+    const epoch=generation;
+    locked=true;limit();
+    try{
+      if(files.length+takes.length>maxDemos)throw Error('Open at most 17 examples at once.');
+      const incoming       =[];
+      for(const file of files){
+        if(file.size>1024*1024)throw Error('Annotations must fit in 1 MiB.');
+        let value;
+        try{value=JSON.parse(await file.text());}catch{throw Error('Choose a valid JSON annotation file.');}
+        if(epoch!==generation)return;
+        const demo=parseDemo(value);
+        if([...takes,...incoming].some(t=>t.demo.id===demo.id))throw Error('This demonstration ID is already open.');
+        incoming.push({demo,role:'teach'});
+      }
+      takes.push(...incoming);invalidate();open(incoming[0]);
+      if(!input('goal').value)input('goal').value=incoming[0].demo.goal;
+      announce('Examples loaded. Choose one separate validation example.');
+    }catch(err){if(epoch===generation)problem(err);}finally{if(epoch===generation){locked=false;limit();}}
+  };
+  function linkMoment(parent            ,source                                     ){
+    const take=takes.find(t=>t.demo.id===source.id) ;
+    const marker=take.demo.markers[source.index-1];
+    const label=source.id+' #'+source.index+' @ '+stamp(source.atMs);
+    button(parent,label,()=>{
+      open(take);select(marker);byId('editor').scrollIntoView({block:'start'});
+    });
+  }
+  function routeLabel(path       ){return path.split('.').map(k=>k==='yes'?'Yes':'No').join(' / ');}
+  for(const name of ['condition','afterYes','afterNo'])input(name).oninput=invalidate;
+  function conditional(question       ){
+    if(takes.some(t=>t.role==='teach'||t.role==='validate'))throw Error('Assign Yes or No roles, or set unused examples aside.');
+    const followUps                      ={};
+    if(input('afterYes').value)followUps.yes=input('afterYes').value;
+    if(input('afterNo').value)followUps.no=input('afterNo').value;
+    const nested=Object.keys(followUps).length>0;
+    const keys=nested?treeKeys(followUps):['yes','no'];
+    const check=(k       )=>k==='yes'?'checkYes':k==='no'?'checkNo':'check.'+k;
+    const allowed=new Set(['ignore',...keys,...keys.map(check)]);
+    if(takes.some(t=>!allowed.has(t.role)))throw Error('Match the example roles to your questions, or set unused examples aside.');
+    const groups=Object.fromEntries(keys.map(k=>{
+      const held=takes.filter(t=>t.role===check(k));
+      if(held.length!==1)throw Error('Choose one Validate '+routeLabel(k)+' example.');
+      return [k,[...takes.filter(t=>t.role===k).map(t=>t.demo),held[0].demo]];
+    }));
+    const held=keys.map(k=>groups[k].at(-1) );
+    const result=nested?checked(compareTree(question,followUps,groups),held,
+      {question,followUps,routes:Object.fromEntries(keys.map(k=>[k,packGroup(groups[k])]))}):
+      checked(compareBranches(question,groups.yes,groups.no),held,
+        {question,yes:packGroup(groups.yes),no:packGroup(groups.no)});
+    const area=byId('summary');area.hidden=false;
+    text(area,'h3',result.question);
+    text(area,'p','Unknown answer? Stop and ask. Nothing runs automatically.');
+    if(result.state==='review'){
+      for(const [side,q] of Object.entries(followUps))text(area,'p','After '+routeLabel(side)+' / '+q);
+      const leaves=result.kind==='tree-draft'?result.leaves:[{key:'yes',report:result.yes},{key:'no',report:result.no}];
+      for(const {key,report:branch} of leaves){
+        text(area,'h3',routeLabel(key)+' - validated with '+branch.validation.id);
+        const list=document.createElement('ol');area.append(list);
+        for(const step of branch.steps){
+          const li=text(list,'li',step.action+' - '+step.target+' - '+step.intent);
+          for(const source of step.evidence)linkMoment(li,source);
+        }
+      }
+    }else{
+      for(const q of result.questions)text(area,'p',q);
+      for(const {answer,report} of result.issues){
+        for(const m of [...report.differences,...report.validation.extra])
+          linkMoment(text(area,'div',answer+' - '+m.reason+' - '+m.action),m.source);
+        for(const m of report.missingEvidence){
+          const item=text(area,'div',answer+' - missing '+m.action);
+          for(const source of m.sources)linkMoment(item,source);
+        }
+      }
+    }
+    for(const source of result.excluded)linkMoment(text(area,'div','One-time exception excluded'),source);
+    draft=result;
+    btn(result.state==='review'?'saveDraft':'saveQuestions').hidden=false;
+    area.scrollIntoView({block:'nearest'});
+  }
+  btn('build').onclick=()=>{
+    if(draft){byId('summary').scrollIntoView({block:'nearest'});return;}
+    invalidate();
+    try{
+      if(input('condition').value||input('afterYes').value||input('afterNo').value||takes.some(t=>!['teach','validate','ignore'].includes(t.role)))
+        return conditional(input('condition').value);
+      const validate=takes.filter(t=>t.role==='validate');
+      if(validate.length!==1)throw Error('Choose one example to validate the draft.');
+      const training=takes.filter(t=>t.role==='teach').map(t=>t.demo);
+      const d=checked(compareExamples(training,validate[0].demo),[validate[0].demo],packGroup([...training,validate[0].demo]));
+      draft=d;
+      const area=byId('summary');area.hidden=false;
+      text(area,'h3',d.state==='review'?'Ready for your review':'Resolve these questions before drafting');
+      text(area,'p',d.goal+' · Nothing will run. Select a timestamp to inspect a moment.');
+      if(d.state==='clarify'){
+        btn('saveQuestions').hidden=false;
+        for(const q of d.questions)text(area,'p',q);
+        const issue=(title       ,m                                      )=>{
+          const item=text(area,'div','');item.className='issue';
+          text(item,'strong',title);
+          text(item,'p',m.action+' · '+m.target+' — '+m.intent);
+          return item;
+        };
+        for(const m of [...d.differences,...d.validation.extra]){
+          const role=m.source.id===d.validation.id?'Validation':'Teaching';
+          const reason=m.reason==='uncertain'?'Ask before using':
+            m.reason==='not-common-in-order'?'Not shared in order':'Unexpected moment';
+          linkMoment(issue(role+' · '+reason,m),m.source);
+        }
+        for(const m of d.missingEvidence){
+          const item=issue('Missing from '+d.validation.id+' · Check the teaching evidence',m);
+          for(const r of m.sources)linkMoment(item,r);
+        }
+        text(area,'p','Check the original examples, then compare again. Use a fresh validation example if you revise the teaching based on this result.');
+      }else{
+        btn('saveDraft').hidden=false;
+        text(area,'p','Validation example '+d.validation.id+' matched all '+d.steps.length+' steps.');
+        const steps=document.createElement('ol');area.append(steps);
+        for(const step of d.steps){
+          const li=text(steps,'li',step.action+' · '+step.target+' — '+step.intent);
+          const links=text(li,'small','');
+          for(const r of step.evidence)linkMoment(links,r);
+        }
+      }
+      if(d.excluded.length){
+        text(area,'h3','One-time exceptions excluded ('+d.excluded.length+')');
+        for(const r of d.excluded)linkMoment(area,r);
+      }
+      area.scrollIntoView({block:'nearest'});
+    }catch(err){problem(err);byId('message').scrollIntoView();}
+  };
+  btn('saveBookie').onclick=()=>{
+    if(draft?.state!=='review'||!handoff)return;
+    if(window.confirm('Save private examples with goals, step labels, timing, IDs and available media fingerprints? No recordings, narration or one-time steps are included. Keep this file private. Nothing is approved.'))
+      json(handoff,'bookie-examples');
+  };
+  btn('saveDraft').onclick=()=>{if(draft?.state==='review')json(draft,draft.kind);};
+  btn('saveQuestions').onclick=()=>{if(draft?.state==='clarify')json(draft,draft.kind);};
+
+  const api            ={
+    display:async()=> (await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})).getTracks(),
+    voice:async()=> (await navigator.mediaDevices.getUserMedia({audio:true,video:false})).getTracks(),
+    create:tracks=>new MediaRecorder(new MediaStream(tracks                      ),{videoBitsPerSecond:1400000})                           ,
+    now:()=>performance.now(),
+    schedule:(cb,ms)=>{const id=window.setTimeout(cb,ms);return ()=>window.clearTimeout(id);}
+  };
+  btn('start').onclick=()=>{
+    if(locked)return;
+    const goal=input('goal').value.trim();
+    if(!goal){announce('Give the demonstration a goal first.',true);return;}
+    if(!globalThis.isSecureContext||!navigator.mediaDevices?.getDisplayMedia||typeof MediaRecorder==='undefined'||!crypto.subtle){
+      announce('Screen sharing is unavailable here. Use a supported desktop browser, or open annotation files below.',true);return;
+    }
+    locked=true;limit();video.pause();
+    pending=[];btn('start').hidden=true;btn('stop').hidden=false;btn('stop').disabled=false;
+    btn('stop').textContent='Cancel';announce('Waiting for your permission. Select a single window or tab.');
+    const microphone=input('voice').checked,epoch=generation;
+    session=capture(api,microphone,maxMedia,{
+      started(){
+        btn('stop').textContent='Stop';btn('mark').hidden=false;
+        announce('Recording the selected screen'+(microphone?' and microphone.':'.')+' Stop before opening private data.');
+        ticker=window.setInterval(()=>{if(session)byId('clock').textContent=stamp(session.elapsed());},250);
+      },
+      async ended(result,reason){
+        if(epoch!==generation)return;
+        session=undefined;window.clearInterval(ticker);byId('clock').textContent='';
+        btn('stop').hidden=btn('mark').hidden=true;btn('start').hidden=false;
+        try{
+          if(!result){announce(reason,true);return;}
+          announce('Preparing local playback…');
+          const {blob,durationMs}=result;
+          const demo     ={id:'demo-'+crypto.randomUUID(),version:1,goal,durationMs,
+            markers:pending.map(time=>blank(Math.min(time,durationMs))),
+            media:{bytes:blob.size,mime:blob.type,sha256:await hash(blob)}};
+          if(epoch!==generation)return;
+          const t     ={demo,blob,url:URL.createObjectURL(blob),role:'teach'};
+          takes.push(t);invalidate();open(t);
+          announce(reason+' Review the recording and label the important moments.');
+        }catch(err){if(epoch===generation)problem(err);}finally{if(epoch===generation){locked=false;limit();}}
+      }
+    });
+  };
+  btn('stop').onclick=()=>{btn('stop').disabled=true;btn('mark').hidden=true;session?.stop();};
+  btn('mark').onclick=()=>{
+    if(!session)return;
+    if(pending.length>=maxAnnotations){announce('Marker limit reached. Stop and review this example.',true);return;}
+    const time=session.elapsed();pending.push(time);
+    announce('Recording · '+pending.length+' moments marked. Last at '+stamp(time)+'.');
+  };
+  window.addEventListener('pagehide',()=>{
+    // The browser can restore this document from its back/forward cache. Never
+    // let a pending media digest or file read recreate deleted private content.
+    generation++;
+    session?.cancel();session=undefined;
+    window.clearInterval(ticker);byId('clock').textContent='';
+    btn('stop').hidden=btn('mark').hidden=true;btn('start').hidden=false;
+    locked=false;pending=[];unbind();invalidate();
+    for(const t of takes)if(t.url)URL.revokeObjectURL(t.url);
+    previous=[];historyStatus();
+    takes.length=0;list();input('condition').value=input('afterYes').value=input('afterNo').value='';input('goal').value='';input('voice').checked=false;
+    announce('Recording off. Examples were cleared when you left this page.');
+  });
+  list();
+}
+studio();
+</script>
+</body>
+</html>
