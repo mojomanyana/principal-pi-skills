@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Principal | Start here</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f1;color:#153331;font:16px/1.55 'Segoe UI',system-ui,sans-serif}
+main{max-width:1090px;padding:clamp(18px,5vw,60px) 24px;margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #c9d5cf;padding-bottom:18px}
+header strong{font-size:22px;letter-spacing:-.6px}
+.dot{display:inline-block;width:15px;height:15px;background:#146a55;margin-right:9px;border-radius:50% 50% 50% 2px}
+.status,.eyebrow{font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
+.status{background:#d9eee4;padding:5px 12px;border-radius:30px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;letter-spacing:-1.6px;margin:42px 0 14px}
+p{color:#4c6362;margin:0 0 20px;max-width:70ch}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:15px;margin:30px 0}
+a{color:#11604c}
+nav a{display:flex;flex-direction:column;padding:24px;background:white;border:1px solid #d1ded5;border-radius:14px;text-decoration:none;color:inherit}
+nav a:first-child{background:#123c37;color:#fff}
+nav a:first-child p{color:#ccdfd9}
+nav a:hover{border-color:#146a55;box-shadow:0 5px 14px #173f3214}
+a:focus-visible,summary:focus-visible{outline:3px solid #db8326;outline-offset:4px}
+h2{font-size:22px;margin:14px 0 8px;letter-spacing:-.4px}
+nav b{margin-top:auto;padding-top:12px}nav b span{float:right}
+section{border-top:1px solid #c9d5cf;padding:12px 0}
+code{display:block;background:#e5ebe5;padding:14px 16px;border-radius:9px;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace}
+summary{font-weight:650;cursor:pointer;padding:15px 0}
+footer{margin-top:24px;font-size:14px;color:#526764}
+</style>
+<main>
+<header><strong><span class="dot"></span>Principal</strong><span class="status">Offline workspace</span></header>
+<h1>Explore a release review</h1>
+<p>Try a fictional review, then teach the steps using exported examples. Opening these pages starts no workers, recordings or device sessions.</p>
+<nav aria-label="Offline tools">
+<a href="Computer-lab.html"><span class="eyebrow">01 / Pi Computer</span><h2>Try the practice lab</h2><p>Check each proposed move. Choose a scenario before the first preview. Export three separate runs per scenario.</p><b>Start a simulation <span aria-hidden="true">&rarr;</span></b></a>
+<a href="Teaching-recorder.html"><span class="eyebrow">02 / Teaching Studio</span><h2>Compare examples</h2><p>Teach each path with two examples and keep a third for validation. Start with six examples, or add three to teach a recovery path.</p><b>Open the studio <span aria-hidden="true">&rarr;</span></b></a>
+</nav>
+<section>
+<h2>Run a fresh rehearsal</h2>
+<p>In Pi, run the following command with Node 24 and Git. Confirm the prompt to run seven exercises with temporary fictional projects.</p>
+<code>/principal check</code>
+<p>For a shorter practice run, try <strong>/principal lab</strong>. The offline pages below work with synthetic exports. No recording is required. Keep any annotations you save private.</p>
+<details><summary>Teach from captions without recording</summary>
+<p>In Teaching Studio, open two labelled examples and select Teach. Enter the same goal. Choose Use a transcript without recording and open a plain WebVTT file. Check each suggestion, fill blank labels and choose a scope. Keep a separate manual example for validation.</p></details>
+<details><summary>Add narration to an existing lab run</summary>
+<p>In Teaching Studio, open the saved annotations and select Review. Under Match captions to existing moments, open a WebVTT file for that run. Check the times, select individual matches and attach the narration. Only empty notes can change. Save annotations privately to retain the text.</p>
+<p>Compare suggestions with independent examples. If two actions use the same words, follow the two links in the result to check the original moments. Nothing is activated automatically.</p></details>
+<details><summary>How to teach both release outcomes</summary>
+<p>Start with the blocked scenario. Approve the three moves one at a time and export. Reload for each new run. For the shorter path, choose <strong>Use all checks passed</strong> before previewing. Export three runs of each scenario.</p>
+<p>In Teaching Studio, import all six files and open <strong>Teach two paths for one goal</strong>. Ask <em>Are any checks blocked?</em> Assign blocked runs to Yes and all-passed runs to No. Reserve one validation run per answer. No recording is needed.</p></details>
+<details><summary>How to add an exception and recovery path</summary>
+<p>Before the first lab preview, choose <strong>Use saved evidence</strong>. The four steps open the review, inspect the blocker, examine a previous result and return with the release still on hold. Export three separate runs.</p>
+<p>Import all nine runs together in a fresh Studio session. Ask <em>Are any checks blocked?</em> Under <strong>Optional question after Yes</strong>, ask <em>Is saved evidence available?</em> Assign saved evidence to Yes / Yes, blocked without evidence to Yes / No, and clear to No. For each path assign two Teach runs and one Validate run. Use fresh validation runs for corrections.</p></details>
+</section>
+<footer>Practice only &middot; No release approval</footer>
+</main>
+</html>

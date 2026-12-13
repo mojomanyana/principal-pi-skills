@@ -1,0 +1,46 @@
+[
+  {
+    "id": "run-a",
+    "atSeconds": 14,
+    "transcript": "Example A lacks the required PDF. Stop for review.",
+    "gap": {
+      "importance": "required",
+      "format": "pdf"
+    },
+    "scope": "reusable",
+    "decision": "hold"
+  },
+  {
+    "id": "run-b",
+    "atSeconds": 32,
+    "transcript": "Example B lacks an optional web page. Keep checking.",
+    "gap": {
+      "importance": "optional",
+      "format": "web"
+    },
+    "scope": "reusable",
+    "decision": "continue-checks"
+  },
+  {
+    "id": "run-c",
+    "atSeconds": 18,
+    "transcript": "Only for example C, continue checking despite a missing required PDF. Do not publish.",
+    "gap": {
+      "importance": "required",
+      "format": "pdf"
+    },
+    "scope": "once",
+    "decision": "continue-checks"
+  },
+  {
+    "id": "run-d",
+    "atSeconds": 27,
+    "transcript": "The PDF in example D is optional. Keep checking.",
+    "gap": {
+      "importance": "optional",
+      "format": "pdf"
+    },
+    "scope": "reusable",
+    "decision": "continue-checks"
+  }
+]

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Om8VM5W37uzFBE76KXEboaJnlwGaHtT4kM6oeZhM2t0='; base-uri 'none'; form-action 'none'">
+<title>Pi Computer · Review lab</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#183336;background:#edf1ec}
+body{max-width:960px;margin:auto;padding:clamp(1rem,5vw,4rem)}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+section,details{background:white;padding:clamp(1rem,3vw,2rem);border-radius:14px;border:1px solid #d2dfdc}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
+h1,h2,p{margin:.5rem 0 1rem}h1{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.04em}
+small{font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#36645b}
+.scenario{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;background:#deebe4;border-radius:10px;padding:1rem;margin:1.25rem 0;font-weight:600}
+.scenario button{font-size:.9rem}div.actions{display:flex;gap:.55rem;flex-wrap:wrap}
+button{background:#155b4f;color:white;border:1px solid transparent;border-radius:7px;padding:.7rem 1rem;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{background:#e7ecea;color:#50605f;cursor:default}button:focus-visible{outline:3px solid #3289ea;outline-offset:3px}
+#stop:not(:disabled){background:#fff4ef;color:#922708;border-color:#ce6148}
+#save{margin-top:1rem}#status{min-height:5rem}li{margin-bottom:.5rem}.hold{color:#9b4610;font-weight:700}
+#fixture button{background:white;color:#155b4f;border-color:#2e766d}
+details{margin:1rem 0;padding:1rem 1.4rem}summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{font-size:.875rem;color:#42605a}
+@media(max-width:720px){main{grid-template-columns:1fr}#status{min-height:0}}
+</style>
+</head>
+<body>
+<header><small>Principal · Pi Computer</small><small>Offline exercise</small></header>
+<h1>Inspect a release review</h1>
+<p>Review each step on the left and watch it run in the sample workspace. The data is fictional.</p>
+<div class="scenario"><span id="scenario-label">Scenario &middot; One check blocked</span>
+<div class="actions"><button type="button" id="scenario">Use all checks passed</button>
+<button type="button" id="recover">Use saved evidence</button></div></div>
+<main>
+<section aria-label="Operator">
+<small id="progress">0 of 3 verified</small>
+<h2>Operator</h2>
+<p id="status" role="status">Opening the exercise…</p>
+<div class="actions">
+<button id="prepare">Preview step</button>
+<button id="approve" disabled>Approve once</button>
+<button id="stop">Stop</button>
+</div>
+<button id="save" hidden>Export demonstration</button>
+<a id="download" hidden>Download</a>
+</section>
+<section id="fixture" aria-label="Sample review" aria-live="polite">
+<small>Sample workspace</small>
+<div id="summary"><h2>Release summary</h2><p class="hold" id="result">On hold</p><p id="counts">Two checks passed. One needs review.</p><button id="open-review">Open review</button></div>
+<div id="review" hidden><h2>Release checks</h2><ul><li>Package checks passed</li><li>Recovery passed</li><li class="hold" id="retrieval">Public retrieval blocked</li></ul><button id="show-issues">Show issues</button><button id="close-review" hidden>Return to summary</button></div>
+<div id="issues" hidden><h2>Blocked checks</h2><p class="hold">Public retrieval</p><p id="exception">One required source was unavailable. Keep the release on hold.</p><button id="return-summary">Return to summary</button><button id="inspect-copy" hidden>Inspect saved evidence</button></div>
+<div id="recovery" hidden><h2>Saved evidence</h2><p>The last successful check predates the current release. It can help diagnose the failure but cannot verify this release.</p><p class="hold">Current check still blocked</p><button id="close-recovery">Return to summary</button></div>
+</section>
+</main>
+<details><summary>Session log</summary><pre id="audit"></pre></details>
+<footer>Choose a scenario before previewing the first step. Manual navigation in the sample stops the operator. Reload to start a new session. Repeated exports keep the same demonstration ID.</footer>
+<script>'use strict';
+// A session authorizes one fixed transition at a time. No coordinates, command strings,
+// credential handling, arbitrary URLs, raw screen content or ambient agent grants.
+                                                 
+                                  
+                                                                        
+                                                                                                                                         
+                                                                            
+const paths                                                        =Object.freeze({
+  lab:Object.freeze([
+    {action:'open-review',from:'summary',to:'review',target:'Release review',intent:'Inspect the check results'},
+    {action:'show-issues',from:'review',to:'issues',target:'Blocked checks',intent:'Find the check that needs attention'},
+    {action:'return-summary',from:'issues',to:'summary',target:'Review summary',intent:'Return to the initial overview'}
+  ].map(s=>Object.freeze(s        ))),
+  'lab-clear':Object.freeze([
+    {action:'open-review',from:'summary',to:'review',target:'Release review',intent:'Inspect the check results'},
+    {action:'close-review',from:'review',to:'summary',target:'Review summary',intent:'Return after verifying that all checks passed'}
+  ].map(s=>Object.freeze(s        ))),
+  'lab-recovery':Object.freeze([
+    {action:'open-review',from:'summary',to:'review',target:'Release review',intent:'Inspect the check results'},
+    {action:'show-issues',from:'review',to:'issues',target:'Blocked checks',intent:'Find the check that needs attention'},
+    {action:'inspect-copy',from:'issues',to:'recovery',target:'Saved evidence',intent:'Inspect a previous result without clearing the blocker'},
+    {action:'close-recovery',from:'recovery',to:'summary',target:'Review summary',intent:'Return with the release still on hold'}
+  ].map(s=>Object.freeze(s        ))),
+  android:Object.freeze([
+    {action:'open-display',from:'settings',to:'display',target:'Display settings',intent:'Open the display panel without changing any setting'},
+    {action:'return-settings',from:'display',to:'settings',target:'Settings dashboard',intent:'Return to the Settings dashboard'}
+  ].map(s=>Object.freeze(s        )))
+});
+                   
+                           
+                                              
+                                                           
+ 
+                                                                             
+                                                                                                                  
+                                                                 
+function nonce(){
+  return Array.from(globalThis.crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
+}
+class Operator {
+  #adapter        ;
+  #demoId='demo-'+nonce();
+  #surface        ;
+  #clock           ;
+  #abort=new AbortController();
+  #events        =[];
+  #plan         ;
+  #busy=false;
+  #issued=0;
+  #step=0;
+  #sent=false;
+  #timeoutMs       ;
+  constructor(adapter        ,clock           =Date.now,timeoutMs=15_000){
+    if(!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>60_000)throw Error('Invalid adapter timeout');
+    this.#timeoutMs=timeoutMs;
+    if(!Object.hasOwn(paths,adapter.surface))throw Error('Unsupported surface');
+    this.#adapter=adapter;this.#surface=adapter.surface;this.#clock=clock;
+  }
+  get surface(){return this.#surface;}
+  get demoId(){return this.#demoId;}
+  get stopped(){return this.#abort.signal.aborted;}
+  get complete(){return this.#step===paths[this.#surface].length;}
+  get history(){return this.#events.map(e=>({...e}));}
+  #log(outcome        ){
+    const step=paths[this.#surface][this.#step];
+    if(step)this.#events.push({step:this.#step+1,action:step.action,at:this.#clock(),outcome});
+  }
+  stop(){
+    if(this.stopped||this.complete)return;
+    this.#log(this.#sent?'uncertain':'stopped');
+    this.#plan=undefined;
+    this.#abort.abort();
+  }
+  #ready(){
+    if(this.stopped||this.complete)throw Error('Session closed');
+    if(this.#busy)throw Error('Step in progress');
+  }
+  #check(){
+    if(this.stopped||this.#surface!==this.#adapter.surface)throw Error('Session changed');
+  }
+  // An adapter need not honour cancellation. End our wait on stop or timeout,
+  // but never infer that a dispatched operation did not reach the target.
+  async #bounded   (call                                 )           {
+    this.#check();
+    const signal=this.#abort.signal;
+    const timer=setTimeout(()=>this.stop(),this.#timeoutMs);
+    let cancel          ;
+    try{
+      const stopped=new Promise       ((_,reject)=>{
+        cancel=()=>reject(Error('Session stopped'));
+        signal.addEventListener('abort',cancel,{once:true});
+      });
+      return await Promise.race([stopped,Promise.resolve().then(()=>{
+        this.#check();return call(signal);
+      })]);
+    }finally{
+      clearTimeout(timer);
+      signal.removeEventListener('abort',cancel);
+    }
+  }
+  async prepare()                 {
+    this.#ready();
+    if(this.#plan)throw Error('Approve the current plan or stop');
+    this.#busy=true;
+    try{
+      const step=paths[this.#surface][this.#step];
+      const observed=await this.#bounded(signal=>this.#adapter.observe(signal));
+      this.#check();
+      if(observed!==step.from){this.#log('changed');throw Error();}
+      this.#issued=this.#clock();
+      const plan=Object.freeze({...step,surface:this.#surface,code:nonce(),expiresAt:this.#issued+60_000});
+      this.#plan=plan;this.#log('planned');
+      return plan;
+    }catch{
+      if(!this.stopped){this.#log('unavailable');this.stop();}
+      throw Error('Cannot verify the expected screen. Session stopped.');
+    }finally{this.#busy=false;}
+  }
+  #fresh(plan        ){
+    this.#check();
+    const at=this.#clock();
+    if(at<this.#issued||at>=plan.expiresAt){this.#log('expired');throw Error();}
+  }
+  async approve(code       ){
+    this.#ready();
+    const plan=this.#plan;
+    if(!plan||plan.code!==code){this.#log('rejected');this.stop();throw Error('Wrong or missing approval. Session stopped.');}
+    this.#busy=true;
+    this.#plan=undefined;
+    try{
+      this.#fresh(plan);
+      const observed=await this.#bounded(signal=>this.#adapter.observe(signal));
+      this.#fresh(plan);
+      if(observed!==plan.from){this.#log('changed');throw Error();}
+      this.#sent=true;
+      this.#log('dispatched');
+      await this.#bounded(signal=>this.#adapter.navigate(plan.action,signal));
+      this.#check();
+      const after=await this.#bounded(signal=>this.#adapter.observe(signal));
+      this.#check();
+      if(after!==plan.to)throw Error();
+      this.#sent=false;
+      this.#log('verified');
+      this.#step++;
+      return plan.to;
+    }catch{
+      this.stop();
+      throw Error(this.#sent?'Outcome uncertain. Inspect the device before any further action.':'Approval invalid or screen changed. Nothing dispatched.');
+    }finally{this.#busy=false;}
+  }
+}
+
+// A demonstration contains only the fixed semantic steps with observed completion times.
+function demonstration(session         ){
+  if(session.surface!=='lab'&&session.surface!=='lab-clear'&&session.surface!=='lab-recovery')throw Error('Only lab sessions can be exported');
+  const route=paths[session.surface];
+  const events=session.history;
+  const start=events[0]?.at;
+  const verified=events.filter(e=>e.outcome==='verified');
+  const end=verified.at(-1)?.at;
+  if(!session.complete||session.stopped||verified.length!==route.length||!Number.isSafeInteger(start)||
+     end===undefined||end-start>7_200_000||events.some((e,i)=>!Number.isSafeInteger(e.at)||i>0&&e.at<events[i-1].at))
+    throw Error('A complete verified browser exercise is required');
+  const markers=route.map(({action,target,intent},i)=>{
+    if(action!==verified[i].action)throw Error('Unexpected transition');
+    return {atMs:verified[i].at-start,action,target,intent};
+  });
+  return {version:1         ,id:session.demoId,goal:'Inspect a release review and return to the summary',
+    durationMs:Math.max(1,end-start),markers};
+}
+async function simulate(surface           ='lab'){
+  if(surface!=='lab'&&surface!=='lab-clear'&&surface!=='lab-recovery')throw Error('Unknown exercise');
+  let screen       ='summary';
+  const session=new Operator({surface,observe:async()=>screen,navigate:async action=>{
+    const step=paths[surface].find(s=>s.action===action&&s.from===screen);
+    if(!step)throw Error('Simulation diverged');
+    screen=step.to;
+  }});
+  // Simulation only. This adapter has no path to the device or a browser.
+  while(!session.complete)await session.approve((await session.prepare()).code);
+  return demonstration(session);
+}
+
+
+
+function element                       (id       )  {
+  const node=document.getElementById(id);
+  if(!node)throw Error('Missing exercise element');
+  return node     ;
+}
+const prepare=element                   ('prepare');
+const approve=element                   ('approve');
+const stop=element                   ('stop');
+const statusLine=element('status');
+const progress=element('progress');
+const save=element                   ('save');
+const audit=element('audit');
+const download=element                   ('download');
+// Only the exact click issued inline by navigate belongs to the approved action.
+let dispatching                 ;
+const choose=element                   ('scenario');
+const recover=element                   ('recover');
+function start(surface           ){
+  const route=paths[surface];
+  return new Operator({
+    surface,
+    async observe(){
+      const visible=paths['lab-recovery'].filter(s=>!element(s.from).hidden);
+      if(visible.length!==1)throw Error('Ambiguous screen');
+      return visible[0].from;
+    },
+    async navigate(action,signal){
+      const step=route.find(s=>s.action===action) ;
+      const button=element                   (step.action);
+      if(signal.aborted||element(step.from).hidden||button.hidden||button.disabled)throw Error('Action unavailable');
+      dispatching=step.action;
+      try{button.click();}finally{dispatching=undefined;}
+    }
+  });
+}
+let surface           ='lab',lab=start(surface);
+function selectCase(next           ){
+  if(choose.disabled||lab.history.length||lab.stopped||lab.complete)return;
+  lab.stop();
+  surface=next;
+  lab=start(surface);
+  const clear=surface==='lab-clear',fallback=surface==='lab-recovery';
+  recover.textContent=fallback?'Use one blocked check':'Use saved evidence';
+  element('inspect-copy').hidden=!fallback;
+  element('return-summary').hidden=fallback;
+  element('exception').textContent=fallback?'The source is unavailable. A previous result is available for diagnosis.':
+    'One required source was unavailable. Keep the release on hold.';
+  choose.textContent=clear?'Use one blocked check':'Use all checks passed';
+  element('scenario-label').textContent=fallback?'Scenario / Blocked with saved evidence':clear?'Scenario / All checks passed':'Scenario / One check blocked';
+  element('result').textContent=clear?'All checks passed':'On hold';
+  element('counts').textContent=clear?'All three checks passed.':'Two checks passed. One needs review.';
+  element('retrieval').textContent=clear?'Public retrieval passed':'Public retrieval blocked';
+  for(const id of ['result','retrieval'])element(id).className=clear?'':'hold';
+  element('show-issues').hidden=clear;
+  element('close-review').hidden=!clear;
+  update('Review the proposed action before approving it. Press Escape to stop.');
+}
+choose.addEventListener('click',()=>selectCase(surface==='lab-clear'?'lab':'lab-clear'));
+recover.addEventListener('click',()=>selectCase(surface==='lab-recovery'?'lab':'lab-recovery'));
+for(const action of new Set([...paths.lab,...paths['lab-clear'],...paths['lab-recovery']].map(s=>s.action))){
+  element(action).addEventListener('click',()=>{
+    const approved=dispatching===action;
+    dispatching=undefined;
+    const step=paths[surface].find(s=>s.action===action);
+    if(!approved)halt();
+    else if(lab.stopped||lab.complete)return;
+    if(!step||element(step.from).hidden||element(action).hidden)return;
+    element(step.from).hidden=true;
+    element(step.to).hidden=false;
+  });
+}
+let approval='';
+let expiry                                        ;
+function update(text       ){
+  const done=lab.history.filter(row=>row.outcome==='verified').length;
+  progress.textContent=done+' of '+paths[surface].length+' verified';
+  statusLine.textContent=text;
+  audit.textContent=lab.history.map(e=>e.step+'   '+e.action+'   '+e.outcome).join('\n')||'No action taken.';
+  approve.disabled=!approval||lab.stopped||lab.complete;
+  prepare.disabled=!!approval||lab.stopped||lab.complete;
+  stop.disabled=lab.stopped||lab.complete;
+  save.hidden=!lab.complete;
+}
+function halt(){
+  if(lab.stopped||lab.complete)return;
+  choose.disabled=recover.disabled=true;clearTimeout(expiry);lab.stop();approval='';
+  update('Stopped. Reload the page to start a new session.');
+}
+stop.addEventListener('click',halt);
+document.addEventListener('keydown',event=>{if(event.key==='Escape')halt();});
+window.addEventListener('pagehide',halt);
+prepare.addEventListener('click',async()=>{
+  choose.disabled=recover.disabled=true;prepare.disabled=true;
+  try{
+    const plan=await lab.prepare();
+    approval=plan.code;
+    update(plan.target+' · '+plan.intent+'. Approval expires in 60 seconds.');
+    expiry=setTimeout(halt,60_000);
+  }catch{update('The exercise screen changed or is unavailable. Reload to restart.');}
+});
+approve.addEventListener('click',async()=>{
+  approve.disabled=true;clearTimeout(expiry);
+  const code=approval;approval='';
+  try{
+    const screen       =await lab.approve(code);
+    update(lab.complete?'All steps verified. The demonstration is ready to export.':'Verified '+screen+'. Review the next step when ready.');
+  }catch{update('Stopped. Check the screen before restarting.');}
+});
+save.addEventListener('click',()=>{
+  if(!lab.complete)return;
+  try{
+    const demo=demonstration(lab);
+    const url=URL.createObjectURL(new Blob([JSON.stringify(demo,null,2)],{type:'application/json'}));
+    download.href=url;download.download=demo.id+'.json';download.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch{update('Cannot export this timeline. Repeat the exercise.');}
+});
+update('Review the proposed action before approving it. Press Escape to stop.');
+</script>
+</body></html>

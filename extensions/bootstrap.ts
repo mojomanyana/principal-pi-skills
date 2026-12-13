@@ -3,7 +3,7 @@
 // strict role alternation on open-weight Jinja chat templates and RadixAttention/APC prefix caching.
 import { readFileSync, realpathSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const names = new Set([
@@ -22,6 +22,18 @@ const names = new Set([
 ]);
 
 export default function bootstrapExtension(pi) {
+  pi.registerCommand?.("principal", {
+    description: "Practice offline with fictional data. Choose scout, lab, check, guide or status.",
+    async handler(args, ctx) {
+      try {
+        const { openPractice } = await import(pathToFileURL(resolve(root, "practice/menu.mjs")).href);
+        await openPractice(args, ctx);
+      } catch {
+        ctx.ui.notify("Practice stopped without a verified result. Check the installation, Node 24 and Git. No production approval was granted.", "error");
+      }
+    },
+  });
+
   let loadedVersion;
   try {
     const manifest = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));

@@ -14,9 +14,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, symlinkSync, lstatSync, readlinkSync, unlinkSync, cpSync, chmodSync } from "node:fs";
+import { readdirSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, symlinkSync, lstatSync, readlinkSync, unlinkSync, cpSync, chmodSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { createSnapshot, SnapshotError } from "../../scripts/snapshot-workspace.mjs";
@@ -31,6 +31,7 @@ function fixture() {
   const dir = mkdtempSync(join(tmpdir(), "ppfix-"));
   created.push(dir);
   git(["init", "-q", "-b", "main"], dir);
+  git(["config", "core.autocrlf", "false"], dir);
   git(["config", "user.email", "t@local"], dir);
   git(["config", "user.name", "test"], dir);
 
@@ -113,20 +114,17 @@ test("ignored files never reach the snapshot — secrets and caches stay behind"
   assert.ok(!existsSync(join(path, ".env")), ".env must not be copied");
   assert.ok(!existsSync(join(path, "node_modules")), "ignored dependency directories must not be copied");
 
-  // Belt and braces: grep the whole snapshot for the fixture's canary. A future change that
-  // reintroduces ignored files by another path fails here even if the two checks above are
-  // satisfied by a different mechanism.
-  // grep exits 1 when nothing matches, which is the outcome this test wants.
-  let found = "";
-  try {
-    found = execFileSync("grep", ["-rl", "fixture-canary-do-not-copy", path], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-  } catch (e) {
-    if (e.status !== 1) throw e;
+  // Inspect every regular file, including hidden ones, without following links.
+  // This also catches a secret that was copied under a different name.
+  function checkFiles(dir) {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const file = join(dir, entry.name);
+      if (entry.isDirectory()) checkFiles(file);
+      if (entry.isFile())
+        assert.ok(!readFileSync(file).includes("fixture-canary-do-not-copy"), "secret found in " + file);
+    }
   }
-  assert.equal(found, "", "no file in the snapshot may contain the secret");
+  checkFiles(path);
 
   cleanup();
 });
@@ -153,18 +151,24 @@ test("the caller's working tree is untouched, before and after cleanup", () => {
   assert.equal(status(repo), before, "cleanup must not change the caller either");
 });
 
+// Git prints forward slashes on Windows. Compare complete native paths.
+function isRegistered(repo, path) {
+  return git(["worktree", "list", "--porcelain", "-z"], repo).split("\0")
+    .some(line => line.startsWith("worktree ") && resolve(line.slice(9)) === resolve(path));
+}
+
 test("cleanup removes the worktree and leaves no registration behind", () => {
   const repo = fixture();
   const { path, cleanup } = createSnapshot(repo);
   assert.ok(existsSync(path));
   // Match the snapshot's own path, not a shared prefix — `worktree list` also names the
   // fixture repo itself, and a loose regex would match that and pass for the wrong reason.
-  assert.ok(git(["worktree", "list"], repo).includes(path), "the worktree should be registered while it lives");
+  assert.ok(isRegistered(repo, path), "the worktree should be registered while it lives");
 
   cleanup();
 
   assert.ok(!existsSync(path), "the directory must be gone");
-  assert.ok(!git(["worktree", "list"], repo).includes(path), "and git must not still list it");
+  assert.ok(!isRegistered(repo, path), "and git must not still list it");
 });
 
 test("cleanup is idempotent, so a crashed caller can always call it again", () => {
@@ -173,7 +177,7 @@ test("cleanup is idempotent, so a crashed caller can always call it again", () =
   rmSync(path, { recursive: true, force: true }); // something else got there first
   cleanup();
   cleanup();
-  assert.ok(!git(["worktree", "list"], repo).includes(path));
+  assert.ok(!isRegistered(repo, path));
 });
 
 test("exported cleanup preserves a locked worktree after Git refuses removal", () => {
