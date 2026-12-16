@@ -66,7 +66,7 @@ Every word count below is verified by `node scripts/check-word-budgets.mjs`.
 
 | Skill | Purpose | Execution | Words |
 |---|---|---|---|
-| `architect` | Design structure, boundaries, interfaces, and migrations | inline or subagent (`agents/principal-architect.md`, 334) | 312 |
+| `architect` | Design structure, boundaries, interfaces, and migrations | inline or subagent (`agents/principal-architect.md`, 412) | 390 |
 | `plan` | Outcome contract, invariant-first breakdown, target files, and verification plan | inline or subagent (`agents/principal-plan.md`, 277) | 228 |
 | `investigate` | Read-only codebase tracing with call paths and file references | subagent (`agents/principal-investigate.md`, 198) or inline | 148 |
 | `build` | Scoped implementation with concrete verification and regression tests | inline or subagent (`agents/principal-build.md`, 2006) | 1946 |
@@ -120,7 +120,7 @@ debug/SKILL.md                debugging skill (generated from contracts/debug.md
 git-ops/SKILL.md              git safety & release skill
 agents/principal-*.md         delegated agent definitions for build, review, debug
 principal-agents.json         SHA-256 binding manifest for pi-daddy
-bootstrap/BOOTSTRAP.md        task sizing and session operating habits (339 words)
+bootstrap/BOOTSTRAP.md        task sizing and session operating habits (338 words)
 extensions/bootstrap.ts       structured system-prompt section injector
 extensions/verify-before-settle.ts  workspace guard, thrash detector, verification hook
 prompts/principal-*.md        workflow slash-command prompts

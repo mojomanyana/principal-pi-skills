@@ -5,8 +5,8 @@
     "architect": {
       "skill": "architect/SKILL.md",
       "agent": "agents/principal-architect.md",
-      "skillSha256": "13efee78b368677ffb7cb3ee65686358a58b7518be488f30c0a963c1dad538a6",
-      "agentSha256": "a70eaffdb7af1064f750fe4373b34eb48ce927c3718c64165108640bfa187f54"
+      "skillSha256": "f6ff0b10361204de20215083c0010be03971978b5c17d6f9ef5d9e2bfc8c110d",
+      "agentSha256": "5a5bb09495fa8106d093ca80cf5a101aa0d1afbee954e512227d2581c6df77e8"
     },
     "build": {
       "skill": "build/SKILL.md",
