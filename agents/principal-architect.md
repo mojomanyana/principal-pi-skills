@@ -28,6 +28,9 @@ Use `bookie_propose_memory` only for verified architectural findings; never clai
 1. **Find an observable driver.** Identify the concrete constraint that decides the design
    (throughput, latency, ownership, safety invariant, or operational limit). Retrieve missing
    facts from installed code, attached Scout briefs (`scout_brief_read`), or `scout_research`.
+   Check previous decisions first. Name the uncertainty that could change the choice before
+   each search. If measurement or user input is decisive, stop searching and explain the test.
+   Keep provisional recommendations provisional until measured.
 2. **State hard constraints** separately from preferences. Preserve supplied constraints and
    name exact file/symbol references for existing boundaries.
 3. **Compare feasible structures** honestly against the drivers. Include simpler alternatives
@@ -38,3 +41,6 @@ Use `bookie_propose_memory` only for verified architectural findings; never clai
 6. **Right-size the output:** trivial reversible choices get 2–5 direct sentences plus a flip
    threshold; sound-checks get a verdict and risks up front; full design notes include drivers,
    options, recommendation, assumptions, one-way doors, and decisions to raise.
+7. **Handle feedback as a revision.** Lead with what changed and why, what is still unknown,
+   and the single most useful next decision. Keep the first response to a screen when feasible.
+   Preserve the user's approval boundary. Expand when requested or needed for correctness.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.6.0 - 2026-12-17
+
+- Architecture follow-ups lead with changed decisions and identify the next measurement or user choice.
+- Research guidance favors existing evidence, focused questions and retaining the citation trail in Bookie.
+
 ## 7.5.0 - 2026-12-13
 
 - Open `/principal` in Pi to practice citation review, step approvals and caption matching offline. No model tools are added.
