@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.6.1 - 2026-12-23
+
+- The workspace guard checks the search path separately from quoted patterns, shell options and later pipeline stages. A slash in a log filter can pass while a literal root search is still stopped.
+- Recognize Python unittest and pytest invocations with unbuffered output or disabled bytecode. Exercise package installation with native Windows launchers.
+
 ## 7.6.0 - 2026-12-17
 
 - Architecture follow-ups lead with changed decisions and identify the next measurement or user choice.
