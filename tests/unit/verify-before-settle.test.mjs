@@ -156,6 +156,86 @@ test("blocks runaway whole-filesystem find / scans via tool_call", async () => {
   }
 });
 
+test("a shell filter cannot borrow a slash from quoted text, an argument or another command", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    const { fire } = createHarness(fn);
+    const filters = [
+      'events | grep -E "warning|info" | tail -5; events | awk "/kind=blue / { print }" | tail -2',
+      'ssh -p 2200 fixture \'events | grep -E "disk|queue"; events | awk "/type=a path=\\/bin\\/files / {print}"\'',
+      "sh -c 'logs | grep a | awk \"/size / {print}\"'",
+      'echo "x | grep -r sample / "',
+      'printf " ; find / -type f "',
+      'grep -E "left / right" ./events',
+      "rg 'x | grep word / ' ./data",
+      'rg --glob "*.txt" "/" .',
+      "grep / input.txt",
+      "grep -e / ./notes",
+      "rg --regexp /",
+      "grep alpha /var/log/notes; printf /",
+      "grep abc 2>/dev/null | printf /",
+      "grep -n token file && cd /",
+      "grep pattern --exclude / file",
+      "grep word ./file # find /",
+      "find . -name /",
+      "find ./src -path '/tmp/*'",
+      "rg --files ./lib",
+      "rg string /tmp",
+      "rg 'ab / cd' src | grep -F 'a|b' | awk '/key/ {print}'",
+      "grep x < /",
+      'ssh fixture "printf / | grep -F /"',
+    ];
+    for (const command of filters) {
+      assert.equal(await fire("tool_call", { toolName: "bash", input: { command } }), undefined, command);
+    }
+    assert.equal(await fire("tool_call", { toolName: "write", input: { command: "find /" } }), undefined);
+  } finally {
+    cleanup();
+  }
+});
+
+test("literal filesystem roots remain blocked in actual scan positions across quoting and pipelines", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    const { fire } = createHarness(fn);
+    const scans = [
+      "find /", "find /|head", "find . / -type f", "find -L '/' -name a", 'find "/"', "find //",
+      "find /./", "find />out", "/usr/bin/find / -type d", "env LANG=C find /", "true; find /",
+      "grep -r token /", "grep --color token /", 'grep -r "alpha beta" "/"', "grep -re needle /",
+      "fgrep --fixed-strings a /", "egrep -R -e word -- /", "grep -f patterns /", "rg --files /",
+      "rg --hidden -g '*.json' word /", 'rg --regexp="left / right" /', "rg -- / /",
+      "rg -e token -- /", "rg -e/ /", "rg -n -C 4 x /", "rg -j2 x //", "rg '' /", "rg / /",
+      "rg token / 2>&1 | head", "echo logs | grep -E x /", "printf done\nrg a /", "true&&find /",
+      "ssh -o BatchMode=yes fixture 'logs | grep needle / | head'", "ssh fixture 'find /'",
+      'bash -lc "rg trigger /"', 'sh -c "find / | head"', "(find /)", "grep foo \\\n /",
+    ];
+    for (const command of scans) {
+      const answer = await fire("tool_call", { toolName: "bash", input: { command } });
+      assert.equal(answer?.block, true, command);
+      assert.match(answer.reason, /whole-filesystem/);
+    }
+  } finally {
+    cleanup();
+  }
+});
+
+test("unbuffered Python verification counts only after a successful test", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    for (const failed of [false, true]) {
+      const { fire, runTool } = createHarness(fn);
+      await fire("before_agent_start", {});
+      await runTool("e", "edit", { path: "label.py" }, false);
+      await new Promise((r) => setTimeout(r, 5));
+      await runTool("v", "bash", { command: "cd crates && python3 -B -u -m unittest -v test_label" }, failed);
+      const result = await fire("agent_before_settle", { entries: [] });
+      assert.equal(!!result, failed);
+    }
+  } finally {
+    cleanup();
+  }
+});
+
 test("does not nudge when an actual test runner passes after the last edit", async () => {
   const { fn, cleanup } = await loadExtension();
   try {

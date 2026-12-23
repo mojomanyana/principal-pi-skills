@@ -6,10 +6,136 @@
 // when pi-daddy-cold-review already requested a continuation on the same settle boundary).
 
 const VERIFY_CMD_RE =
-  /(?:^|[;&|\n(]\s*)(?:(?:npx|pnpm|yarn|bun)\s+(?:test|vitest|jest|mocha|tsc|eslint|biome|check|run\s+(?:test|check|lint|typecheck|build))\b|npm\s+(?:test|run\s+(?:test|check|lint|typecheck|build))\b|node\s+(?:--test\b|-e\b|--eval\b|--input-type=\S+|-(?=\s|$)|<<|[\w./-]+\.(?:c|m)?js\b)|python3?\s+(?:-m\s+(?:pytest|unittest)\b|-c\b|-(?=\s|$)|<<|[\w./-]+\.py\b)|(?:bash|sh)\s+[\w./-]*test[\w./-]*|(?:vitest|jest|mocha|pytest|tsc|eslint|biome)\b|(?:cargo|go)\s+(?:test|check|vet)\b)/i;
+  /(?:^|[;&|\n(]\s*)(?:(?:npx|pnpm|yarn|bun)\s+(?:test|vitest|jest|mocha|tsc|eslint|biome|check|run\s+(?:test|check|lint|typecheck|build))\b|npm\s+(?:test|run\s+(?:test|check|lint|typecheck|build))\b|node\s+(?:--test\b|-e\b|--eval\b|--input-type=\S+|-(?=\s|$)|<<|[\w./-]+\.(?:c|m)?js\b)|python3?\s+(?:(?:(?:-B|-u)\s+){0,2}-m\s+(?:pytest|unittest)\b|-c\b|-(?=\s|$)|<<|[\w./-]+\.py\b)|(?:bash|sh)\s+[\w./-]*test[\w./-]*|(?:vitest|jest|mocha|pytest|tsc|eslint|biome)\b|(?:cargo|go)\s+(?:test|check|vet)\b)/i;
 
-const WHOLE_FS_SCAN_RE =
-  /(?:^|[;&|]\s*)(?:find\s+\/(?:\s|$)|(?:grep|egrep|fgrep|rg)\s+(?:[^\n]*\s)?\/(?:\s|$))/;
+// Recognize literal root operands. Never interpolate, expand, or execute input.
+// A pattern, a quoted filter and a path in the next pipeline stage are different
+// arguments. This guard catches accidental scans, it is not a shell sandbox.
+const ROOT_PATH = /^\/+(?:\.?\.(?:\/+|$))*$/;
+const SEARCH_VALUES = new Set([
+  "--after-context", "--before-context", "--context", "--color", "--colour", "--binary-files",
+  "--devices", "--directories", "--exclude", "--exclude-dir", "--exclude-from", "--include",
+  "--group-separator", "--label", "--max-count", "--glob", "--iglob", "--ignore-file", "--type",
+  "--type-not", "--type-add", "--type-clear", "--threads", "--encoding", "--engine", "--max-depth",
+  "--max-filesize", "--max-columns", "--path-separator", "--pre", "--pre-glob", "--replace", "--sort",
+  "--sortr", "--colors", "--dfa-size-limit", "--regex-size-limit", "--field-match-separator",
+  "--field-context-separator", "--hostname-bin", "--hyperlink-format",
+]);
+
+function searchRoot(name, args) {
+  let pattern = false, options = true;
+  const takesValue = name === "rg" ? "ABCEMTdefgjmrt" : "ABCDdefm";
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (options && arg === "--") { options = false; continue; }
+    if (options && arg.startsWith("--")) {
+      const key = arg.split("=", 1)[0];
+      if (name === "rg" && key === "--files") pattern = true;
+      if (name !== "rg" && (key === "--color" || key === "--colour")) continue;
+      const source = key === "--regexp" || key === "--file";
+      if (source) pattern = true;
+      if ((source || SEARCH_VALUES.has(key)) && !arg.includes("=")) i++;
+      continue;
+    }
+    if (options && arg.startsWith("-") && arg !== "-") {
+      for (let j = 1; j < arg.length; j++) {
+        const flag = arg[j];
+        if (!takesValue.includes(flag)) continue;
+        if (flag === "f" || flag === "e") pattern = true;
+        if (j === arg.length - 1) i++;
+        break;
+      }
+      continue;
+    }
+    if (pattern && ROOT_PATH.test(arg)) return true;
+    pattern = true;
+  }
+  return false;
+}
+
+function scansRoot(words, depth) {
+  let i = 0;
+  while (i < words.length && (/^[A-Za-z_]\w*=/.test(words[i]) ||
+    ["!", "if", "then", "else", "do", "{", "command", "exec", "env", "sudo", "time"].includes(words[i]))) i++;
+  if (i >= words.length) return false;
+  const name = words[i++].split("/").pop();
+  if (name === "find") {
+    for (; i < words.length; i++) {
+      const arg = words[i];
+      if (arg === "-D") { i++; continue; }
+      if (/^(?:-[HLP]|-O\d+|--)$/.test(arg)) continue;
+      if (arg.startsWith("-") || arg === "!") break; // the expression begins here
+      if (ROOT_PATH.test(arg)) return true;
+    }
+    return false;
+  }
+  if (["grep", "egrep", "fgrep", "rg"].includes(name)) return searchRoot(name, words.slice(i));
+  if (depth >= 4) return false;
+  // Only inspect strings passed to an actual shell or to a remote shell.
+  if (["sh", "bash", "dash", "zsh", "ksh"].includes(name)) {
+    while (words[i]?.startsWith("-")) {
+      if (/^-[a-zA-Z]*c[a-zA-Z]*$/.test(words[i++])) return wholeFilesystemScan(words[i] ?? "", depth + 1);
+    }
+  }
+  if (name === "ssh") {
+    while (words[i]?.startsWith("-")) {
+      const opt = words[i++];
+      if (opt === "--") break;
+      if (/^-[BbcDEeFIiJLlmOopQRSWw]$/.test(opt)) i++;
+    }
+    return wholeFilesystemScan(words.slice(i + 1).join(" "), depth + 1);
+  }
+  return false;
+}
+
+function wholeFilesystemScan(command, depth = 0) {
+  if (!command.includes("/") || !/(?:find|grep|rg)/.test(command)) return false;
+  const words = [];
+  let quote = "", word = "", started = false, redirect = false;
+  function finishWord() {
+    if (started && !redirect) words.push(word);
+    if (started) redirect = false;
+    word = "";
+    started = false;
+  }
+  for (let i = 0; i < command.length; i++) {
+    const c = command[i];
+    if (c === "\\" && quote !== "'" && i + 1 < command.length) {
+      const escaped = command[++i];
+      if (escaped === "\n") continue;
+      if (quote === '"' && !'\\$"'.includes(escaped)) word += "\\";
+      word += escaped;
+      started = true;
+    } else if (quote) {
+      if (c === quote) quote = "";
+      else word += c;
+    } else if (c === "'" || c === '"') {
+      quote = c;
+      started = true;
+    } else if (c === "#" && !started) {
+      const end = command.indexOf("\n", i);
+      if (end < 0) break;
+      i = end - 1;
+    } else if (c === "<" || c === ">") {
+      if (/^\d+$/.test(word)) started = false;
+      finishWord();
+      while ("<>&|".includes(command[i + 1] ?? " ")) i++;
+      redirect = true;
+    } else if (";|&()\n".includes(c)) {
+      finishWord();
+      if (scansRoot(words, depth)) return true;
+      words.length = 0;
+      redirect = false;
+    } else if (/\s/.test(c)) {
+      finishWord();
+    } else {
+      word += c;
+      started = true;
+    }
+  }
+  finishWord();
+  return scansRoot(words, depth);
+}
 
 function extractErrorSignature(result) {
   const blocks = Array.isArray(result?.content) ? result.content : [];
@@ -51,11 +177,11 @@ export default function verifyBeforeSettleExtension(pi) {
   pi.on("session_start", resetTurn);
   pi.on("before_agent_start", resetTurn);
 
-  // Passive Workspace Boundary Guard: stop runaway `find /` or `rg /` whole-disk scans in <1ms.
+  // Inspect only Bash requests, before any command runs.
   pi.on("tool_call", (event) => {
     if (event?.toolName !== "bash") return;
     const cmd = String(event?.input?.command ?? "");
-    if (WHOLE_FS_SCAN_RE.test(cmd)) {
+    if (wholeFilesystemScan(cmd)) {
       return {
         block: true,
         reason:
