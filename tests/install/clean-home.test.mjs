@@ -69,6 +69,16 @@ const scratch = (prefix) => {
   return d;
 };
 
+// npm installs shell launchers alongside .cmd launchers on Windows.
+// execFileSync cannot execute either script directly there. Use the same
+// Git shell as the discovery probe and pass every argument separately.
+function runBin(file, args, options) {
+  if (process.platform !== "win32") return execFileSync(file, args, options);
+  return execFileSync("sh", ["-c", 'exec "$@"', "bin", file.replaceAll("\\", "/"), ...args], {
+    ...options, windowsHide: true,
+  });
+}
+
 const has = (bin) => {
   try {
     execFileSync("sh", ["-c", `command -v ${bin}`], { stdio: "ignore" });
@@ -83,7 +93,7 @@ let packed = null;
 const pack = () => {
   if (packed) return packed;
   const out = scratch("ppa-pack-");
-  const json = execFileSync("npm", ["pack", "--json", "--pack-destination", out], { cwd: ROOT, encoding: "utf8" });
+  const json = runBin("npm", ["pack", "--json", "--pack-destination", out], { cwd: ROOT, encoding: "utf8" });
   const meta = parsePackMetadata(json);
   packed = { dir: out, tarball: join(out, meta.filename), files: meta.files.map((f) => f.path) };
   return packed;
@@ -127,7 +137,7 @@ test("installing the tarball into a clean HOME sets up the namespaced agents", (
     ? readdirSync(join(homedir(), ".pi", "agent", "agents")).sort().join(",")
     : "<absent>";
 
-  execFileSync("npm", ["install", "--no-audit", "--no-fund", tarball], {
+  runBin("npm", ["install", "--no-audit", "--no-fund", tarball], {
     cwd: proj,
     env: { ...process.env, HOME: home, npm_config_cache: join(home, ".npm") },
     stdio: "pipe",
@@ -184,13 +194,13 @@ test("the installed bins actually run — not a silent exit 0", () => {
   mkdirSync(proj, { recursive: true });
   writeFileSync(join(proj, "package.json"), JSON.stringify({ name: "consumer", private: true }) + "\n");
   const env = { ...process.env, HOME: home, PI_CODING_AGENT_DIR: join(home, ".pi", "agent"), npm_config_cache: join(home, ".npm") };
-  execFileSync("npm", ["install", "--no-audit", "--no-fund", tarball], { cwd: proj, env, stdio: "pipe" });
+  runBin("npm", ["install", "--no-audit", "--no-fund", tarball], { cwd: proj, env, stdio: "pipe" });
 
   const agentsBin = join(proj, "node_modules", ".bin", "principal-pi-agents");
   const wsBin = join(proj, "node_modules", ".bin", "principal-pi-workspace");
   assert.ok(existsSync(agentsBin) && existsSync(wsBin), "both bins must be linked");
 
-  const out = execFileSync(agentsBin, ["install"], { cwd: proj, env, encoding: "utf8" });
+  const out = runBin(agentsBin, ["install"], { cwd: proj, env, encoding: "utf8" });
   assert.match(out, /installed|current/, "the installer must report what it did, not print nothing");
   assert.ok(
     existsSync(join(home, ".pi", "agent", "agents", "principal-build.md")),
@@ -201,9 +211,9 @@ test("the installed bins actually run — not a silent exit 0", () => {
   // which is the documented invocation and used to fall through to usage.
   execFileSync("git", ["init", "-q", "-b", "main"], { cwd: proj });
   execFileSync("git", ["-c", "user.email=t@l", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "base"], { cwd: proj });
-  const path = execFileSync(wsBin, ["create"], { cwd: proj, env, encoding: "utf8" }).trim();
+  const path = runBin(wsBin, ["create"], { cwd: proj, env, encoding: "utf8" }).trim();
   assert.ok(path.length > 0 && existsSync(path), `create must print a real worktree path, got ${JSON.stringify(path)}`);
-  execFileSync(wsBin, ["remove", path], { cwd: proj, env, stdio: "pipe" });
+  runBin(wsBin, ["remove", path], { cwd: proj, env, stdio: "pipe" });
 });
 
 test("installation guides share the ecosystem quickstart and standalone install/check resolve together", () => {
@@ -237,7 +247,7 @@ test("the bin invocations the docs print are resolvable", () => {
   // exclusion is asserted to be exactly this one file so it cannot quietly grow back into
   // the allowlist this test was rewritten to remove.
   const EXCLUDED = ["CHANGELOG.md"];
-  const shipped = execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: ROOT, encoding: "utf8" });
+  const shipped = runBin("npm", ["pack", "--dry-run", "--json"], { cwd: ROOT, encoding: "utf8" });
   const docs = parsePackMetadata(shipped).files
     .map((f) => f.path)
     .filter((p) => p.endsWith(".md") && !EXCLUDED.includes(p));
@@ -281,7 +291,7 @@ test("preseeded generic resources do not shadow the namespaced ones", () => {
   const proj = join(home, "proj");
   mkdirSync(proj, { recursive: true });
   writeFileSync(join(proj, "package.json"), JSON.stringify({ name: "consumer", private: true }) + "\n");
-  execFileSync("npm", ["install", "--no-audit", "--no-fund", tarball], {
+  runBin("npm", ["install", "--no-audit", "--no-fund", tarball], {
     cwd: proj,
     env: { ...process.env, HOME: home, npm_config_cache: join(home, ".npm") },
     stdio: "pipe",
@@ -316,7 +326,7 @@ test("pi resolves the package and materializes every resource it declares", { sk
   const env = { ...process.env, HOME: home, PI_CODING_AGENT_DIR: piDir, npm_config_cache: join(home, ".npm") };
 
   try {
-    execFileSync("pi", ["install", `npm:${tarball}`], { cwd: proj, env, stdio: "pipe" });
+    runBin("pi", ["install", `npm:${tarball}`], { cwd: proj, env, stdio: "pipe" });
   } catch (e) {
     assert.fail(`pi is present but rejected the packed artifact — that is a packaging failure: ${e.message}`);
   }

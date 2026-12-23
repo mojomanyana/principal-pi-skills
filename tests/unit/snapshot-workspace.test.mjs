@@ -32,6 +32,9 @@ function fixture() {
   created.push(dir);
   git(["init", "-q", "-b", "main"], dir);
   git(["config", "core.autocrlf", "false"], dir);
+  // The fixture creates real symlinks. Git for Windows can otherwise
+  // check them out as plain text even when the filesystem supports them.
+  if (process.platform === "win32") git(["config", "core.symlinks", "true"], dir);
   git(["config", "user.email", "t@local"], dir);
   git(["config", "user.name", "test"], dir);
 
