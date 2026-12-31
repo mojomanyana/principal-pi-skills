@@ -5,12 +5,12 @@ export type Cue={start:number;end:number;text:string};
 type Label=Pick<Mark,'action'|'target'|'intent'>;
 const labelOf=({action,target,intent}:Label)=>({action,target,intent});
 const labelKey=(m:Label)=>JSON.stringify(labelOf(m));
-export const captionLimit=256*1024;
+export const captionLimit=4*1024*1024;
 export function parseCaptions(source:string):Cue[]{
-  if(typeof source!=='string'||source.length>captionLimit)throw Error('Use at most 256 KiB of plain WebVTT text.');
+  if(typeof source!=='string'||source.length>captionLimit)throw Error('Use at most 4 MiB of plain WebVTT text.');
   const blocks=source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim().split(/\n[ \t]*\n+/);
   if(blocks.shift()!=='WEBVTT'||!blocks.length||blocks.length>maxAnnotations)
-    throw Error('Use a WEBVTT header, a blank line and 1 to 160 plain cues.');
+    throw Error('Use a WEBVTT header, a blank line and 1 to 2,000 plain cues.');
   function time(t:string){
     const m=/^(?:(\d{2}):)?([0-5]\d):([0-5]\d)\.(\d{3})$/.exec(t);
     if(!m)throw Error('Use hh:mm:ss.mmm or mm:ss.mmm timestamps.');
@@ -24,8 +24,8 @@ export function parseCaptions(source:string):Cue[]{
     if(!pair||pair.length!==2)throw Error('Check the timestamp on cue '+(i+1)+'.');
     const start=time(pair[0]),end=time(pair[1]);
     const text=lines.join(' ').trim().normalize('NFC');
-    if(start<last||end<=start||end>7200000||!text||text.length>500||/[<>\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(text))
-      throw Error('Check cue '+(i+1)+'. Use non-overlapping plain text within two hours and up to 500 characters per cue.');
+    if(start<last||end<=start||end>7200000||!text||text.length>5000||/[<>\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(text))
+      throw Error('Check cue '+(i+1)+'. Use non-overlapping plain text within two hours and up to 5,000 characters per cue.');
     last=end;
     return {start,end,text};
   });
@@ -69,7 +69,7 @@ export function trainLabels(examples:unknown[],withSpeech=true){
   // Require two distinct demonstrations to support the result, even when
   // one example repeats a label. Conflicting and weak evidence abstain.
   function classify(text:string):Label|undefined{
-    if(!text||text.length>500||/\b(?:never|not|don['’]?t|skip|except|avoid|cancel|stop)\b/i.test(text))return;
+    if(!text||text.length>5000||/\b(?:never|not|don['’]?t|skip|except|avoid|cancel|stop)\b/i.test(text))return;
     if(ambiguous.has(phraseKey(text)))return;
     const query=words(text);
     if(query.size<2)return;
@@ -90,7 +90,7 @@ export function trainLabels(examples:unknown[],withSpeech=true){
 // An unknown cue has blank labels and must be edited or removed before use.
 export function captionDraft(cues:Cue[],id:string,goal:string,examples:Demo[]){
   const model=examples.length>=2?trainLabels(examples):undefined;
-  if(!goal.trim()||goal.length>200||model&&goal.trim()!==model.goal.trim())
+  if(!goal.trim()||goal.length>2000||model&&goal.trim()!==model.goal.trim())
     throw Error('Enter the same goal as the Teach examples.');
   if(!/^caption-[a-f0-9]{32}$/.test(id)||!cues.length||cues.length>maxAnnotations)throw Error('Invalid caption draft.');
   let suggested=0;

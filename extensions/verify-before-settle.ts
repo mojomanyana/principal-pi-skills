@@ -147,7 +147,14 @@ function extractErrorSignature(result) {
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter((l) => /(?:AssertionError|Error:|FAIL|✖|not ok\b|TypeError|RangeError|SyntaxError)/i.test(l));
-  return lines.slice(0, 3).join(" | ").slice(0, 220);
+  // The same failure takes another time in each run.
+  return lines.join(" | ").replace(/\d+(?:[.,]\d+)?\s?(?:[nµu]?s|ms|sec|seconds)\b/g, "");
+}
+
+function shortened(text, max) {
+  // Never half of an emoji
+  const start = text.slice(0, max).replace(/[\uD800-\uDBFF]$/, "");
+  return text.length <= max ? text : `${start} … ${text.length - start.length} more characters`;
 }
 
 export default function verifyBeforeSettleExtension(pi) {
@@ -222,7 +229,7 @@ export default function verifyBeforeSettleExtension(pi) {
         lastFailSig = "";
         sameFailCount = 0;
       } else {
-        lastVerifyFailCmd = cmd.slice(0, 120);
+        lastVerifyFailCmd = shortened(cmd, 1000);
         const sig = extractErrorSignature(event.result);
         if (sig && sig === lastFailSig) {
           sameFailCount++;
@@ -230,7 +237,7 @@ export default function verifyBeforeSettleExtension(pi) {
             try {
               pi.events?.emit("principal:thrash-detected:v1", {
                 version: 1,
-                signature: sig,
+                signature: shortened(sig, 1000),
                 count: sameFailCount,
                 command: lastVerifyFailCmd,
                 editedFiles: [...editedFiles],
@@ -285,7 +292,8 @@ export default function verifyBeforeSettleExtension(pi) {
     if (lastVerifyPassTs >= lastEditTs && !lastVerifyFailCmd) return;
 
     nudgesUsed++;
-    const fileList = [...editedFiles].slice(0, 6).join(", ");
+    const files = [...editedFiles];
+    const fileList = files.slice(0, 20).join(", ") + (files.length > 20 ? ` and ${files.length - 20} more files` : "");
     const reason = lastVerifyFailCmd
       ? `Your last verification command failed (${lastVerifyFailCmd}). Fix the issue and re-verify before finishing, then give your complete final answer again.`
       : `You edited ${fileList} after your last passing check. Run the relevant tests or executable verification (including edge cases) and confirm they pass before concluding. Then give your complete final answer again: what changed, any requirement conflict and the choice you made.`;

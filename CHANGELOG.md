@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The loop warning compares every failing line, not the first three. A repair that fixes some of many failing checks no longer counts as the same error. How long a run took makes no difference.
+- The reminder before the end shows a long command and a long list of changed files, and says how much it leaves out.
+- Research guidance: a page or brief that arrives in parts is read on. Only a refusal of more research ends it. A handoff after long work may be as long as the next session needs.
+- Teaching Studio takes up to 2,000 moments or captions, 5,000 characters of narration and 2,000 characters for a goal, target, intent or question. Pasted text is no longer cut.
+
 ## 7.6.1 - 2026-12-23
 
 - The workspace guard checks the search path separately from quoted patterns, shell options and later pipeline stages. A slash in a log filter can pass while a literal root search is still stopped.

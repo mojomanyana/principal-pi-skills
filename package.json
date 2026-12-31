@@ -50,8 +50,7 @@
       "./prompts"
     ],
     "extensions": [
-      "./extensions/bootstrap.ts",
-      "./extensions/verify-before-settle.ts"
+      "./extensions/bootstrap.ts"
     ]
   },
   "bin": {

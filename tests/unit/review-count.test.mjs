@@ -22,17 +22,20 @@ const changeOnly = /after a passing review, a later fix gets a check of only wha
 const signoff = /sign-off review of the finished change/;
 const duringWork = /reviews during the work belong to large work or a request for one/i;
 
-test("bootstrap: no review at small, none of the model's own at medium, sign-off when the harness asks", () => {
-  const text = read("bootstrap/BOOTSTRAP.md");
-  assert.match(text, /No skill file, plan, discovery sweep, new test file, review or delegation\./);
-  assert.match(text, /- `medium`: [^-]*Load the one matching skill, add tests, start no review yourself\./);
-  assert.match(text, /reviews during the work belong to large work or a request for one\./);
-  assert.match(
-    text,
-    /When the harness asks, run one sign-off review of the finished change; after a passing review, a later fix gets a check of only what changed\./,
-  );
-  assert.doesNotMatch(text, /rechecks it|changes after approval/);
-  assert.doesNotMatch(text, /at most one independent review|one reviewer at medium|Reviewed work needs sign-off/);
+test("bootstrap: no standing instruction about reviews; the texts that count them by size say what the sizes are", () => {
+  assert.doesNotMatch(read("bootstrap/BOOTSTRAP.md"), /review|sign-off/i);
+  for (const path of ["review/SKILL.md", "prompts/principal-feature.md", "prompts/principal-bugfix.md", "prompts/principal-refactor.md"]) {
+    const text = read(path);
+    assert.match(text, /Small is one or two files whose behaviour the request or a test already fixes; large is a new module or contract, or a shared boundary; medium is anything between\./, path);
+    assert.ok(text.indexOf("Small is one or two files") < text.search(/Medium work gets one review|At medium, start no review/), path);
+  }
+});
+
+// Breaks if a text the model reads sends it to a skill it is no longer shown (only review, debug and plan are).
+test("workflow prompts give the step itself instead of the name of a hidden skill", () => {
+  for (const path of ["prompts/principal-feature.md", "prompts/principal-bugfix.md", "prompts/principal-refactor.md"])
+    assert.doesNotMatch(read(path), /`(?:architect|build|git-ops|investigate|orchestrator|refactor|qa|red-team|test-engineer|review-security|review-perf)`/, path);
+  assert.match(read("review/SKILL.md"), /name the next step, not a skill to load/);
 });
 
 test("build, review and refactor right-sizing: no self-started review at medium, one sign-off review when the harness asks", () => {

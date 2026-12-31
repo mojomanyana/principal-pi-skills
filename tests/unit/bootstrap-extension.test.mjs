@@ -1,25 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { loadBootstrap } from "./load-bootstrap.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
 
-async function loadBootstrap() {
-  const dir = mkdtempSync(join(tmpdir(), "principal-boot-"));
-  const mjs = join(dir, "bootstrap.mjs");
-  const src = readFileSync(resolve(root, "extensions/bootstrap.ts"), "utf8").replace(
-    'resolve(dirname(fileURLToPath(import.meta.url)), "..")',
-    JSON.stringify(root),
-  );
-  writeFileSync(mjs, src);
-  const mod = await import(pathToFileURL(mjs).href);
-  return { fn: mod.default, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
-}
-
-function createHarness(bootstrapExtension, commands) {
+function createHarness(bootstrapExtension, commands, activeTools) {
   const handlers = new Map();
   const pi = {
     on(event, fn) {
@@ -27,6 +14,7 @@ function createHarness(bootstrapExtension, commands) {
       handlers.get(event).push(fn);
     },
     getCommands: () => commands,
+    ...(activeTools ? { getActiveTools: () => activeTools } : {}),
     events: { on: () => () => {} },
   };
   bootstrapExtension(pi);
@@ -47,7 +35,8 @@ test("bootstrap injects principal_routing into systemPromptOptions.sections with
     const opts = { sections: {} };
     await before[0]({ systemPromptOptions: opts }, {});
     assert.equal(typeof opts.sections.principal_routing, "string");
-    assert.match(opts.sections.principal_routing, /Enabled Principal skills: build, review\./);
+    // Pi lists the skills the model may load itself; a second list costs tokens and names hidden ones.
+    assert.doesNotMatch(opts.sections.principal_routing, /Enabled Principal skills/);
     assert.doesNotMatch(opts.sections.principal_routing, /principal_delivery|jev_advice/);
   } finally {
     cleanup();
@@ -68,49 +57,70 @@ test("bootstrap does not inject when no Principal skills are selected", async ()
   }
 });
 
-// Breaks if bootstrap/BOOTSTRAP.md drops the sizing rule or sends small edits back through a skill
-// file, a plan or delegation (the 2026-11-30 benchmark: a one-line fix first read build/SKILL.md).
-test("bootstrap sizes the task first and keeps the small path self-sufficient", () => {
-  const text = readFileSync(resolve(root, "bootstrap/BOOTSTRAP.md"), "utf8");
-  const sizing = text.indexOf("Size the task before choosing a workflow");
-  assert.ok(sizing >= 0 && sizing < text.indexOf("Roles for medium or large work"), "sizing precedes roles");
-  assert.match(text, /`Size: small/);
-  const small = text.split("\n").find((line) => line.startsWith("- `small`:"));
-  assert.ok(small, "small size has its own rule");
-  assert.match(small, /This note is the whole procedure/);
-  assert.match(small, /run the covering test once/);
-  assert.match(small, /No skill file, plan, discovery sweep, new test file, review or delegation\./);
-  assert.match(text, /- `medium`:.*start no review yourself\./);
-  assert.match(text, /- `large`:.*`delegate_tournament` belong here or when requested/);
-  assert.match(text, /`delegate_tournament` only when it is offered: on request, or at large size/);
-  // pi-daddy carried the same three definitions in its Ambitious guidance until 2.0.0 removed that guidance.
-  for (const definition of [
-    "`small`: one or two files, behaviour fixed by the request or an existing test, no contract, schema, security or public API change",
-    "`medium`: several files, or behaviour no test pins yet, inside existing contracts",
-    "`large`: a new module or contract, a shared boundary, or depth the user asked for",
-  ])
-    assert.ok(text.includes(definition), `bootstrap defines ${definition.split(":")[0]}`);
+// Breaks if the routing text promises tools by search in a session where that search does not exist (it is off by
+// default in Pi), or names one the search cannot load: skill_check_run is a direct tool, tool_search finds deferred ones.
+test("tools found by search are mentioned only when tool_search is on", async () => {
+  const { fn, cleanup } = await loadBootstrap();
+  try {
+    const commands = [{ name: "skill:review", source: "skill", sourceInfo: { path: resolve(root, "review", "SKILL.md") } }];
+    const routing = async (activeTools) => {
+      const opts = { sections: {} };
+      await createHarness(fn, commands, activeTools).handlers.get("before_agent_start")[0]({ systemPromptOptions: opts }, {});
+      return opts.sections.principal_routing;
+    };
+    const on = await routing(["read", "bash", "tool_search"]);
+    assert.match(on, /tool_search/);
+    assert.deepEqual([...on.matchAll(/`(\w+)`/g)].map((m) => m[1]), ["tool_search", "delegate", "scout_research", "bookie_read"]);
+    // Breaks if the model is sent to a tool that Director hides: with its `subagent` there is one way to a sub-agent.
+    const led = await routing(["read", "bash", "tool_search", "steps", "subagent"]);
+    assert.deepEqual([...led.matchAll(/`(\w+)`/g)].map((m) => m[1]), ["tool_search", "scout_research", "bookie_read"]);
+    assert.doesNotMatch(led, /delegate|sub-agent/);
+    for (const tools of [["read", "bash"], undefined]) {
+      const off = await routing(tools);
+      assert.doesNotMatch(off, /tool_search|delegate|scout_research/);
+      assert.match(off, /^- Small, clear change/);
+      assert.ok(on.startsWith(off), "the rest of the text is the same");
+    }
+  } finally {
+    cleanup();
+  }
 });
 
-// Breaks if the build skill description stops excluding small edits, or the bootstrap stops saying the small
-// path overrides "load a matching skill". In live 7.1.0 runs Pi's skill-list instruction ("Use the read tool
-// to load a skill's file when the task matches its description") won: one-line fixes (paginate, keep-wip,
-// split-bill, slugify) read build/SKILL.md first, then printed "Size: small".
-test("small edits are excluded from the build description and the bootstrap overrides the skill list", async () => {
+// Breaks if the text sent with every request grows again, or starts to ask for a ritual before small work: a size
+// line, a skill file, a plan or a review. (It was 340 words; every one is paid on each request and read by small models.)
+test("the routing text is short and sends small work straight to the edit", () => {
+  const text = readFileSync(resolve(root, "bootstrap/BOOTSTRAP.md"), "utf8");
+  assert.ok(text.split(/\s+/).length < 110, `${text.split(/\s+/).length} words`);
+  const [small] = text.split("\n");
+  assert.match(small, /^- Small, clear change: read the code involved, edit, run the test that covers it\./);
+  assert.match(small, /Plan first only when several parts must change together/);
+  assert.doesNotMatch(text, /Size:|SKILL|review/i);
+});
+
+// Breaks if a skill can no longer start by itself, or if one of the less common ones takes more than one sentence of the
+// start text again: every request pays for that text. What a skill is not for stands in the skill itself.
+test("every skill can start by itself, and the less common ones take one sentence each", async () => {
+  const { SKILLS } = await import("../../scripts/lint-skills.mjs");
   const { loadSkillDescriptions } = await import("../../scripts/skill-descriptions.mjs");
-  const [build] = loadSkillDescriptions(root, ["build"]);
-  assert.match(build.description, /^Use /);
-  assert.match(
-    build.description,
-    /Not for one- or two-file edits whose behaviour the request or a test already fixes \(no skill; see Principal Routing\), diagnosing an unknown failure \(debug\) or deciding what to build \(plan\)\.$/,
-  );
-  // The bootstrap section Pi renders is headed "Principal Routing"; the description points there by name.
-  assert.match(readFileSync(resolve(root, "bootstrap/BOOTSTRAP.md"), "utf8"), /^# Principal Routing$/m);
-  const small = readFileSync(resolve(root, "bootstrap/BOOTSTRAP.md"), "utf8")
-    .split("\n")
-    .find((line) => line.startsWith("- `small`:"));
-  assert.match(small, /No skill file, plan, discovery sweep, new test file, review or delegation\. This overrides any instruction to load a matching skill\.$/);
-  // The routing corpus keeps small fixes as no-skill probes, so a model run would catch build triggering on them.
+  for (const name of SKILLS)
+    assert.doesNotMatch(readFileSync(resolve(root, name, "SKILL.md"), "utf8"), /^disable-model-invocation:/m, name);
+  const short = loadSkillDescriptions(root, ["architect", "build", "git-ops", "test-engineer", "refactor", "qa", "red-team"]);
+  for (const { name, description } of short) assert.match(description, /^Use [^.]+\.$/, name);
+  for (const name of ["build", "git-ops", "qa", "red-team"])
+    assert.match(readFileSync(resolve(root, name, "SKILL.md"), "utf8"), /\n---\n[\s\S]*\bNot for [^.]*\(debug\)/, name);
+  // No code stops a commit that holds an access key, so this sentence has to ask for the look.
+  assert.match(short.find(({ name }) => name === "git-ops").description, /; scan for secrets before a commit\.$/);
+});
+
+// Breaks if the hook that forced a further turn after edits is loaded again: it asked for a check after documentation
+// changes and after checks it did not recognise, and replaced the final answer.
+test("only the routing extension is loaded", () => {
+  const { pi } = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
+  assert.deepEqual(pi.extensions, ["./extensions/bootstrap.ts"]);
+});
+
+// The routing corpus keeps small fixes as no-skill probes, so a model run would catch a skill triggering on them.
+test("small fixes stay no-skill probes in the routing corpus", () => {
   const adversarial = JSON.parse(readFileSync(resolve(root, "evals/adversarial-triggers.json"), "utf8"));
   const smallFixes = adversarial.filter((item) => ["none-11", "none-12", "none-13", "none-14"].includes(item.id));
   assert.equal(smallFixes.length, 4);

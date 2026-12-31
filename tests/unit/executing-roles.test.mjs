@@ -49,15 +49,6 @@ function ceilings(role) {
   return lines;
 }
 
-/** The skill's routing description, wrapped lines joined. */
-function description(rel) {
-  const lines = parts(rel).frontmatter.split("\n");
-  const start = lines.findIndex((line) => /^description:/.test(line));
-  const text = [];
-  for (let i = start + 1; i < lines.length && /^\s+\S/.test(lines[i]); i++) text.push(lines[i].trim());
-  return text.join(" ");
-}
-
 const isEditTool = (tool) => /edit|write|patch/i.test(tool);
 
 const has = (text, fragments, where) => {
@@ -128,13 +119,12 @@ for (const role of ROLES) {
     assert.equal(binding.agentSha256, sha(agent));
   });
 
-  // Breaks if the "Not for" boundary is cut from the skill description, or if it stops naming
-  // one of the three roles this one is most easily confused with.
-  test(`${role}: the skill description names the roles it is not`, () => {
-    const text = description(skill);
-    assert.match(text, /^Use /, `${skill}: a skill description opens with "Use"`);
-    const boundary = text.split("Not for")[1];
-    assert.ok(boundary, `${skill}: the description must keep its "Not for" boundary`);
+  // Breaks if the "Not for" boundary is cut from the skill, or if it stops naming one of the three
+  // roles this one is most easily confused with. It stands in the text of the skill, not in the
+  // description: every request pays for the description, so that is one sentence.
+  test(`${role}: the skill names the roles it is not`, () => {
+    const boundary = parts(skill).body.split("Not for")[1];
+    assert.ok(boundary, `${skill}: the skill must keep its "Not for" boundary`);
     for (const other of ["(test-engineer)", "(review", "(debug)"]) {
       assert.ok(boundary.includes(other), `${skill}: the "Not for" boundary must name ${other}`);
     }

@@ -7,7 +7,7 @@
 - **13 named agent definitions** bound by SHA-256 digests in `principal-agents.json`. Reviewers use read-only tools and return findings to the coordinator. `qa` and `red-team` run the delivery with `bash` and no edit tools, and never fix what they find.
 - **2 extensions (0 custom tools):**
   - `extensions/bootstrap.ts` — injects `bootstrap/BOOTSTRAP.md` via `systemPromptOptions.sections` and loads offline practice on demand for `/principal`
-  - `extensions/verify-before-settle.ts` — workspace boundary guard, thrash/edit-loop breaker (emits `principal:thrash-detected:v1`), and post-edit verification check
+  - `extensions/verify-before-settle.ts` — workspace boundary guard, thrash/edit-loop breaker (emits `principal:thrash-detected:v1`), and post-edit verification check; loaded by Pi Daddy in some sub-agents, not in the main session
 - **5 workflow prompts:** `prompts/principal-{feature,bugfix,refactor,review-branch,deeper}.md`
 
 ## Operating Discipline

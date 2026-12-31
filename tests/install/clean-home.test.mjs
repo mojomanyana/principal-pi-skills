@@ -222,6 +222,9 @@ test("installation guides share the ecosystem quickstart and standalone install/
   assert.ok(readme.includes("https://github.com/mojomanyana/pi-daddy#start-here"));
   assert.ok(agents.includes("https://github.com/mojomanyana/principal-pi-skills#install"));
   assert.match(readme, /^pi install npm:principal-pi-skills\r?$/m);
+  assert.match(readme, /^pi install npm:principal-pi-skills@principal-v4\r?$/m, "the preview is installed by its label");
+  // Pi keeps an installed preview when the normal line runs over it, and `pi update` keeps it too.
+  assert.match(readme, /^pi remove npm:principal-pi-skills\r?\npi install npm:principal-pi-skills\r?$/m, "the way back removes the preview first");
   assert.match(readme, /^npm exec --package=principal-pi-skills@latest --call "principal-pi-agents install && principal-pi-agents check"\r?$/m);
   for (const doc of [readme, agents]) {
     assert.doesNotMatch(doc, /(?:principal-pi-skills|pi-daddy)@\d/);

@@ -19,4 +19,4 @@ jobs:
           node-version: "24.x"
           registry-url: "https://registry.npmjs.org"
       - run: npm test
-      - run: npm publish --provenance --access public
+      - run: npm publish --provenance --access public --tag "${{ contains(github.ref_name, '-v4.') && 'principal-v4' || 'latest' }}"

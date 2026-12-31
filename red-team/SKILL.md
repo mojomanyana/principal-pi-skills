@@ -4,15 +4,15 @@ metadata:
   principal-package: principal-pi-skills
 description: >
   Use when a delivery whose checks pass needs an adversary to show it is wrong while its
-  check stays green, or that the check was satisfied wrongly. Not for writing tests
-  (test-engineer), diff or security review (review, review-security), or diagnosing a failure
-  (debug).
+  check stays green, or that the check was satisfied wrongly.
 allowed-tools: read, grep, find, ls, bash, scout_brief_read, bookie_search, bookie_read, context:files
 ---
 
 # Red-Team — Wrong Behind Green Checks
 
 Assume the checks pass and the delivery is still wrong. Show it by running commands.
+Not for writing tests (test-engineer), diff or security review (review, review-security), or
+diagnosing a failure (debug).
 
 ## Attack
 - **Wrong behind a green check:** inputs and conditions where behavior is wrong although the

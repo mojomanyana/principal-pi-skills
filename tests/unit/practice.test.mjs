@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { openPractice } from "../../practice/menu.mjs";
+import { loadBootstrap } from "./load-bootstrap.mjs";
 
 async function exercise(command, responses = []) {
   const log = [];
@@ -20,6 +21,29 @@ test("practice menu cancels cleanly, identifies its scope and locates the guide"
   assert.equal((await exercise("unknown"))[0].level, "warning");
   const file = (await exercise("guide"))[0].message.split("\n").at(-1);
   assert.ok(existsSync(file));
+});
+
+test("the menu leaves out exercises for packages that are not installed", async (t) => {
+  const shown = async missing => {
+    let list;
+    await openPractice("", { ui: { select: async (_, options) => { list = options; } }, missing });
+    return list.map(line => line.split(" ")[0]);
+  };
+  assert.deepEqual(await shown(), ["Scout", "Computer", "Director", "Guide", "Status", "Exit"]);
+  assert.deepEqual(await shown(["lab", "check"]), ["Scout", "Guide", "Status", "Exit"]);
+  const { fn: bootstrapExtension, cleanup } = await loadBootstrap();
+  t.after(cleanup);
+  let handler;
+  const pi = commands => ({ on() {}, getCommands: () => commands.map(name => ({ name })),
+    registerCommand(_, command) { handler = command.handler; } });
+  const menu = async commands => {
+    let list;
+    bootstrapExtension(pi(commands));
+    await handler("", { ui: { select: async (_, options) => { list = options; } } });
+    return list.map(line => line.split(" ")[0]);
+  };
+  assert.deepEqual(await menu(["director", "computer-review"]), ["Scout", "Computer", "Director", "Guide", "Status", "Exit"]);
+  assert.deepEqual(await menu(["last"]), ["Scout", "Guide", "Status", "Exit"]);
 });
 
 test("Scout accepts the source line and withholds invented or partial quotes", async () => {
@@ -48,4 +72,15 @@ test("practice respects cancellation and requires each simulated approval", asyn
   assert.match((await exercise("lab", [true, false]))[0].message, /Stopped at review/);
   assert.match((await exercise("lab", [true, true, true, false]))[0].message, /No captions/);
   assert.match((await exercise("lab", [true, true, true, true]))[0].message, /Three captions matched/);
+});
+
+test("the recorder page and its engine take texts of the same length, and no field cuts what is pasted", () => {
+  const read = (path) => readFileSync(new URL(`../../practice/${path}`, import.meta.url), "utf8");
+  const page = read("pages/Teaching-recorder.html");
+  const engine = ["workflow", "captions"].map((name) => read(`engine/experiments/teaching/recorder/${name}.mts`)).join("\n");
+  const limits = (text) => [...new Set(text.match(/maxAnnotations=\d+|captionLimit=[\d*]+|validText\([\w.]+,\d+\)|(?:text|goal)\.length>\d+/g))].sort();
+  assert.deepEqual(limits(page), limits(engine));
+  assert.match(page, /validText\(m\.narration,5000\)/);
+  // Only an action is a short name.
+  assert.deepEqual([...page.matchAll(/<input id="(\w+)"[^>]*maxlength/g)].map(([, id]) => id), ["action"]);
 });

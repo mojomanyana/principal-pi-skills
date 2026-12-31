@@ -5,7 +5,7 @@ export type Mark={
 };
 export type Media={mime:string;bytes:number;sha256:string};
 export type Demo={version:1;id:string;goal:string;durationMs:number;markers:Mark[];media?:Media};
-export const maxAnnotations=160,maxDemos=17,maxMedia=256*1024*1024;
+export const maxAnnotations=2000,maxDemos=17,maxMedia=256*1024*1024;
 const validText=(s:unknown,n:number):s is string=>typeof s==='string'&&!!s.trim()&&s.length<=n&&
   !/[\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(s);
 const plain=(o:unknown,keys:string[])=>!!o&&typeof o==='object'&&!Array.isArray(o)&&
@@ -16,7 +16,7 @@ const key=(m:Mark)=>JSON.stringify([m.action,normalized(m.target),normalized(m.i
 export function parseDemo(value:unknown):Demo{
   const d=value as Demo;
   if(!plain(d,['version','id','goal','durationMs','markers','media'])||d.version!==1||
-    !validText(d.id,64)||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(d.id)||!validText(d.goal,200)||
+    !validText(d.id,64)||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(d.id)||!validText(d.goal,2000)||
     !Number.isSafeInteger(d.durationMs)||d.durationMs<1||d.durationMs>7_200_000||
     !Array.isArray(d.markers)||d.markers.length<1||d.markers.length>maxAnnotations)
     throw Error('Check the demonstration ID, goal, duration and marker count.');
@@ -31,8 +31,8 @@ export function parseDemo(value:unknown):Demo{
     if(!plain(m,['atMs','action','target','intent','narration','scope'])||
       !Number.isSafeInteger(m.atMs)||m.atMs<previous||m.atMs>d.durationMs||
       !validText(m.action,64)||!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(m.action)||
-      !validText(m.target,128)||!validText(m.intent,240)||
-      m.narration!==undefined&&m.narration!==''&&!validText(m.narration,500)||
+      !validText(m.target,2000)||!validText(m.intent,2000)||
+      m.narration!==undefined&&m.narration!==''&&!validText(m.narration,5000)||
       m.scope!==undefined&&!['reusable','once','uncertain'].includes(m.scope))
       throw Error('Check marker '+(i+1)+' in '+d.id+'. Add an action such as open-review, a target and an intent.');
     previous=m.atMs;
@@ -130,7 +130,7 @@ export function compareExamples(training:unknown[],heldOut:unknown){
 // The operator labels a single binary observation. Never infer it from speech,
 // the held-out steps, or the absence of an action.
 export function compareBranches(question:string,yes:unknown[],no:unknown[]){
-  if(!validText(question,180))throw Error('Enter a yes or no question about the starting situation.');
+  if(!validText(question,2000))throw Error('Enter a yes or no question about the starting situation.');
   if(yes.length<3||no.length<3||yes.length+no.length>maxDemos)
     throw Error('Each answer needs at least two teaching examples and one validation example.');
   const all=[...yes,...no].map(parseDemo);
@@ -162,7 +162,7 @@ export function treeKeys(follow:unknown){
 }
 export function compareTree(question:string,followUps:Record<string,string>,routes:Record<string,unknown[]>){
   const keys=treeKeys(followUps);
-  if(!validText(question,180)||Object.values(followUps).some(q=>!validText(q,180)||normalized(q)===normalized(question)))
+  if(!validText(question,2000)||Object.values(followUps).some(q=>!validText(q,2000)||normalized(q)===normalized(question)))
     throw Error('Use a different, short question for the follow-up.');
   if(!plain(routes,keys)||keys.some(k=>!Object.hasOwn(routes,k)||!Array.isArray(routes[k])||routes[k].length<3))
     throw Error('Each path needs two teaching runs and a separate validation run.');

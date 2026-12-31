@@ -76,10 +76,10 @@ video{width:100%;max-height:360px;min-height:170px;border-radius:10px;background
 <div id="message" role="status" aria-live="polite">Nothing is recording. Save the files you want to keep before closing this tab.</div>
 <section id="record">
 <h2>1 &nbsp; Add a demonstration</h2>
-<label>Goal<input id="goal" placeholder="Inspect a release review and return to the summary" maxlength="200" autocomplete="off"></label>
+<label>Goal<input id="goal" placeholder="Inspect a release review and return to the summary" autocomplete="off"></label>
 <details class="captions">
 <summary>Use a transcript without recording</summary>
-<p>Enter a goal above. Choose a plain WebVTT file with up to 160 non-overlapping cues. Each cue becomes a private annotation at its start time. This does not read audio or video.</p>
+<p>Enter a goal above. Choose a plain WebVTT file with up to 2,000 non-overlapping cues. Each cue becomes a private annotation at its start time. This does not read audio or video.</p>
 <p>For suggestions, first open two or more labelled examples of the same goal and choose Teach. Matches use words in those examples only. Check every suggestion. Captions start as Set aside and cannot validate a workflow.</p>
 <button id="openCaptions">Open captions</button><input id="captionFile" type="file" accept=".vtt,text/vtt" hidden>
 </details>
@@ -113,9 +113,9 @@ video{width:100%;max-height:360px;min-height:170px;border-radius:10px;background
 <div id="fields" hidden>
 <h3 class="stamp" id="time"></h3>
 <label>Action<input id="action" maxlength="64" placeholder="open-review"></label>
-<label>Target<input id="target" maxlength="128" placeholder="Release summary"></label>
-<label>Intent<input id="intent" maxlength="240" placeholder="Check whether evidence is incomplete"></label>
-<label>Narration excerpt · optional<input id="narration" maxlength="500"></label>
+<label>Target<input id="target" placeholder="Release summary"></label>
+<label>Intent<input id="intent" placeholder="Check whether evidence is incomplete"></label>
+<label>Narration excerpt · optional<input id="narration"></label>
 <label>Scope<select id="scope"><option value="reusable">Teach this step</option><option value="once">One-time exception</option><option value="uncertain">Ask before using</option></select></label>
 <div class="controls"><button id="remove" class="warn">Remove moment</button><button id="next">Next moment</button></div>
 </div>
@@ -148,9 +148,9 @@ video{width:100%;max-height:360px;min-height:170px;border-radius:10px;background
 <div class="controls"><button id="load">Open annotations</button><input id="files" type="file" multiple accept=".json,application/json" hidden><small id="count">0 examples</small></div>
 <details><summary>Teach two paths for one goal or add a follow-up</summary>
 <p>Enter a question you can answer before starting. Assign at least two Teach and one Validate example for each answer. If the answer is unknown, stop and ask. Clear the question and use ordinary roles for a single path.</p>
-<label>Yes or no question <input id="condition" maxlength="180" placeholder="Are any checks blocked?"></label>
-<label>Optional question after Yes <input id="afterYes" maxlength="180" placeholder="Is saved evidence available?"></label>
-<label>Optional question after No <input id="afterNo" maxlength="180"></label>
+<label>Yes or no question <input id="condition" placeholder="Are any checks blocked?"></label>
+<label>Optional question after Yes <input id="afterYes" placeholder="Is saved evidence available?"></label>
+<label>Optional question after No <input id="afterNo"></label>
 <p>For a follow-up after Yes, use Yes / Yes and Yes / No roles. Keep No for the direct path. Each final path needs two teaching examples and a separate validation run.</p></details>
 <div id="takes"></div>
 <details class="captions"><summary>Evaluate narration suggestions</summary>
@@ -168,7 +168,7 @@ video{width:100%;max-height:360px;min-height:170px;border-radius:10px;background
   
                                                            
                                                                                                  
-export const maxAnnotations=160,maxDemos=17,maxMedia=256*1024*1024;
+export const maxAnnotations=2000,maxDemos=17,maxMedia=256*1024*1024;
 const validText=(s        ,n       )            =>typeof s==='string'&&!!s.trim()&&s.length<=n&&
   !/[\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(s);
 const plain=(o        ,keys         )=>!!o&&typeof o==='object'&&!Array.isArray(o)&&
@@ -179,7 +179,7 @@ const key=(m     )=>JSON.stringify([m.action,normalized(m.target),normalized(m.i
 export function parseDemo(value        )     {
   const d=value        ;
   if(!plain(d,['version','id','goal','durationMs','markers','media'])||d.version!==1||
-    !validText(d.id,64)||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(d.id)||!validText(d.goal,200)||
+    !validText(d.id,64)||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(d.id)||!validText(d.goal,2000)||
     !Number.isSafeInteger(d.durationMs)||d.durationMs<1||d.durationMs>7_200_000||
     !Array.isArray(d.markers)||d.markers.length<1||d.markers.length>maxAnnotations)
     throw Error('Check the demonstration ID, goal, duration and marker count.');
@@ -194,8 +194,8 @@ export function parseDemo(value        )     {
     if(!plain(m,['atMs','action','target','intent','narration','scope'])||
       !Number.isSafeInteger(m.atMs)||m.atMs<previous||m.atMs>d.durationMs||
       !validText(m.action,64)||!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(m.action)||
-      !validText(m.target,128)||!validText(m.intent,240)||
-      m.narration!==undefined&&m.narration!==''&&!validText(m.narration,500)||
+      !validText(m.target,2000)||!validText(m.intent,2000)||
+      m.narration!==undefined&&m.narration!==''&&!validText(m.narration,5000)||
       m.scope!==undefined&&!['reusable','once','uncertain'].includes(m.scope))
       throw Error('Check marker '+(i+1)+' in '+d.id+'. Add an action such as open-review, a target and an intent.');
     previous=m.atMs;
@@ -293,7 +293,7 @@ export function compareExamples(training          ,heldOut        ){
 // The operator labels a single binary observation. Never infer it from speech,
 // the held-out steps, or the absence of an action.
 export function compareBranches(question       ,yes          ,no          ){
-  if(!validText(question,180))throw Error('Enter a yes or no question about the starting situation.');
+  if(!validText(question,2000))throw Error('Enter a yes or no question about the starting situation.');
   if(yes.length<3||no.length<3||yes.length+no.length>maxDemos)
     throw Error('Each answer needs at least two teaching examples and one validation example.');
   const all=[...yes,...no].map(parseDemo);
@@ -325,7 +325,7 @@ export function treeKeys(follow        ){
 }
 export function compareTree(question       ,followUps                      ,routes                         ){
   const keys=treeKeys(followUps);
-  if(!validText(question,180)||Object.values(followUps).some(q=>!validText(q,180)||normalized(q)===normalized(question)))
+  if(!validText(question,2000)||Object.values(followUps).some(q=>!validText(q,2000)||normalized(q)===normalized(question)))
     throw Error('Use a different, short question for the follow-up.');
   if(!plain(routes,keys)||keys.some(k=>!Object.hasOwn(routes,k)||!Array.isArray(routes[k])||routes[k].length<3))
     throw Error('Each path needs two teaching runs and a separate validation run.');
@@ -524,12 +524,12 @@ export function capture(api            ,voice        ,byteLimit       ,
                                                  
 const labelOf=({action,target,intent}      )=>({action,target,intent});
 const labelKey=(m      )=>JSON.stringify(labelOf(m));
-export const captionLimit=256*1024;
+export const captionLimit=4*1024*1024;
 export function parseCaptions(source       )      {
-  if(typeof source!=='string'||source.length>captionLimit)throw Error('Use at most 256 KiB of plain WebVTT text.');
+  if(typeof source!=='string'||source.length>captionLimit)throw Error('Use at most 4 MiB of plain WebVTT text.');
   const blocks=source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim().split(/\n[ \t]*\n+/);
   if(blocks.shift()!=='WEBVTT'||!blocks.length||blocks.length>maxAnnotations)
-    throw Error('Use a WEBVTT header, a blank line and 1 to 160 plain cues.');
+    throw Error('Use a WEBVTT header, a blank line and 1 to 2,000 plain cues.');
   function time(t       ){
     const m=/^(?:(\d{2}):)?([0-5]\d):([0-5]\d)\.(\d{3})$/.exec(t);
     if(!m)throw Error('Use hh:mm:ss.mmm or mm:ss.mmm timestamps.');
@@ -543,8 +543,8 @@ export function parseCaptions(source       )      {
     if(!pair||pair.length!==2)throw Error('Check the timestamp on cue '+(i+1)+'.');
     const start=time(pair[0]),end=time(pair[1]);
     const text=lines.join(' ').trim().normalize('NFC');
-    if(start<last||end<=start||end>7200000||!text||text.length>500||/[<>\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(text))
-      throw Error('Check cue '+(i+1)+'. Use non-overlapping plain text within two hours and up to 500 characters per cue.');
+    if(start<last||end<=start||end>7200000||!text||text.length>5000||/[<>\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(text))
+      throw Error('Check cue '+(i+1)+'. Use non-overlapping plain text within two hours and up to 5,000 characters per cue.');
     last=end;
     return {start,end,text};
   });
@@ -588,7 +588,7 @@ export function trainLabels(examples          ,withSpeech=true){
   // Require two distinct demonstrations to support the result, even when
   // one example repeats a label. Conflicting and weak evidence abstain.
   function classify(text       )                {
-    if(!text||text.length>500||/\b(?:never|not|don['’]?t|skip|except|avoid|cancel|stop)\b/i.test(text))return;
+    if(!text||text.length>5000||/\b(?:never|not|don['’]?t|skip|except|avoid|cancel|stop)\b/i.test(text))return;
     if(ambiguous.has(phraseKey(text)))return;
     const query=words(text);
     if(query.size<2)return;
@@ -609,7 +609,7 @@ export function trainLabels(examples          ,withSpeech=true){
 // An unknown cue has blank labels and must be edited or removed before use.
 export function captionDraft(cues      ,id       ,goal       ,examples       ){
   const model=examples.length>=2?trainLabels(examples):undefined;
-  if(!goal.trim()||goal.length>200||model&&goal.trim()!==model.goal.trim())
+  if(!goal.trim()||goal.length>2000||model&&goal.trim()!==model.goal.trim())
     throw Error('Enter the same goal as the Teach examples.');
   if(!/^caption-[a-f0-9]{32}$/.test(id)||!cues.length||cues.length>maxAnnotations)throw Error('Invalid caption draft.');
   let suggested=0;
@@ -869,7 +869,7 @@ function studio(){
   btn('add').onclick=()=>{
     if(!current)return;
     const d=current.demo;
-    if(d.markers.length>=maxAnnotations){announce('This example already contains 160 moments.',true);return;}
+    if(d.markers.length>=maxAnnotations){announce('This example already contains 2,000 moments.',true);return;}
     video.pause();
     const m=blank(Math.min(d.durationMs,Math.round(video.currentTime*1000)));
     d.markers.push(m);d.markers.sort((a,b)=>a.atMs-b.atMs);invalidate();select(m);list();input('action').focus();
@@ -987,7 +987,7 @@ function studio(){
     clearPreview();locked=true;limit();
     const epoch=generation,request=alignmentEpoch;
     try{
-      if(file.size>captionLimit)throw Error('Use at most 256 KiB of plain WebVTT text.');
+      if(file.size>captionLimit)throw Error('Use at most 4 MiB of plain WebVTT text.');
       const content=await file.text();
       if(epoch!==generation||request!==alignmentEpoch||take!==current)return;
       showAlignment(take,content,0);
@@ -1042,7 +1042,7 @@ function studio(){
     locked=true;limit();
     try{
       if(takes.length>=maxDemos)throw Error('Open at most 17 examples at once.');
-      if(file.size>captionLimit)throw Error('Use at most 256 KiB of plain WebVTT text.');
+      if(file.size>captionLimit)throw Error('Use at most 4 MiB of plain WebVTT text.');
       const cues=parseCaptions(await file.text());
       if(epoch!==generation)return;
       const id='caption-'+(await hash(new Blob([JSON.stringify(cues)]))).slice(0,32);
@@ -1093,7 +1093,7 @@ function studio(){
       if(files.length+takes.length>maxDemos)throw Error('Open at most 17 examples at once.');
       const incoming       =[];
       for(const file of files){
-        if(file.size>1024*1024)throw Error('Annotations must fit in 1 MiB.');
+        if(file.size>16*1024*1024)throw Error('Annotations must fit in 16 MiB.');
         let value;
         try{value=JSON.parse(await file.text());}catch{throw Error('Choose a valid JSON annotation file.');}
         if(epoch!==generation)return;

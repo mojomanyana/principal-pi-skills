@@ -30,9 +30,11 @@ function createHarness(verifyBeforeSettle) {
     return last;
   };
   // Mirrors Pi 1.6 contract: args arrive ONLY on tool_execution_start, never tool_execution_end.
-  const runTool = async (id, toolName, args, isError = false) => {
+  const runTool = async (id, toolName, args, isError = false, text = "") => {
     await fire("tool_execution_start", { toolCallId: id, toolName, args });
-    await fire("tool_execution_end", { toolCallId: id, toolName, isError });
+    const content = [{ type: "text", text }];
+    await fire("tool_execution_end", { toolCallId: id, toolName, isError, result: { content } });
+    return fire("tool_result", { toolCallId: id, toolName, isError, content });
   };
   return { fire, runTool };
 }
@@ -51,6 +53,68 @@ test("nudges once when files are edited without subsequent passing verification"
 
     const second = await fire("agent_before_settle", { entries: [] });
     assert.equal(second, undefined);
+  } finally {
+    cleanup();
+  }
+});
+
+test("says how much of a long command and of many files the reminder leaves out", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    const { fire, runTool } = createHarness(fn);
+    await fire("before_agent_start", {});
+    for (let i = 1; i <= 25; i++) await runTool(`e${i}`, "edit", { path: `src/part${i}.mjs` });
+    const files = (await fire("agent_before_settle", { entries: [] })).entries[0].content;
+    assert.match(files, /You edited src\/part1\.mjs, .*src\/part20\.mjs and 5 more files after your last passing check/);
+
+    const reminder = async (command) => {
+      await fire("before_agent_start", {});
+      await runTool("e", "edit", { path: "src/a.mjs" });
+      await runTool("c", "bash", { command }, true);
+      return (await fire("agent_before_settle", { entries: [] })).entries[0].content;
+    };
+    const long = `npx vitest run ${"tests/some/long/path.test.mjs ".repeat(20)}--reporter=dot`;
+    assert.ok((await reminder(long)).includes(`(${long})`));
+    assert.match(await reminder(`npm test -- ${"x".repeat(2000)}`), /\(npm test -- x+ … 1012 more characters\)/);
+  } finally {
+    cleanup();
+  }
+});
+
+test("a repair that changes the list of failing checks is not a loop", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    const { fire, runTool } = createHarness(fn);
+    await fire("before_agent_start", {});
+    const failing = (...names) => names.map((name) => `FAIL ${name} ${"long title ".repeat(10)}`).join("\n");
+    const check = (id, text) => runTool(id, "bash", { command: "npm test" }, true, text);
+    assert.equal(await check("t1", failing("a", "b", "c", "d", "e")), undefined);
+    assert.equal(await check("t2", failing("a", "b", "c", "e")), undefined);
+    assert.equal(await check("t3", failing("a", "b", "c")), undefined);
+    assert.match((await check("t4", failing("a", "b", "c"))).content.at(-1).text, /same verification error occurred twice/);
+  } finally {
+    cleanup();
+  }
+});
+
+test("the same failure is a loop although each run takes another time", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    const runs = {
+      "node --test": (ms) => `✖ adds (${ms}.3982ms)\n✖ failing tests:\n✖ adds (${ms}.3982ms)\n  AssertionError [ERR_ASSERTION]: 1 == 2`,
+      vitest: (ms) => ` ❯ a.test.ts (4 tests | 1 failed) ${ms}ms\n FAIL  a.test.ts > adds\nAssertionError: expected 1 to be 2`,
+      jest: (ms) => `FAIL src/a.test.js (5.${ms} s)\nTests:       1 failed, 2 passed, 3 total`,
+      pytest: (ms) => `tests/test_a.py:3: AssertionError\nFAILED tests/test_a.py::test_add - assert 1 == 2\n=== 1 failed, 2 passed in 0.${ms}s ===`,
+      "cargo test": (ms) => `test tests::add ... FAILED\ntest result: FAILED. 0 passed; 1 failed; finished in 0.${ms}s`,
+      "go test": (ms) => `--- FAIL: TestAdd (0.00s)\nFAIL\nFAIL\texample.com/a\t1m0.${ms}s`,
+    };
+    for (const [name, text] of Object.entries(runs)) {
+      const { fire, runTool } = createHarness(fn);
+      await fire("before_agent_start", {});
+      assert.equal(await runTool("t1", "bash", { command: "npm test" }, true, text(12)), undefined, name);
+      const second = await runTool("t2", "bash", { command: "npm test" }, true, text(87));
+      assert.match(second?.content.at(-1).text ?? "", /same verification error occurred twice/, name);
+    }
   } finally {
     cleanup();
   }
