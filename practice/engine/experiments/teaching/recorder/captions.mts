@@ -91,7 +91,7 @@ export function trainLabels(examples:unknown[],withSpeech=true){
 export function captionDraft(cues:Cue[],id:string,goal:string,examples:Demo[]){
   const model=examples.length>=2?trainLabels(examples):undefined;
   if(!goal.trim()||goal.length>2000||model&&goal.trim()!==model.goal.trim())
-    throw Error('Enter the same goal as the Teach examples.');
+    throw Error('Enter the same goal as the Teach examples. A goal may have up to 2,000 characters.');
   if(!/^caption-[a-f0-9]{32}$/.test(id)||!cues.length||cues.length>maxAnnotations)throw Error('Invalid caption draft.');
   let suggested=0;
   const markers=cues.map(cue=>{

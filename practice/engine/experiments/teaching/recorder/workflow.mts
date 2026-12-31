@@ -19,7 +19,7 @@ export function parseDemo(value:unknown):Demo{
     !validText(d.id,64)||!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(d.id)||!validText(d.goal,2000)||
     !Number.isSafeInteger(d.durationMs)||d.durationMs<1||d.durationMs>7_200_000||
     !Array.isArray(d.markers)||d.markers.length<1||d.markers.length>maxAnnotations)
-    throw Error('Check the demonstration ID, goal, duration and marker count.');
+    throw Error('Check the demonstration ID, goal, duration and marker count. A goal may have up to 2,000 characters.');
   if(d.media!==undefined){
     const m=d.media;
     if(!plain(m,['mime','bytes','sha256'])||!validText(m.mime,160)||!/^video\/(?:mp4|webm)(;.*)?$/i.test(m.mime)||
@@ -34,7 +34,7 @@ export function parseDemo(value:unknown):Demo{
       !validText(m.target,2000)||!validText(m.intent,2000)||
       m.narration!==undefined&&m.narration!==''&&!validText(m.narration,5000)||
       m.scope!==undefined&&!['reusable','once','uncertain'].includes(m.scope))
-      throw Error('Check marker '+(i+1)+' in '+d.id+'. Add an action such as open-review, a target and an intent.');
+      throw Error('Check marker '+(i+1)+' in '+d.id+'. Add an action such as open-review, a target and an intent. Target and intent may have up to 2,000 characters, narration up to 5,000.');
     previous=m.atMs;
   }
   return structuredClone(d);
@@ -130,7 +130,7 @@ export function compareExamples(training:unknown[],heldOut:unknown){
 // The operator labels a single binary observation. Never infer it from speech,
 // the held-out steps, or the absence of an action.
 export function compareBranches(question:string,yes:unknown[],no:unknown[]){
-  if(!validText(question,2000))throw Error('Enter a yes or no question about the starting situation.');
+  if(!validText(question,2000))throw Error('Enter a yes or no question about the starting situation. A question may have up to 2,000 characters.');
   if(yes.length<3||no.length<3||yes.length+no.length>maxDemos)
     throw Error('Each answer needs at least two teaching examples and one validation example.');
   const all=[...yes,...no].map(parseDemo);
