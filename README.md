@@ -4,8 +4,9 @@ Five core principal-engineering skills (`architect`, `build`, `review`, `debug`,
 named subagent definitions listed in `principal-agents.json`, and one Pi extension
 (`bootstrap.ts`) built for fast, low-token coding loops.
 
-- **Zero extra Turn-1 tools:** Routing and verification use passive hooks (`systemPromptOptions.sections`,
-  `tool_call` / `tool_result` hooks, and `before_agent_start` / `agent_end` verification).
+- **Zero extra Turn-1 tools:** The start text uses a passive hook (`before_agent_start` with
+  `systemPromptOptions.sections`). The checks for sub-agents use `tool_call`, `tool_result` and
+  `agent_before_settle` hooks.
 - **Cross-OS (macOS / Linux / Windows):** Pure Node.js + Pi extensions; no Linux-only dependencies.
 - **Native `pi-daddy` binding:** `principal-agents.json` binds `build`, `review`, and `debug` to
   their verified delegated agent definitions with SHA-256 digests (`pi-daddy >= 1.0.1`).
@@ -49,7 +50,8 @@ npm exec --package=principal-pi-skills@latest --call "principal-pi-agents instal
 
 Start Pi or run `/reload`, then enter `/principal`. The menu is a user command.
 It adds no model tools and does not change how ordinary Pi prompts reach your provider.
-Use one copy of Principal per profile.
+Use one copy of Principal per profile. The menu lists `lab` only where `pi-computer` is installed and
+`check` only where `pi-director` is installed. Both still work when you type them.
 
 | Command | Try it |
 | --- | --- |
@@ -111,14 +113,14 @@ Slash-command prompts shipped in `prompts/`:
 ## Extensions
 
 1. **`extensions/bootstrap.ts`** — Injects `bootstrap/BOOTSTRAP.md` into Pi's structured
-   `systemPromptOptions.sections` (preserving provider prompt-cache stability). Reinforces:
-   - Concise 3–5 bullet pre-edit micro-plans naming target files and verification commands
-   - Batching 3+ read-only file inspections with Pi's native `codemode`
-   - Honest reporting of exact observed command output
+   `systemPromptOptions.sections` (preserving provider prompt-cache stability). It says:
+   - Read, edit and test a small, clear change. Plan first only when several parts must change together
+   - Ask only when the readings differ clearly and a wrong guess is hard to undo. Otherwise take the safer reading and name it at the end
+   - Which tools `tool_search` can load. This line is there only when Pi's `tool_search` is on
 2. **`extensions/verify-before-settle.ts`** — Not loaded in the main session. Pi Daddy can load it in sub-agents that build,
    refactor or write tests. Passive guardrails during execution:
    - **Workspace boundary guard:** blocks destructive or runaway host scans (e.g. `find /`) outside the project workspace
-   - **Deterministic thrash / edit-loop breaker:** detects repeated identical test failures (`sameFailCount >= 2`), injects a root-cause recovery steer, and emits `principal:thrash-detected:v1` on `pi.events` (consumed by `pi-daddy` Smart Auto-Escalation)
+   - **Deterministic thrash / edit-loop breaker:** detects repeated identical test failures (`sameFailCount >= 2`), injects a root-cause recovery steer, and emits `principal:thrash-detected:v1` on `pi.events`
    - **Verify-before-settle:** reminds the agent to run verification after edits before claiming completion
 
 ---
@@ -133,7 +135,7 @@ debug/SKILL.md                debugging skill (generated from contracts/debug.md
 git-ops/SKILL.md              git safety & release skill
 agents/principal-*.md         delegated agent definitions for build, review, debug
 principal-agents.json         SHA-256 binding manifest for pi-daddy
-bootstrap/BOOTSTRAP.md        task sizing and session operating habits (74 words)
+bootstrap/BOOTSTRAP.md        session operating habits (74 words)
 extensions/bootstrap.ts       structured system-prompt section injector
 extensions/verify-before-settle.ts  workspace guard, thrash detector, verification hook for sub-agents
 prompts/principal-*.md        workflow slash-command prompts

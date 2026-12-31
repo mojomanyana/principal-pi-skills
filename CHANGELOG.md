@@ -1,11 +1,31 @@
 # Changelog
 
-## Unreleased
+## 7.7.0-v4.1 - 2026-12-31
+
+A preview for Principal v4. Install it with `pi install npm:principal-pi-skills@principal-v4`. A normal install or update does not bring it. The README says how to go back.
+
+**In your own window**
+
+- The text that Principal adds at the start of a session is much shorter: at most 74 words instead of 338. It no longer asks the model to state a size (small, medium, large) and to choose a workflow. It says to read, edit and test a small, clear change, and to plan first only when several parts must change together.
+- The model is told to ask you only when a request can mean clearly different things and a wrong guess is hard to undo. Otherwise it takes the safer reading and names it at the end.
+- The start text mentions `tool_search` only when it is on in Pi. It does not mention `delegate` where Director starts the sub-agents.
+- Principal no longer checks the work in your own window. The reminder to run the tests before the end, the warning when the same test error repeats and the block of a search through the whole disk are gone there. Pi Daddy can still load these checks in sub-agents that build, refactor or write tests.
+
+**Skills and prompts**
+
+- Eight skills have a shorter description: `architect`, `build`, `debug`, `git-ops`, `plan`, `qa`, `red-team` and `review`. All skills are still there. What `build`, `git-ops`, `qa` and `red-team` are not for now stands in the skill itself. The sub-agent definitions are unchanged, so standalone installs need no update.
+- `/principal-feature`, `/principal-bugfix` and `/principal-refactor` say themselves what small, medium and large mean for the number of reviews. They no longer send the model to `architect`, `build` or `git-ops`.
+- The research guide (`references/research.md`) says to read on when a page or brief arrives in parts, and to stop only when Scout refuses more research. The handoff guide (`references/checkpoints.md`) lets a handoff after long work be as long as the next session needs, and asks for the sources in the text of the note.
+
+**Checks in sub-agents**
 
 - The loop warning compares every failing line, not the first three. A repair that fixes some of many failing checks no longer counts as the same error. How long a run took makes no difference.
 - The reminder before the end shows a long command and a long list of changed files, and says how much it leaves out.
-- Research guidance: a page or brief that arrives in parts is read on. Only a refusal of more research ends it. A handoff after long work may be as long as the next session needs.
-- Teaching Studio takes up to 2,000 moments or captions, 5,000 characters of narration and 2,000 characters for a goal, target, intent or question. Pasted text is no longer cut.
+
+**Practice**
+
+- The `/principal` menu lists the Computer exercise only where `pi-computer` is installed, and the Director exercise only where `pi-director` is installed. `/principal lab` and `/principal check` still work when you type them.
+- Teaching Studio takes up to 2,000 moments or captions (160 before), 5,000 characters of narration (500 before) and 2,000 characters for a goal, target, intent or question. Pasted text is no longer cut.
 
 ## 7.6.1 - 2026-12-23
 
