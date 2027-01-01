@@ -137,6 +137,26 @@ function wholeFilesystemScan(command, depth = 0) {
   return scansRoot(words, depth);
 }
 
+// A test runner says how long its own run took, and the same failure takes another time in each run.
+// These are the lines on which it says so. A time anywhere else, in an assertion or in the name of a
+// test, is part of the failure.
+const RUN_TIMES = [
+  /^([✖✔▶﹣⚠] .*) \(\d+(?:\.\d+)?ms\)(?=$| # )/, // node --test
+  /^([❯✓] .*\(\d+ tests?\b[^)]*\)) \d+ms$/, // vitest, a file
+  /^([×✓] .*) \d+ms(?: \(re(?:try|peat) x\d+\))*$/, // vitest, a test
+  /^((?:FAIL|PASS) .*\.\w+) \(\d+(?:\.\d+)? m?s\)$/, // jest, a file
+  /^([✕×✓√] .*) \(\d+(?:\.\d+)? m?s\)$/, // jest, a test
+  /^(?:=+ )?(\d+ (?:failed|passed|skipped|deselected|xfailed|xpassed|warnings?|errors?)\b(?:, \d+ \w+)*) in \d+\.\d+s\b.*$/, // pytest
+  /^(--- (?:FAIL|PASS|SKIP): .*) \(\d+\.\d+s\)$/, // go test, a test
+  /^((?:FAIL|ok *)\t\S+)\t\d+\.\d+s(?=$|\t)/, // go test, a package
+  /^(test result: .*); finished in \d+\.\d+s$/, // cargo test
+];
+
+function withoutRunTime(line) {
+  const time = RUN_TIMES.find((re) => re.test(line));
+  return time ? line.replace(time, "$1") : line;
+}
+
 function extractErrorSignature(result) {
   const blocks = Array.isArray(result?.content) ? result.content : [];
   const text = blocks
@@ -144,11 +164,11 @@ function extractErrorSignature(result) {
     .map((b) => b.text)
     .join("\n");
   const lines = text
+    .replace(/\x1b\[[\d;]*m/g, "") // colors
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter((l) => /(?:AssertionError|Error:|FAIL|✖|not ok\b|TypeError|RangeError|SyntaxError)/i.test(l));
-  // The same failure takes another time in each run.
-  return lines.join(" | ").replace(/\d+(?:[.,]\d+)?\s?(?:[nµu]?s|ms|sec|seconds)\b/g, "");
+  return lines.map(withoutRunTime).join(" | ");
 }
 
 function shortened(text, max) {
@@ -255,9 +275,10 @@ export default function verifyBeforeSettleExtension(pi) {
   });
 
   // Deterministic Thrash & Edit-Loop Breaker: append concise recovery hint to repeated failures.
+  // Pi sends tool_result before tool_execution_end, so what is counted here are the calls before this one.
   pi.on("tool_result", (event) => {
     if (!event?.isError) return;
-    if (event.toolName === "edit" && consecutiveEditFails >= 2) {
+    if (event.toolName === "edit" && consecutiveEditFails >= 1) {
       return {
         content: [
           ...(Array.isArray(event.content) ? event.content : []),
@@ -268,7 +289,8 @@ export default function verifyBeforeSettleExtension(pi) {
         ],
       };
     }
-    if (event.toolName === "bash" && sameFailCount >= 2) {
+    if (event.toolName === "bash" && lastFailSig && VERIFY_CMD_RE.test(String(event.input?.command ?? "").trim()) &&
+      extractErrorSignature(event) === lastFailSig) {
       return {
         content: [
           ...(Array.isArray(event.content) ? event.content : []),

@@ -19,7 +19,8 @@ A preview for Principal v4. Install it with `pi install npm:principal-pi-skills@
 
 **Checks in sub-agents**
 
-- The loop warning compares every failing line, not the first three. A repair that fixes some of many failing checks no longer counts as the same error. How long a run took makes no difference.
+- The loop warning compares every failing line, not the first three. A repair that fixes some of many failing checks no longer counts as the same error. How long a run took makes no difference. A time in an assertion or in the name of a test does: "expected 20ms" and "expected 40ms" are two errors.
+- The loop warning stands at the second failure of the same kind. Until now it came one failed run later, even when that run failed for another reason. The same holds for the hint after two failed edits.
 - The reminder before the end shows a long command and a long list of changed files, and says how much it leaves out.
 
 **Practice**
