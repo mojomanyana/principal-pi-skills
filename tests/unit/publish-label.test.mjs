@@ -4,7 +4,7 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -13,14 +13,12 @@ import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "../..");
 
-/** The publish line of the workflow, filled in as GitHub does it for a pushed tag. */
-function publishLine(gitTag) {
-  const lines = [...readFileSync(resolve(root, ".github/workflows/publish.yml"), "utf8").matchAll(/^ +- run: (npm publish .*)$/gm)];
+/** The publish line of the workflow with the label that the release asks for before (see release-tag.test.mjs). */
+function publishLine(gitTag, manifest) {
+  const lines = [...readFileSync(resolve(root, ".github/workflows/publish.yml"), "utf8").matchAll(/^ +- run: (npm publish .*?)\r?$/gm)];
   assert.equal(lines.length, 1, "one publish line");
-  return lines[0][1].replace(
-    /\$\{\{ contains\(github\.ref_name, '([^']+)'\) && '([^']+)' \|\| '([^']+)' \}\}/,
-    (_, part, yes, no) => (gitTag.includes(part) ? yes : no),
-  );
+  const label = execFileSync(process.execPath, [resolve(root, "scripts/release-tag.mjs"), gitTag, manifest], { encoding: "utf8" }).trim();
+  return lines[0][1].replace("${{ steps.label.outputs.label }}", label);
 }
 
 /** What npm says about a version when nothing is sent, and the kinds of request the registry got. */
@@ -38,7 +36,7 @@ async function dryRun(version) {
     // No access key and no sign-in of the release job gets this far, and no proxy stands before a registry on this computer.
     const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(?:npm_|node_auth|actions_|github_|gitlab|ci$|https?_proxy$)/i.test(name)));
     Object.assign(env, { npm_config_userconfig: join(dir, "empty.npmrc"), npm_config_cache: join(dir, "cache"), npm_config_update_notifier: "false" });
-    const npm = spawn(`${publishLine(`v${version}`)} --dry-run --registry http://127.0.0.1:${registry.address().port}/`, { cwd: dir, env, shell: true, windowsHide: true });
+    const npm = spawn(`${publishLine(`v${version}`, join(dir, "package.json"))} --dry-run --registry http://127.0.0.1:${registry.address().port}/`, { cwd: dir, env, shell: true, windowsHide: true });
     let said = "";
     for (const stream of [npm.stdout, npm.stderr]) stream.on("data", (text) => (said += text));
     const [code] = await once(npm, "close");
