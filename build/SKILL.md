@@ -5,13 +5,14 @@ metadata:
   principal-verify: true
 description: >
   Use when writing code — implement a feature or spec, fix a bug with a known cause, refactor —
-  "fix this", "implement the spec", "make the test pass", "build it". Not for one- or two-file
-  edits whose behaviour the request or a test already fixes (no skill; see Principal Routing),
-  diagnosing an unknown failure (debug) or deciding what to build (plan).
+  "fix this", "implement the spec", "make the test pass", "build it".
 allowed-tools: read, grep, find, ls, edit, edit-diff, write, bash, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:files
 ---
 
 # Build — Design and Implementation
+
+Not for one- or two-file edits whose behaviour the request or a test already fixes (no skill; see
+Principal Routing), diagnosing an unknown failure (debug) or deciding what to build (plan).
 
 Implement the authorized outcome; you own routine design, tests and documentation. Prefer existing
 code and the standard library, fewer concepts and clear control flow. A plan constrains behavior and

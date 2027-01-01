@@ -18,5 +18,10 @@ jobs:
         with:
           node-version: "24.x"
           registry-url: "https://registry.npmjs.org"
+      # Stops here unless the whole tag is the version of every package that is published below.
+      - id: label
+        run: |
+          label=$(node scripts/release-tag.mjs "$GITHUB_REF_NAME" package.json)
+          echo "label=$label" >> "$GITHUB_OUTPUT"
       - run: npm test
-      - run: npm publish --provenance --access public
+      - run: npm publish --provenance --access public --tag "${{ steps.label.outputs.label }}"

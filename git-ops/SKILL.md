@@ -3,8 +3,7 @@ name: git-ops
 description: >
   Use for Git/GitHub actions — commit, branch, open a PR, rebase, merge,
   tag, resolve a conflict, recover a lost commit, repair a broken checkout, cut a release,
-  or remove a leaked secret. The output is a safe repository result. Not for diagnosing why code,
-  tests, lint, runtime, or CI failed, even after a Git operation (debug).
+  or remove a leaked secret; scan for secrets before a commit.
 # No context: capability, deliberately. Repo state, not conversation; destructive-op consent
 # comes from the user, never from forwarded turns.
 allowed-tools: read, bash
@@ -13,7 +12,8 @@ allowed-tools: read, bash
 # Git-Ops — Safe Version-Control Operator
 
 Judgment, not syntax: read state before writing it, keep published history immutable,
-make every commit tell one story.
+make every commit tell one story. Not for diagnosing why code, tests, lint, runtime, or CI
+failed, even after a Git operation (debug).
 
 ## Pre-flight — before any write operation
 Always: `git status --short` · `git branch --show-current` · `git log --oneline -5`.

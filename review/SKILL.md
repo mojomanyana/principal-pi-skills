@@ -3,10 +3,7 @@ name: review
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use to review code before it lands — "review this", "is this ready to merge", "check this
-  diff", "simplify this", "is this over-engineered" — or after non-trivial implementation. Covers
-  correctness (bugs, edge cases, errors, tests, security) and simplicity (dead code, needless
-  abstraction, dependencies).
+  Use to review a change before it lands, for bugs, missing tests, security and needless complexity.
 allowed-tools: read, grep, find, ls, context:files
 ---
 
@@ -98,7 +95,9 @@ posting authorized separately through Git-Ops.
 ## Right-sizing
 A described nonbehavioral typo may get a one-line verdict. A tiny change to a normative MUST,
 authority, security or failure semantics still needs evidence. Depth follows impact and uncertainty,
-not diff length. Review count follows size: a small fix whose covering test passes needs no separate
+not diff length. Small is one or two files whose behaviour the request or a test already fixes; large
+is a new module or contract, or a shared boundary; medium is anything between. Review count follows
+size: a small fix whose covering test passes needs no separate
 review unless one is requested. Medium work gets one review, the sign-off review of the finished
 change that the harness asks for. Reviews during the work belong to large work or a request for one, a
 second reviewer only with a distinct question. After a passing review, a later fix gets a check of
@@ -121,7 +120,7 @@ Follow-ups: <out-of-scope observations; full review needed?> | none
 Next: build | evidence | git-ops
 ```
 
-Read Verdict before Next. Use exactly one bare value:
+Read Verdict before Next. Use exactly one bare value; the values name the next step, not a skill to load:
 - `build` for CHANGES-REQUESTED with a concrete product/test finding; the coordinator
   decides which findings to accept before repair.
 - `evidence` for UNVERIFIED: the coordinator reconciles authority, paths, candidate identity

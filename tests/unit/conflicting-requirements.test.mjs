@@ -9,11 +9,10 @@ import { resolve } from "node:path";
 const root = resolve(import.meta.dirname, "../..");
 const read = (path) => readFileSync(resolve(root, path), "utf8").replace(/\s+/g, " ");
 
-test("bootstrap resolves a conflict itself and asks only before irreversible harm someone can answer", () => {
+test("bootstrap resolves a conflict itself and asks only when a wrong guess is hard to undo", () => {
   const text = read("bootstrap/BOOTSTRAP.md");
-  assert.match(text, /Conflicting or unclear requirements: implement the stronger-guarantee or easier-to-undo reading/);
-  assert.match(text, /naming the conflict, your choice and how to switch/);
-  assert.match(text, /Ask only if every reading risks irreversible harm and someone can answer\./);
+  assert.match(text, /Ask only when the readings lead to clearly different results and a wrong guess is hard to undo\./);
+  assert.match(text, /Otherwise take the safer reading and name it at the end\./);
 });
 
 test("build implements one reading and reports the conflict instead of blocking on it", () => {

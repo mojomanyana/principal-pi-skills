@@ -3,9 +3,7 @@ name: debug
 metadata:
   principal-package: principal-pi-skills
 description: >
-  Use when the user wants the cause of a code, test, lint, runtime or CI failure, including one
-  after a Git operation; returns a diagnosis. Not for a Git command failure, Git/GitHub actions or
-  repository-state questions (git-ops), or a known fix (build).
+  Use to find the cause of a failing test, build, run or CI job. Not for a fix whose cause is known.
 allowed-tools: read, grep, find, ls, bash, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:files
 ---
 

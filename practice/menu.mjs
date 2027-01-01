@@ -107,7 +107,8 @@ export async function openPractice(args,ctx) {
   try {
     let key=args.trim().toLowerCase();
     if(!key){
-      const picked=await ui.select(title+'   /   Practice with fictional data',[...actions.values(),'Exit']);
+      const offered=[...actions].filter(([name])=>!ctx.missing?.includes(name)).map(([,label])=>label);
+      const picked=await ui.select(title+'   /   Practice with fictional data',[...offered,'Exit']);
       key=[...actions].find(([,label])=>label===picked)?.[0];
       if(!key)return;
     }

@@ -12,9 +12,7 @@ metadata:
 description: >
 {{#skill}}
   Use when a delivery whose checks pass needs an adversary to show it is wrong while its
-  check stays green, or that the check was satisfied wrongly. Not for writing tests
-  (test-engineer), diff or security review (review, review-security), or diagnosing a failure
-  (debug).
+  check stays green, or that the check was satisfied wrongly.
 {{/skill}}
 {{#agent}}
   Delegate to this run-only adversary to show a delivery is wrong while its checks are green
@@ -27,6 +25,10 @@ allowed-tools: read, grep, find, ls, bash, scout_brief_read, bookie_search, book
 # Red-Team — Wrong Behind Green Checks
 
 Assume the checks pass and the delivery is still wrong. Show it by running commands.
+{{#skill}}
+Not for writing tests (test-engineer), diff or security review (review, review-security), or
+diagnosing a failure (debug).
+{{/skill}}
 
 ## Attack
 - **Wrong behind a green check:** inputs and conditions where behavior is wrong although the

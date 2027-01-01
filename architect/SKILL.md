@@ -5,7 +5,7 @@ metadata:
 description: >
   Use when deciding system structure or a shared boundary, or when new evidence challenges
   a design assumption — "how should I structure", "design a system", "review our architecture",
-  "write an ADR". Delegated, it returns a recommendation, assumptions and decisions to raise.
+  "write an ADR".
 allowed-tools: read, grep, find, ls, codemode, parallel, scout_research, scout_brief_read, bookie_search, bookie_read, bookie_propose_memory, context:summary
 ---
 

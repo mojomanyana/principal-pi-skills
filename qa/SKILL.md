@@ -4,8 +4,7 @@ metadata:
   principal-package: principal-pi-skills
 description: >
   Use to try a built change as its user would, through the real CLI, HTTP endpoint, library
-  call or page, and report what happened. Not for writing tests (test-engineer), reviewing a diff
-  (review), or diagnosing a failure (debug).
+  call or page, and report what happened.
 allowed-tools: read, grep, find, ls, bash, scout_brief_read, bookie_search, bookie_read, context:files
 ---
 
@@ -14,6 +13,7 @@ allowed-tools: read, grep, find, ls, bash, scout_brief_read, bookie_search, book
 Use the delivery through its real interface: the command line, an HTTP endpoint, a library
 call, or a page in a headless browser when one is installed. Follow the request and its
 Outcome Contract if one was stated.
+Not for writing tests (test-engineer), reviewing a diff (review), or diagnosing a failure (debug).
 
 ## Rules
 1. **Never Edit, Never Fix:** Do not change product code or tests, and do not fix what you find.

@@ -29,10 +29,13 @@ function createHarness(verifyBeforeSettle) {
     for (const fn of handlers.get(event) ?? []) last = await fn(payload);
     return last;
   };
-  // Mirrors Pi 1.6 contract: args arrive ONLY on tool_execution_start, never tool_execution_end.
-  const runTool = async (id, toolName, args, isError = false) => {
+  // As Pi 1.9 does it: tool_result comes before tool_execution_end, and the end does not carry the arguments.
+  const runTool = async (id, toolName, args, isError = false, text = "") => {
     await fire("tool_execution_start", { toolCallId: id, toolName, args });
-    await fire("tool_execution_end", { toolCallId: id, toolName, isError });
+    const content = [{ type: "text", text }];
+    const answer = await fire("tool_result", { toolCallId: id, toolName, input: args, isError, content });
+    await fire("tool_execution_end", { toolCallId: id, toolName, isError, result: { content: answer?.content ?? content } });
+    return answer;
   };
   return { fire, runTool };
 }
@@ -51,6 +54,112 @@ test("nudges once when files are edited without subsequent passing verification"
 
     const second = await fire("agent_before_settle", { entries: [] });
     assert.equal(second, undefined);
+  } finally {
+    cleanup();
+  }
+});
+
+test("says how much of a long command and of many files the reminder leaves out", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    const { fire, runTool } = createHarness(fn);
+    await fire("before_agent_start", {});
+    for (let i = 1; i <= 25; i++) await runTool(`e${i}`, "edit", { path: `src/part${i}.mjs` });
+    const files = (await fire("agent_before_settle", { entries: [] })).entries[0].content;
+    assert.match(files, /You edited src\/part1\.mjs, .*src\/part20\.mjs and 5 more files after your last passing check/);
+
+    const reminder = async (command) => {
+      await fire("before_agent_start", {});
+      await runTool("e", "edit", { path: "src/a.mjs" });
+      await runTool("c", "bash", { command }, true);
+      return (await fire("agent_before_settle", { entries: [] })).entries[0].content;
+    };
+    const long = `npx vitest run ${"tests/some/long/path.test.mjs ".repeat(20)}--reporter=dot`;
+    assert.ok((await reminder(long)).includes(`(${long})`));
+    assert.match(await reminder(`npm test -- ${"x".repeat(2000)}`), /\(npm test -- x+ … 1012 more characters\)/);
+  } finally {
+    cleanup();
+  }
+});
+
+test("a repair that changes the list of failing checks is not a loop", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    const { fire, runTool } = createHarness(fn);
+    await fire("before_agent_start", {});
+    const failing = (...names) => names.map((name) => `FAIL ${name} ${"long title ".repeat(10)}`).join("\n");
+    const check = (id, text) => runTool(id, "bash", { command: "npm test" }, true, text);
+    assert.equal(await check("t1", failing("a", "b", "c", "d", "e")), undefined);
+    assert.equal(await check("t2", failing("a", "b", "c", "e")), undefined);
+    assert.equal(await check("t3", failing("a", "b", "c")), undefined);
+    assert.match((await check("t4", failing("a", "b", "c"))).content.at(-1).text, /same verification error occurred twice/);
+  } finally {
+    cleanup();
+  }
+});
+
+// What each runner prints when a test fails, with its own times (ms) and the message of the assertion.
+const RUNS = {
+  "node --test": (ms, said) => `▶ timer fails\n  ✖ stops (20ms) (${ms}.3982ms)\n✖ timer fails (${ms}.91ms)\n✔ fails closed (1.${ms}ms)\nℹ duration_ms ${ms}.5\n✖ failing tests:\n✖ stops (20ms) (${ms}.3982ms)\n  Error: ${said}`,
+  vitest: (ms, said) => ` ✓ fail.test.ts (1 test) ${ms}ms\n ❯ a.test.ts (4 tests | 1 failed) ${ms}ms\n     × fails at 20ms ${ms}ms (retry x1)\n FAIL  a.test.ts > fails at 20ms\nAssertionError: ${said}\n   Duration  ${ms}ms`,
+  "vitest in color": (ms, said) => ` \x1b[31m×\x1b[39m a.test.ts\x1b[2m > \x1b[22mfails\x1b[32m ${ms}\x1b[2mms\x1b[22m\x1b[39m\n\x1b[31m\x1b[1mAssertionError\x1b[22m: ${said}\x1b[39m`,
+  jest: (ms, said) => `FAIL src/a.test.js${ms > 50 ? ` (5.${ms} s)` : ""}\n  ✕ fails at (20ms) (${ms} ms)\n    TypeError: ${said}\nTests:       1 failed, 2 passed, 3 total\nTime:        5.${ms} s`,
+  pytest: (ms, said) => `E   AssertionError: ${said}\nFAILED tests/test_a.py::test_stop - AssertionError: ${said}\n${"=".repeat(ms > 50 ? 23 : 24)} 1 failed, 2 passed in ${ms}.01s${ms > 50 ? " (0:01:27)" : ""} ${"=".repeat(23)}`,
+  "pytest -q": (ms, said) => `FAILED tests/test_a.py::test_stop - AssertionError: ${said}\n1 failed, 2 passed in 0.${ms}s`,
+  "go test": (ms, said) => `--- FAIL: TestStop (0.${ms}s)\n    --- FAIL: TestStop/late (0.${ms}s)\n        a_test.go:9: Error: ${said}\nFAIL\nFAIL\texample.com/a\t1.0${ms}s\nok  \texample.com/failover\t0.0${ms}s`,
+  "cargo test": (ms, said) => `test tests::stop ... FAILED\nError: ${said}\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; finished in 0.${ms}s`,
+};
+const LATE = "expected 20ms deadline, received 100ms";
+
+// As in a sub-agent: a failing check, a repair, the same check again. Gives what the second answer says.
+async function checkTwice(fn, first, second) {
+  const { fire, runTool } = createHarness(fn);
+  await fire("before_agent_start", {});
+  assert.equal(await runTool("t1", "bash", { command: "npm test" }, true, first), undefined);
+  await runTool("e1", "edit", { path: "src/timer.mjs" });
+  return (await runTool("t2", "bash", { command: "npm test" }, true, second))?.content.at(-1).text ?? "";
+}
+
+test("the same failure is a loop although each run takes another time", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    for (const [name, print] of Object.entries(RUNS))
+      assert.match(await checkTwice(fn, print(12, LATE), print(87, LATE)), /same verification error occurred twice/, name);
+  } finally {
+    cleanup();
+  }
+});
+
+test("a time in an assertion or in the name of a test is part of the failure", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    for (const [name, print] of Object.entries(RUNS)) {
+      assert.equal(await checkTwice(fn, print(12, LATE), print(12, LATE.replace("20ms", "40ms"))), "", name);
+      assert.equal(await checkTwice(fn, print(12, "stopped late (20 ms)"), print(12, "stopped late (40 ms)")), "", name);
+      assert.equal(await checkTwice(fn, print(12, "no answer in 1.5s"), print(12, "no answer in 2.5s")), "", name);
+    }
+    for (const line of ["✖ stops (20ms) (3.1ms)", "× fails in 20ms 3ms", " FAIL  a.test.ts > stops (20ms)", "✕ fails (20 ms) (3 ms)", "not ok 1 - stops in 20ms"])
+      assert.equal(await checkTwice(fn, line, line.replace("20", "40")), "", line);
+  } finally {
+    cleanup();
+  }
+});
+
+test("only a call that fails like the one before it gets a warning", async () => {
+  const { fn, cleanup } = await loadExtension();
+  try {
+    const { fire, runTool } = createHarness(fn);
+    await fire("before_agent_start", {});
+    const check = async (said, command = "npm test") => (await runTool("t", "bash", { command }, true, `Error: ${said}`))?.content.at(-1).text ?? "";
+    const warned = [];
+    for (const said of [LATE, LATE, "expected 40ms deadline, received 100ms", LATE, LATE, LATE]) warned.push(/occurred twice/.test(await check(said)));
+    assert.deepEqual(warned, [false, true, false, false, true, true]);
+    assert.equal(await check(LATE, "cat notes.txt"), "");
+    const edit = async (failed) => (await runTool("e", "edit", { path: "a.mjs" }, failed))?.content.at(-1).text ?? "";
+    assert.equal(await edit(true), "");
+    assert.match(await edit(true), /`edit` failed twice in a row/);
+    assert.equal(await edit(false), "");
+    assert.equal(await edit(true), "");
   } finally {
     cleanup();
   }

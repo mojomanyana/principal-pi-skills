@@ -31,10 +31,10 @@ repositories, verify the consumers' combined behavior. Stop when the requested o
 verified.
 
 1. **Plan concisely before editing.**
-   - Use `architect` inline when a consequential structural boundary, interface, or migration needs to
-     be settled first.
-   - For clear authorized changes, go directly to implementation (`build`) — write a concise 3–5
-     bullet micro-plan naming exact files and the verification command, then edit immediately.
+   - When a consequential structural boundary, interface, or migration needs to be settled first, write
+     down the options, your choice and what would change it, and settle that before editing.
+   - For clear authorized changes, write a concise 3–5 bullet micro-plan naming exact files and the
+     verification command, then edit immediately.
    - Use native `codemode` when inspecting 3+ files so reads run in parallel in a single turn.
 2. **Use context, memory, and public research proportionally.**
    - Reuse injected `<project_memory>` (Bookie) when present; save durable decisions/lessons cleanly.
@@ -46,6 +46,8 @@ verified.
    - If the same failing check repeats, stop repeating the same edit — switch to root-cause diagnosis
      (`debug`) or inspect the full error trace.
 4. **Independent review when warranted.**
+   - Small is one or two files whose behaviour the request or a test already fixes; large is a new
+     module or contract, or a shared boundary; medium is anything between.
    - Review count follows size: none at small. At medium, start no review yourself: one sign-off
      review of the finished change happens when the harness asks for it. Reviews during the work
      belong to large work or a request for one, a second reviewer only with a distinct question, more
@@ -57,7 +59,7 @@ verified.
      one read-only reviewer the complete change, original requirements and current test evidence.
      After a passing review, a later fix gets a check of only what changed, not a fresh complete
      review. If the reviewer cannot finish, report the outstanding review.
-5. **Finish cleanly (`git-ops`).**
+5. **Finish cleanly.**
    - Summarize what changed, what was verified (exact commands and results), and any remaining gaps
      or follow-ups. Never force-push, tag, or delete branches without explicit authorization.
 <!-- shared:end -->
