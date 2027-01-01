@@ -27,6 +27,7 @@ A preview for Principal v4. Install it with `pi install npm:principal-pi-skills@
 
 - The `/principal` menu lists the Computer exercise only where `pi-computer` is installed, and the Director exercise only where `pi-director` is installed. `/principal lab` and `/principal check` still work when you type them.
 - Teaching Studio takes up to 2,000 moments or captions (160 before), 5,000 characters of narration (500 before) and 2,000 characters for a goal, target, intent or question. Pasted text is no longer cut: a text that is too long is refused, and the message names the limit.
+- Teaching Studio opens every file it saves: annotations and review history may have up to 512 MiB (16 MiB and 8 MiB before).
 
 ## 7.6.1 - 2026-12-23
 

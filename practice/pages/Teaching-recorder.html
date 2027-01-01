@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l0sen9RLJ1iruq1AVnCqIoU59Z/X22QmXWtrL2OcWV0='; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E2UGyH7/bgeZY2tH6pcVXdYV5vDpUlGsKaKEJW3/3rY='; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Principal · Teaching studio</title>
 <style>
 *{box-sizing:border-box}
@@ -728,6 +728,8 @@ function studio(){
   let current               ,focus               ,session                                     ;
   let pending         =[],ticker                 ,draft                                                                                                               ;
   let locked=false,generation=0;
+  // More than the largest file this page saves: one example with the longest texts takes up to 110 MB, a comparison of 17 about 420 MB.
+  const maxFile=512*1024*1024;
   const announce=(message       ,error=false)=>{
     byId('message').textContent=message;
     byId('message').className=error?'error':'';
@@ -775,7 +777,7 @@ function studio(){
     const epoch=generation;
     locked=true;limit();
     try{
-      if(file.size>8*1024*1024)throw Error('History must fit in 8 MiB.');
+      if(file.size>maxFile)throw Error('History must fit in 512 MiB.');
       const content=await file.text();
       if(epoch!==generation)return;
       let value;
@@ -1093,7 +1095,7 @@ function studio(){
       if(files.length+takes.length>maxDemos)throw Error('Open at most 17 examples at once.');
       const incoming       =[];
       for(const file of files){
-        if(file.size>16*1024*1024)throw Error('Annotations must fit in 16 MiB.');
+        if(file.size>maxFile)throw Error('Annotations must fit in 512 MiB.');
         let value;
         try{value=JSON.parse(await file.text());}catch{throw Error('Choose a valid JSON annotation file.');}
         if(epoch!==generation)return;
